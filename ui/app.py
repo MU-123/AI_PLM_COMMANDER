@@ -5,6 +5,14 @@ Run with:  streamlit run ui/app.py
 
 from __future__ import annotations
 
+import os
+import sys
+
+# Streamlit only prepends the script's own folder to sys.path, so the repo
+# root (which holds the `ui` and `plm_commander` packages) would not be
+# importable when launched as `streamlit run ui/app.py`. Add it explicitly.
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 import streamlit as st
 
 from ui import common
