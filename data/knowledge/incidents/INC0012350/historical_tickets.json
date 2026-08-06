@@ -1,0 +1,22 @@
+[
+  {
+    "number": "INC4-2350-01",
+    "title": "ENOVIA database connection timeouts on session peak",
+    "description": "As application returned connection timeouts while DB sessions spiked; pool reached its max during high load.",
+    "state": "Resolved",
+    "root_cause": "Database connection pool exhaustion / database server load",
+    "resolved_solution": "Increased the connection pool size, restarted the ENOVIA service to reset the pool, and confirmed connectivity.",
+    "resolution_minutes": 65,
+    "resolved_by": "Aisha"
+  },
+  {
+    "number": "INC4-2350-02",
+    "title": "High database server load from retained sessions",
+    "description": "Database server load stayed high because retained app sessions held connections; resolution restored balance.",
+    "state": "Resolved",
+    "root_cause": "Database connection pool exhaustion / database server load",
+    "resolved_solution": "Restarted the ENOVIA application to release stale sessions and added load monitoring to prevent recurrence.",
+    "resolution_minutes": 50,
+    "resolved_by": "Tom"
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "number": "INC0012345",
+  "title": "CATIA Check-in Failed",
+  "priority": "P1",
+  "state": "New",
+  "category": "Application",
+  "subcategory": "3DEXPERIENCE",
+  "short_description": "User is unable to check in a CATIA model to 3DEXPERIENCE.",
+  "description": "User is unable to check in a CATIA model to 3DEXPERIENCE. Error: \"Connection timeout while accessing ENOVIA.\"",
+  "impact": "High",
+  "urgency": "High",
+  "assignment_group": "PLM Support L1",
+  "caller": "Marie.Curie",
+  "created_at": "2026-08-05T09:00:00Z",
+  "log_file": "INC0012345.log",
+  "expected_root_cause": "ENOVIA Connector connectivity failure / stale connection pool to ENOVIA FCS",
+  "expected_resolutions": [
+    "Restart ENOVIA Connector service",
+    "Clear connector local cache",
+    "Verify database connectivity to ENOVIA data source"
+  ],
+  "expected_outcome": "Resolved",
+  "escalation_team": "",
+  "escalation_reason": ""
+}

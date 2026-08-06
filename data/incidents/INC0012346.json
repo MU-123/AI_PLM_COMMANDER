@@ -1,0 +1,25 @@
+{
+  "number": "INC0012346",
+  "title": "ENOVIA Login Failure",
+  "priority": "P1",
+  "state": "New",
+  "category": "Authentication",
+  "subcategory": "3DEXPERIENCE",
+  "short_description": "User cannot sign in to the ENOVIA 3DEXPERIENCE platform.",
+  "description": "User receives \"Invalid credentials\" and is locked out of ENOVIA. Authentication against SSO fails with repeated login attempts rejected.",
+  "impact": "High",
+  "urgency": "High",
+  "assignment_group": "PLM Support L1",
+  "caller": "Nikola.Tesla",
+  "created_at": "2026-08-05T09:15:00Z",
+  "log_file": "INC0012346.log",
+  "expected_root_cause": "User account lockout / credential mismatch in the authentication service",
+  "expected_resolutions": [
+    "Reset password and unlock the user account",
+    "Verify SSO/IdP configuration for the user",
+    "Restart the authentication service"
+  ],
+  "expected_outcome": "Resolved",
+  "escalation_team": "",
+  "escalation_reason": ""
+}

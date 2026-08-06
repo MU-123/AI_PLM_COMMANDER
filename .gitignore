@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Test / tooling
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Runtime artifacts
+.chromadb/
+/logs/
+data/integrations/
+data/incidents/incidents_store.json
+
+# Streamlit / uvicorn runtime logs (project root)
+/streamlit*.log
+/uvicorn*.log
+
+# Env
+.env
+
+# OS
+Thumbs.db
+.DS_Store

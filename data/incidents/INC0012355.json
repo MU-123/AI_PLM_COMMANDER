@@ -1,0 +1,25 @@
+{
+  "number": "INC0012355",
+  "title": "License server latency",
+  "priority": "P3",
+  "state": "Resolved",
+  "category": "Licensing",
+  "subcategory": "CATIA",
+  "short_description": "Slow license checkout from FLEXlm server.",
+  "description": "CATIA license checkout intermittently slow; license server CPU saturated.",
+  "impact": "Low",
+  "urgency": "Low",
+  "assignment_group": "PLM Infrastructure",
+  "caller": "Isaac.Newton",
+  "created_at": "2026-08-02T09:00:00Z",
+  "resolved_at": "2026-08-02T12:30:00Z",
+  "log_file": "INC0012355.log",
+  "expected_root_cause": "License server CPU saturation / oversized license pool",
+  "expected_resolutions": [
+    "Restart the license server service",
+    "Optimize license pool size"
+  ],
+  "expected_outcome": "Resolved",
+  "escalation_team": "",
+  "escalation_reason": ""
+}

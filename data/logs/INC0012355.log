@@ -1,0 +1,6 @@
+2026-08-02 09:00:02,200 INFO license-client pid=8010 svc=FLEXlmMsg="License checkout request CATIA_HD2"
+2026-08-02 09:00:05,110 WARN license-client pid=8010 svc=FLEXMsMsg="License server CPU at 96%"
+2026-08-02 09:00:08,440 WARN license-client pid=8010 svc=FLEXMsMsg="License checkout delayed 3000ms"
+2026-08-02 09:00:11,330 WARN license-client pid=8010 svc=FLEXMsgs="License server CPU at 98%"
+2026-08-02 09:00:14,900 INFO license-client pid=8010 svc=FLEXMsgs="License checkout completed after timeout"
+2026-08-02 09:00:16,050 INFO license-client pid=8010 svc=FLEXMsgs="Server restart applied by support"

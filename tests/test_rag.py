@@ -1,0 +1,50 @@
+"""Unit tests for the RAG pipeline (vector store + loader)."""
+
+from plm_commander.rag.embedder import FallbackEmbeddingProvider, RealEmbeddingProvider
+from plm_commander.rag.loader import build_chunks, build_index
+from plm_commander.rag.vector_store import VectorStore
+
+
+def test_build_chunks_contains_all_sources():
+    chunks = build_chunks()
+    types = {c["metadata"]["doc_type"] for c in chunks}
+    assert {"runbook", "sop", "historical_ticket", "teams_history", "engineer_notes"} <= types
+
+
+def test_index_and_query_returns_relevant_hits(vector_store):
+    assert vector_store.count() > 0
+    hits = vector_store.query("CATIA check in failed connection timeout ENOVIA", top_k=3)
+    assert hits, "expected at least one hit"
+    assert all(h["metadata"] for h in hits)
+    assert hits[0]["distance"] <= hits[-1]["distance"]
+
+
+def test_query_scoped_to_incident(vector_store):
+    hits = vector_store.query(
+        "login authentication trouble", top_k=12, where={"incident": "INC0012346"}
+    )
+    assert hits
+    assert all(h["metadata"]["incident"] == "INC0012346" for h in hits)
+
+
+def test_query_unknown_incident_returns_empty(vector_store):
+    hits = vector_store.query("anything", top_k=5, where={"incident": "INC9999999"})
+    assert hits == []
+
+
+def test_persistence_across_reopen(tmp_dir):
+    store = VectorStore(persist_path=tmp_dir / "c", embedder=FallbackEmbeddingProvider())
+    build_index(store)
+    n = store.count()
+    reopened = VectorStore(persist_path=tmp_dir / "c", embedder=FallbackEmbeddingProvider())
+    assert reopened.count() == n
+
+
+def test_embedder_backends_produce_vectors():
+    texts = ["connection timeout while accessing ENOVIA", "restart the connector"]
+    for backend in (FallbackEmbeddingProvider(), RealEmbeddingProvider()):
+        vecs = backend(texts)
+        assert len(vecs) == 2
+        assert len(vecs[0]) > 0
+        # numpy float32 is not a python float; verify numeric conversion works
+        assert all(float(v) == v for v in vecs[0])

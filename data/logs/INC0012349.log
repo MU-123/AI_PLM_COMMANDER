@@ -1,0 +1,7 @@
+2026-08-05 10:00:03,300 INFO  workflow-engine pid=6670 svc=WorkflowEngine msg="Approval task 4412 assigned to Reviewer"
+2026-08-05 10:00:08,110 WARN  workflow-engine pid=6670 svc=WorkflowEngine msg="No routing rule found for node Reviewer"
+2026-08-05 10:00:12,220 ERROR workflow-engine pid=6670 svc=WorkflowEngine msg="Workflow approval failed: routing configuration missing for node Reviewer"
+2026-08-05 10:00:16,312 WARN  workflow-engine pid=6670 svc=WorkflowEngine msg="Retry: task 4412 not advanced"
+2026-08-05 10:00:22,450 ERROR workflow-engine pid=6670 svc=WorkflowEngine msg="Workflow approval failed: routing configuration missing for node Approver"
+2026-08-05 10:00:28,101 ERROR workflow-engine pid=6670 svc=WorkflowEngine msg="Workflow approval failed: routing configuration missing for node Reviewer"
+2026-08-05 10:00:33,000 ERROR workflow-engine pid=6670 svc=WorkflowEngine msg="Workflow approval failed without valid next node"

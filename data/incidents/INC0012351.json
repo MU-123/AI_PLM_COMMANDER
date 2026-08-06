@@ -1,0 +1,25 @@
+{
+  "number": "INC0012351",
+  "title": "PLM Sync Failure",
+  "priority": "P2",
+  "state": "New",
+  "category": "Application",
+  "subcategory": "3DEXPERIENCE",
+  "short_description": "Scheduled PLM data synchronization job is failing.",
+  "description": "Nightly PLM sync job between engineering and manufacturing environments fails with \"Synchronization failed: target endpoint unreachable\" after a firewall change.",
+  "impact": "Medium",
+  "urgency": "Medium",
+  "assignment_group": "PLM Infrastructure",
+  "caller": "Grace.Hopper",
+  "created_at": "2026-08-05T10:30:00Z",
+  "log_file": "INC0012351.log",
+  "expected_root_cause": "Target sync endpoint unreachable after firewall change",
+  "expected_resolutions": [
+    "Restart the failed sync job",
+    "Verify source and target endpoint reachability",
+    "Check firewall rules for the sync service"
+  ],
+  "expected_outcome": "Escalated",
+  "escalation_team": "Infrastructure Team",
+  "escalation_reason": "Target sync endpoint unreachable after firewall change; network infrastructure change required."
+}

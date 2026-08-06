@@ -1,0 +1,806 @@
+{
+  "incident": {
+    "number": "INC0012348",
+    "title": "License Server Unavailable",
+    "priority": "P1",
+    "state": "Pending Escalation",
+    "category": "Licensing",
+    "subcategory": "CATIA",
+    "short_description": "CATIA V5 cannot obtain a license from the license server.",
+    "description": "All users report \"Cannot obtain a license. License server is unavailable.\" at startup of CATIA V5. License checkout times out against the FLEXlm server.",
+    "impact": "High",
+    "urgency": "High",
+    "assignment_group": "PLM Support L1",
+    "assigned_to": "Unassigned",
+    "caller": "Galileo.Galilei",
+    "created_at": "2026-08-05T09:45:00Z",
+    "updated_at": "2026-08-06T13:58:53.106866Z",
+    "resolved_at": null,
+    "work_notes": [
+      {
+        "ts": "2026-08-06T13:58:53.028798+00:00",
+        "source": "PLM Commander",
+        "text": "Verification FAILED; escalated to Network Team. FLEXlm license server unreachable; firewall on port 4085 requires a network change."
+      },
+      {
+        "ts": "2026-08-06T13:58:53.036287+00:00",
+        "source": "PLM Commander",
+        "text": "PLM Commander AI copilot completed analysis. Suggested first action: Restart the license server service. Escalated to Network Team."
+      }
+    ],
+    "ai_analysis": {
+      "what_happened": "CATIA V5 cannot obtain a license from the license server. Error: Cannot obtain a license. License server is unavailable.",
+      "affected_applications": [
+        "CATIA"
+      ],
+      "primary_module": "checkout",
+      "severity": "P1",
+      "log_summary": "Parsed 8 log lines from 'CATIALicMsg=\"Cannot'. Detected 5 error(s) across 1 signature(s); dominant signature 'LICENSE_UNAVAILABLE' with 5 occurrence(s).",
+      "root_cause": {
+        "cause": "License server (CATIALicMsg=\"Cannot) unavailable or license pool exhausted; FLEXlm is not accepting checkouts.",
+        "confidence": 0.97,
+        "supporting_evidence": [
+          "Dominant error: LICENSE_UNAVAILABLE (count=5) in service CATIALicMsg=\"Cannot",
+          "Knowledge hit: runbook 'runbook.md' (similarity 91%)",
+          "Knowledge hit: historical_ticket 'INC4-2348-01' (similarity 87%)",
+          "Knowledge hit: sop 'sop.md' (similarity 82%)",
+          "Incident INC0012348 - License Server Unavailable (priority P1)",
+          "Affected module: CATIA"
+        ],
+        "explanation": "Root cause is inferred by correlating the parsed log signatures, the retrieved knowledge base entries and the incident metadata for this specific incident. Confidence combines log evidence strength, knowledge corroboration and incident severity."
+      },
+      "recommendations": [
+        {
+          "action": "Restart the license server service",
+          "confidence": 0.98,
+          "detail": "Recovers the FLEXlm license server and vendor daemon.",
+          "automated": true,
+          "command": "systemctl restart lmgrd"
+        },
+        {
+          "action": "Verify available license count in the pool",
+          "confidence": 0.88,
+          "detail": "Confirms licenses are not exhausted.",
+          "automated": false,
+          "command": "lmstat -a"
+        },
+        {
+          "action": "Check network reachability to the license server",
+          "confidence": 0.82,
+          "detail": "Verifies the license port is reachable.",
+          "automated": false,
+          "command": "netstat -an | findstr 27000"
+        }
+      ],
+      "automation": {
+        "mode": "simulated",
+        "steps": [
+          {
+            "name": "Restart the license server service",
+            "status": "completed",
+            "detail": "Simulated action applied: Restart the license server service.",
+            "command": "systemctl restart lmgrd",
+            "result": true
+          },
+          {
+            "name": "Health check: License Unavailable",
+            "status": "completed",
+            "detail": "Simulated health probe passed: Verify license pool and server status..",
+            "command": "lmstat -a",
+            "result": true
+          }
+        ]
+      },
+      "verification": {
+        "health_check": "FAIL",
+        "service_status": "Down/Degraded",
+        "incident_status": "Pending Escalation",
+        "resolution_confidence": 0.2,
+        "is_resolved": false,
+        "detail": "Health check FAIL: lmstat -a not reachable. License Server (FLEXlm) still failing; 'LICENSE_UNAVAILABLE' errors remain in the logs after remediation."
+      },
+      "escalation": {
+        "recommended_team": "Network Team",
+        "reason": "FLEXlm license server unreachable; firewall on port 4085 requires a network change.",
+        "next_action": "Hand off to Network Team to apply 'Restart the license server service' under Network Team ownership, then re-verify the service health.",
+        "escalated": true
+      },
+      "report_markdown": "# RCA Report - INC0012348\n\n**Title:** License Server Unavailable\n**Generated:** 2026-08-06T13:58:53.032996+00:00\n\n## Summary\nLicense Server Unavailable. All users report \"Cannot obtain a license. License server is unavailable.\" at startup of CATIA V5. License checkout times out against the FLEXlm server.. Log analysis identified 5 error(s); root cause assessed at 97% confidence. simulated remediation did not resolve the issue; verification FAILED and the incident is escalated to Network Team.\n\n## Root Cause Analysis\n- **Cause:** License server (CATIALicMsg=\"Cannot) unavailable or license pool exhausted; FLEXlm is not accepting checkouts.\n- **Confidence:** 97%\n- **Evidence:**\n  - Dominant error: LICENSE_UNAVAILABLE (count=5) in service CATIALicMsg=\"Cannot\n  - Knowledge hit: runbook 'runbook.md' (similarity 91%)\n  - Knowledge hit: historical_ticket 'INC4-2348-01' (similarity 87%)\n  - Knowledge hit: sop 'sop.md' (similarity 82%)\n  - Incident INC0012348 - License Server Unavailable (priority P1)\n  - Affected module: CATIA\n\n## Log Highlights\n- LICENSE_UNAVAILABLE x5 (CATIALicMsg=\"Cannot)\n\n## Knowledge References\n- runbook: runbook.md (91%)\n- historical_ticket: INC4-2348-01 (87%)\n- sop: sop.md (82%)\n- sop: sop.md (82%)\n- teams_history: teams.md (71%)\n- runbook: runbook.md (70%)\n- teams_history: teams.md (62%)\n- historical_ticket: INC4-2348-02 (60%)\n- runbook: runbook.md (46%)\n- engineer_notes: engineer_notes.md (45%)\n- runbook: runbook.md (42%)\n- engineer_notes: engineer_notes.md (38%)\n- sop: sop.md (19%)\n- sop: sop.md (18%)\n- runbook: runbook.md (17%)\n\n## Recommended Actions\n- Restart the license server service (98%)\n- Verify available license count in the pool (88%)\n- Check network reachability to the license server (82%)\n\n## Automation Performed\n- Restart the license server service - completed\n- Health check: License Unavailable - completed\n\n## Verification\n- **Result:** Incident Requires Escalation\n- **Health Check:** FAIL\n- **Service Status:** Down/Degraded\n- **Recommended Team:** Network Team\n- **Reason:** FLEXlm license server unreachable; firewall on port 4085 requires a network change.\n- **Next Action:** Hand off to Network Team to apply 'Restart the license server service' under Network Team ownership, then re-verify the service health.",
+      "ai_confidence": 0.97
+    },
+    "extended": {},
+    "log_file": "INC0012348.log",
+    "expected_root_cause": "License server (FLEXlm) service down / license pool exhausted",
+    "expected_resolutions": [
+      "Restart the license server service",
+      "Verify available license count in the pool",
+      "Check network reachability to the license server"
+    ],
+    "expected_outcome": "Escalated",
+    "escalation_team": "Network Team",
+    "escalation_reason": "FLEXlm license server unreachable; firewall on port 4085 requires a network change."
+  },
+  "incident_analysis": {
+    "what_happened": "CATIA V5 cannot obtain a license from the license server. Error: Cannot obtain a license. License server is unavailable.",
+    "affected_applications": [
+      "CATIA"
+    ],
+    "primary_module": "checkout",
+    "severity": "P1",
+    "category": "Licensing",
+    "subcategory": "CATIA",
+    "assessment": "P1 incident affecting CATIA (checkout). User-reported catia v5 cannot obtain a license from the license server.. High impact - requires immediate investigation."
+  },
+  "log_analysis": {
+    "total_lines": 8,
+    "errors_found": 5,
+    "primary_error": {
+      "line": "2026-08-05 09:45:05,210 ERROR license-client pid=9012 svc=CATIALicMsg=\"Cannot obtain a license: license server is unavailable\"",
+      "timestamp": "2026-08-05 09:45:05,210",
+      "level": "ERROR",
+      "message": "pid=9012 svc=CATIALicMsg=\"Cannot obtain a license: license server is unavailable\"",
+      "service": "CATIALicMsg=\"Cannot",
+      "error_type": "LICENSE_UNAVAILABLE",
+      "count": 5,
+      "matched": true
+    },
+    "evidence": [
+      {
+        "line": "2026-08-05 09:45:05,210 ERROR license-client pid=9012 svc=CATIALicMsg=\"Cannot obtain a license: license server is unavailable\"",
+        "timestamp": "2026-08-05 09:45:05,210",
+        "level": "ERROR",
+        "message": "pid=9012 svc=CATIALicMsg=\"Cannot obtain a license: license server is unavailable\"",
+        "service": "CATIALicMsg=\"Cannot",
+        "error_type": "LICENSE_UNAVAILABLE",
+        "count": 5,
+        "matched": true
+      }
+    ],
+    "summary": "Parsed 8 log lines from 'CATIALicMsg=\"Cannot'. Detected 5 error(s) across 1 signature(s); dominant signature 'LICENSE_UNAVAILABLE' with 5 occurrence(s)."
+  },
+  "knowledge": {
+    "query": "License Server Unavailable Licensing CATIA CATIA V5 cannot obtain a license from the license server. All users report \"Cannot obtain a license. License server is unavailable.\" at startup of CATIA V5. License checkout times out against the FLEXlm server. LICENSE_UNAVAILABLE",
+    "hits": [
+      {
+        "source_type": "runbook",
+        "source": "runbook.md",
+        "title": "Runbook: License Server Unavailable",
+        "snippet": "CATIA V5 cannot obtain a license from the FLEXlm license server. Users see a \"license unavailable\" prompt at startup or when launching a module.",
+        "similarity": 0.911,
+        "resolved_solution": null,
+        "incident": "INC0012348"
+      },
+      {
+        "source_type": "historical_ticket",
+        "source": "INC4-2348-01",
+        "title": "CATIA V5 cannot obtain a license from FLEXlm server",
+        "snippet": "Historical incident INC4-2348-01: CATIA V5 cannot obtain a license from FLEXlm server. All CATIA users on one floor fail to check out design features to the license server responding. Root cause: FLEXlm license server ceased answering on port 4085 due a firewall rule in the wrong zone.. Resolution: Repointed the firewall rule to the correct security zone and re-verified connectivity.",
+        "similarity": 0.868,
+        "resolved_solution": "Repointed the firewall rule to the correct security zone and re-verified connectivity.",
+        "incident": "INC0012348"
+      },
+      {
+        "source_type": "sop",
+        "source": "sop.md",
+        "title": "SOP: CATIA License Acquisition Failure",
+        "snippet": "1. Confirm the FLEXlm service process is actually running and restart it if stopped.\n2. Check the available license count in the pool for the required feature.\n3. Verify network reachability to the license server on port 4085.\n4. If a firewall is blocking the port, request a rule update and re-test connectivity.\n5. Ask the user to relaunch CATIA V5 and confirm the license is checked out.",
+        "similarity": 0.825,
+        "resolved_solution": null,
+        "incident": "INC0012348"
+      },
+      {
+        "source_type": "sop",
+        "source": "sop.md",
+        "title": "SOP: CATIA License Acquisition Failure",
+        "snippet": "Recover CATIA V5 license acquisition when the FLEXlm server is down or the license pool is exhausted.",
+        "similarity": 0.817,
+        "resolved_solution": null,
+        "incident": "INC0012348"
+      },
+      {
+        "source_type": "teams_history",
+        "source": "teams.md",
+        "title": "Teams: INC0012348",
+        "snippet": "**Neha:** License server isn't responding from the CATIA V5 clients on this floor.\n\n**Arjun:** Checked `lmstat` — the daemon is up but the network path is dead. Looks like a firewall block on 4085.\n\n**Suresh:** I updated the firewall rule to allow inbound 4085 to the license host.\n\n**Arjun:** Bad, we still can't reach it. Can you confirm the allowed list has the right subnet?\n\n**Suresh:** Right, I",
+        "similarity": 0.71,
+        "resolved_solution": null,
+        "incident": "INC0012348"
+      },
+      {
+        "source_type": "runbook",
+        "source": "runbook.md",
+        "title": "Runbook: License Server Unavailable",
+        "snippet": "- FLEXlm license manager (lmgrd) on the license host\n- Network path to the license server on port 4085\n- CATIA V5 client license cache",
+        "similarity": 0.704,
+        "resolved_solution": null,
+        "incident": "INC0012348"
+      },
+      {
+        "source_type": "teams_history",
+        "source": "teams.md",
+        "title": "Teams: INC0012348",
+        "snippet": "cted rule now.\n\n**Neha:** Reachable now and CATIA checks out a license cleanly.\n\n**Suresh:** Resolved. Monitor if it flips again overnight.",
+        "similarity": 0.615,
+        "resolved_solution": null,
+        "incident": "INC0012348"
+      },
+      {
+        "source_type": "historical_ticket",
+        "source": "INC4-2348-02",
+        "title": "License pool exhausted for CATIA surface modeling",
+        "snippet": "Historical incident INC4-2348-02: License pool exhausted for CATIA surface modeling. Some features disappeared from lmstat with zero available seats during the afternoon batch. Root cause: FLEXlm license pool exhausted because concurrent designers held all allocated seats.. Resolution: Restarted the license service and confirmed the vendable seat count; monitored peak usage.",
+        "similarity": 0.604,
+        "resolved_solution": "Restarted the license service and confirmed the vendable seat count; monitored peak usage.",
+        "incident": "INC0012348"
+      },
+      {
+        "source_type": "runbook",
+        "source": "runbook.md",
+        "title": "Runbook: License Server Unavailable",
+        "snippet": "1. `lmutil lmstat -a -c @licsrv01` — confirm the server answers and check feature counts.\n2. `netstat -ano | findstr 4085` — verify port 4085 is listening and not filtered.\n3. `Test-NetConnection licsrv01 -Port 4085` — confirm reachability and rule out a firewall block.\n4. `lmutil lmdiag -c @licsrv01` — show which features have zero available licenses.\n5. Restart the FLEXlm daemon via `lmgrd -c li",
+        "similarity": 0.458,
+        "resolved_solution": null,
+        "incident": "INC0012348"
+      },
+      {
+        "source_type": "engineer_notes",
+        "source": "engineer_notes.md",
+        "title": "Engineer Notes: INC0012348",
+        "snippet": "- The FLEXlm daemon may be reporting healthy via lmstat while the port is still unreachable from clients.\n- Firewall changes can land on the wrong security zone, leaving the client subnet blocked.\n- A feature pool landing at zero available licenses behaves identically to a dead server from the user side.",
+        "similarity": 0.446,
+        "resolved_solution": null,
+        "incident": "INC0012348"
+      },
+      {
+        "source_type": "runbook",
+        "source": "runbook.md",
+        "title": "Runbook: License Server Unavailable",
+        "snippet": "Route to the Licensing Admin if the pool is genuinely exhausted so the feature can be expanded.",
+        "similarity": 0.422,
+        "resolved_solution": null,
+        "incident": "INC0012348"
+      },
+      {
+        "source_type": "engineer_notes",
+        "source": "engineer_notes.md",
+        "title": "Engineer Notes: INC0012348",
+        "snippet": "- `lmgrd -c license.dat -l lmgrd.log` — bounce the license daemon to repopulate feature state.\n- `lmutil lmstat -a -c @licsrv01` — list each feature and its available/used license count.\n- `Test-NetConnection licsrv01 -Port 4085` — verify firewall reachability on the licensing port.",
+        "similarity": 0.375,
+        "resolved_solution": null,
+        "incident": "INC0012348"
+      },
+      {
+        "source_type": "sop",
+        "source": "sop.md",
+        "title": "SOP: CATIA License Acquisition Failure",
+        "snippet": "- Acknowledge: 10 minutes\n- Server/pool diagnosis: 25 minutes\n- Resolution: 45 minutes",
+        "similarity": 0.189,
+        "resolved_solution": null,
+        "incident": "INC0012348"
+      },
+      {
+        "source_type": "sop",
+        "source": "sop.md",
+        "title": "SOP: CATIA License Acquisition Failure",
+        "snippet": "Occurs when the daemon crashes overnight or when concurrent designers exhaust the fixed feature count. Adding redundant servers reduces impact.",
+        "similarity": 0.183,
+        "resolved_solution": null,
+        "incident": "INC0012348"
+      },
+      {
+        "source_type": "runbook",
+        "source": "runbook.md",
+        "title": "Runbook: License Server Unavailable",
+        "snippet": "If port 4085 stays unreachable after the firewall change, escalate to Network/Security teams to validate the new rule is deployed to the correct zone.",
+        "similarity": 0.174,
+        "resolved_solution": null,
+        "incident": "INC0012348"
+      }
+    ]
+  },
+  "root_cause": {
+    "cause": "License server (CATIALicMsg=\"Cannot) unavailable or license pool exhausted; FLEXlm is not accepting checkouts.",
+    "confidence": 0.97,
+    "supporting_evidence": [
+      "Dominant error: LICENSE_UNAVAILABLE (count=5) in service CATIALicMsg=\"Cannot",
+      "Knowledge hit: runbook 'runbook.md' (similarity 91%)",
+      "Knowledge hit: historical_ticket 'INC4-2348-01' (similarity 87%)",
+      "Knowledge hit: sop 'sop.md' (similarity 82%)",
+      "Incident INC0012348 - License Server Unavailable (priority P1)",
+      "Affected module: CATIA"
+    ],
+    "explanation": "Root cause is inferred by correlating the parsed log signatures, the retrieved knowledge base entries and the incident metadata for this specific incident. Confidence combines log evidence strength, knowledge corroboration and incident severity."
+  },
+  "resolution": {
+    "recommendations": [
+      {
+        "action": "Restart the license server service",
+        "confidence": 0.98,
+        "detail": "Recovers the FLEXlm license server and vendor daemon.",
+        "automated": true,
+        "command": "systemctl restart lmgrd"
+      },
+      {
+        "action": "Verify available license count in the pool",
+        "confidence": 0.88,
+        "detail": "Confirms licenses are not exhausted.",
+        "automated": false,
+        "command": "lmstat -a"
+      },
+      {
+        "action": "Check network reachability to the license server",
+        "confidence": 0.82,
+        "detail": "Verifies the license port is reachable.",
+        "automated": false,
+        "command": "netstat -an | findstr 27000"
+      }
+    ]
+  },
+  "automation": {
+    "mode": "simulated",
+    "steps": [
+      {
+        "name": "Restart the license server service",
+        "status": "completed",
+        "detail": "Simulated action applied: Restart the license server service.",
+        "command": "systemctl restart lmgrd",
+        "result": true
+      },
+      {
+        "name": "Health check: License Unavailable",
+        "status": "completed",
+        "detail": "Simulated health probe passed: Verify license pool and server status..",
+        "command": "lmstat -a",
+        "result": true
+      }
+    ]
+  },
+  "verification": {
+    "health_check": "FAIL",
+    "service_status": "Down/Degraded",
+    "incident_status": "Pending Escalation",
+    "resolution_confidence": 0.2,
+    "is_resolved": false,
+    "detail": "Health check FAIL: lmstat -a not reachable. License Server (FLEXlm) still failing; 'LICENSE_UNAVAILABLE' errors remain in the logs after remediation."
+  },
+  "escalation": {
+    "recommended_team": "Network Team",
+    "reason": "FLEXlm license server unreachable; firewall on port 4085 requires a network change.",
+    "next_action": "Hand off to Network Team to apply 'Restart the license server service' under Network Team ownership, then re-verify the service health.",
+    "escalated": true
+  },
+  "report": {
+    "incident_number": "INC0012348",
+    "title": "License Server Unavailable",
+    "summary": "License Server Unavailable. All users report \"Cannot obtain a license. License server is unavailable.\" at startup of CATIA V5. License checkout times out against the FLEXlm server.. Log analysis identified 5 error(s); root cause assessed at 97% confidence. simulated remediation did not resolve the issue; verification FAILED and the incident is escalated to Network Team.",
+    "root_cause": {
+      "cause": "License server (CATIALicMsg=\"Cannot) unavailable or license pool exhausted; FLEXlm is not accepting checkouts.",
+      "confidence": 0.97,
+      "supporting_evidence": [
+        "Dominant error: LICENSE_UNAVAILABLE (count=5) in service CATIALicMsg=\"Cannot",
+        "Knowledge hit: runbook 'runbook.md' (similarity 91%)",
+        "Knowledge hit: historical_ticket 'INC4-2348-01' (similarity 87%)",
+        "Knowledge hit: sop 'sop.md' (similarity 82%)",
+        "Incident INC0012348 - License Server Unavailable (priority P1)",
+        "Affected module: CATIA"
+      ],
+      "explanation": "Root cause is inferred by correlating the parsed log signatures, the retrieved knowledge base entries and the incident metadata for this specific incident. Confidence combines log evidence strength, knowledge corroboration and incident severity."
+    },
+    "log_highlights": [
+      "LICENSE_UNAVAILABLE x5 (CATIALicMsg=\"Cannot)"
+    ],
+    "knowledge_references": [
+      "runbook: runbook.md (91%)",
+      "historical_ticket: INC4-2348-01 (87%)",
+      "sop: sop.md (82%)",
+      "sop: sop.md (82%)",
+      "teams_history: teams.md (71%)",
+      "runbook: runbook.md (70%)",
+      "teams_history: teams.md (62%)",
+      "historical_ticket: INC4-2348-02 (60%)",
+      "runbook: runbook.md (46%)",
+      "engineer_notes: engineer_notes.md (45%)",
+      "runbook: runbook.md (42%)",
+      "engineer_notes: engineer_notes.md (38%)",
+      "sop: sop.md (19%)",
+      "sop: sop.md (18%)",
+      "runbook: runbook.md (17%)"
+    ],
+    "recommendations": [
+      "Restart the license server service (98%)",
+      "Verify available license count in the pool (88%)",
+      "Check network reachability to the license server (82%)"
+    ],
+    "automation_performed": [
+      "Restart the license server service - completed",
+      "Health check: License Unavailable - completed"
+    ],
+    "resolved": false,
+    "escalation_team": "Network Team",
+    "escalation_reason": "FLEXlm license server unreachable; firewall on port 4085 requires a network change.",
+    "escalation_next_action": "Hand off to Network Team to apply 'Restart the license server service' under Network Team ownership, then re-verify the service health.",
+    "escaltion_recommended": true,
+    "generated_at": "2026-08-06T13:58:53.032996Z"
+  },
+  "timeline": [
+    {
+      "agent": "ServiceNow",
+      "status": "running",
+      "message": "Fetching incident from ServiceNow...",
+      "detail": "Requesting incident INC0012348 from mock instance",
+      "ts": "fetch",
+      "index": -2,
+      "duration_ms": null
+    },
+    {
+      "agent": "ServiceNow",
+      "status": "completed",
+      "message": "Incident fetched",
+      "detail": "Incident INC0012348 received from ServiceNow",
+      "ts": "fetch",
+      "index": -1,
+      "duration_ms": null
+    },
+    {
+      "agent": "Commander",
+      "status": "started",
+      "message": "Commander started",
+      "detail": "INC0012348",
+      "index": 83,
+      "ts": "2026-08-06T13:58:52.626476+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Commander",
+      "status": "info",
+      "message": "Knowledge index ready",
+      "detail": "132 chunks indexed",
+      "index": 84,
+      "ts": "2026-08-06T13:58:52.637703+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Incident Analysis",
+      "status": "started",
+      "message": "Incident Analysis started",
+      "detail": "INC0012348",
+      "index": 85,
+      "ts": "2026-08-06T13:58:52.638077+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Incident Analysis",
+      "status": "running",
+      "message": "Classifying incident",
+      "detail": "INC0012348",
+      "index": 86,
+      "ts": "2026-08-06T13:58:52.638274+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Incident Analysis",
+      "status": "completed",
+      "message": "Classification complete",
+      "detail": "P1 incident affecting CATIA (checkout). User-reported catia v5 cannot obtain a license from the license server.. High impact - requires immediate investigation.",
+      "index": 87,
+      "ts": "2026-08-06T13:58:52.638674+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Incident Analysis",
+      "status": "completed",
+      "message": "Incident Analysis completed",
+      "detail": "1.14 ms",
+      "index": 88,
+      "ts": "2026-08-06T13:58:52.639427+00:00",
+      "duration_ms": 1.14
+    },
+    {
+      "agent": "Log Analysis",
+      "status": "started",
+      "message": "Log Analysis started",
+      "detail": "INC0012348",
+      "index": 89,
+      "ts": "2026-08-06T13:58:52.639888+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Log Analysis",
+      "status": "running",
+      "message": "Parsing application logs",
+      "detail": "C:\\AAI Commandos\\data\\logs\\INC0012348.log",
+      "index": 90,
+      "ts": "2026-08-06T13:58:52.640495+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Log Analysis",
+      "status": "completed",
+      "message": "5 errors; primary=LICENSE_UNAVAILABLE x5",
+      "detail": "Parsed 8 log lines from 'CATIALicMsg=\"Cannot'. Detected 5 error(s) across 1 signature(s); dominant signature 'LICENSE_UNAVAILABLE' with 5 occurrence(s).",
+      "index": 91,
+      "ts": "2026-08-06T13:58:52.641730+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Log Analysis",
+      "status": "completed",
+      "message": "Log Analysis completed",
+      "detail": "1.82 ms",
+      "index": 92,
+      "ts": "2026-08-06T13:58:52.642144+00:00",
+      "duration_ms": 1.82
+    },
+    {
+      "agent": "Knowledge RAG",
+      "status": "started",
+      "message": "Knowledge RAG started",
+      "detail": "INC0012348",
+      "index": 93,
+      "ts": "2026-08-06T13:58:52.642533+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Knowledge RAG",
+      "status": "running",
+      "message": "Querying knowledge base",
+      "detail": "INC0012348",
+      "index": 94,
+      "ts": "2026-08-06T13:58:52.642802+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Knowledge RAG",
+      "status": "completed",
+      "message": "15 results",
+      "detail": "top hit: runbook runbook.md @91%",
+      "index": 95,
+      "ts": "2026-08-06T13:58:52.999753+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Knowledge RAG",
+      "status": "completed",
+      "message": "Knowledge RAG completed",
+      "detail": "358.32 ms",
+      "index": 96,
+      "ts": "2026-08-06T13:58:53.001119+00:00",
+      "duration_ms": 358.32
+    },
+    {
+      "agent": "Root Cause Analysis",
+      "status": "started",
+      "message": "Root Cause Analysis started",
+      "detail": "INC0012348",
+      "index": 97,
+      "ts": "2026-08-06T13:58:53.002008+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Root Cause Analysis",
+      "status": "running",
+      "message": "Correlating log + knowledge evidence",
+      "detail": "INC0012348",
+      "index": 98,
+      "ts": "2026-08-06T13:58:53.004426+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Root Cause Analysis",
+      "status": "completed",
+      "message": "Confidence 97%",
+      "detail": "License server (CATIALicMsg=\"Cannot) unavailable or license pool exhausted; FLEXlm is not accepting checkouts.",
+      "index": 99,
+      "ts": "2026-08-06T13:58:53.005447+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Root Cause Analysis",
+      "status": "completed",
+      "message": "Root Cause Analysis completed",
+      "detail": "2.84 ms",
+      "index": 100,
+      "ts": "2026-08-06T13:58:53.007273+00:00",
+      "duration_ms": 2.84
+    },
+    {
+      "agent": "Resolution Recommendation",
+      "status": "started",
+      "message": "Resolution Recommendation started",
+      "detail": "INC0012348",
+      "index": 101,
+      "ts": "2026-08-06T13:58:53.008503+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Resolution Recommendation",
+      "status": "running",
+      "message": "Ranking remediation options",
+      "detail": "INC0012348",
+      "index": 102,
+      "ts": "2026-08-06T13:58:53.010011+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Resolution Recommendation",
+      "status": "completed",
+      "message": "top: Restart the license server service @98%",
+      "detail": "Ranked fix list generated",
+      "index": 103,
+      "ts": "2026-08-06T13:58:53.011751+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Resolution Recommendation",
+      "status": "completed",
+      "message": "Resolution Recommendation completed",
+      "detail": "3.39 ms",
+      "index": 104,
+      "ts": "2026-08-06T13:58:53.013411+00:00",
+      "duration_ms": 3.39
+    },
+    {
+      "agent": "Automation",
+      "status": "started",
+      "message": "Automation started",
+      "detail": "INC0012348",
+      "index": 105,
+      "ts": "2026-08-06T13:58:53.015071+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Automation",
+      "status": "running",
+      "message": "Remediation (simulated)",
+      "detail": "INC0012348",
+      "index": 106,
+      "ts": "2026-08-06T13:58:53.015716+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Automation",
+      "status": "completed",
+      "message": "2/2 steps",
+      "detail": "simulated",
+      "index": 107,
+      "ts": "2026-08-06T13:58:53.017045+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Automation",
+      "status": "completed",
+      "message": "Automation completed",
+      "detail": "2.45 ms",
+      "index": 108,
+      "ts": "2026-08-06T13:58:53.018170+00:00",
+      "duration_ms": 2.45
+    },
+    {
+      "agent": "Incident Verification",
+      "status": "started",
+      "message": "Incident Verification started",
+      "detail": "INC0012348",
+      "index": 109,
+      "ts": "2026-08-06T13:58:53.019193+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Incident Verification",
+      "status": "running",
+      "message": "Running health check",
+      "detail": "INC0012348",
+      "index": 110,
+      "ts": "2026-08-06T13:58:53.020302+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Incident Verification",
+      "status": "completed",
+      "message": "Verification FAILED - escalation required",
+      "detail": "Health check FAIL: lmstat -a not reachable. License Server (FLEXlm) still failing; 'LICENSE_UNAVAILABLE' errors remain in the logs after remediation.",
+      "index": 111,
+      "ts": "2026-08-06T13:58:53.021329+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Incident Verification",
+      "status": "completed",
+      "message": "Incident Verification completed",
+      "detail": "2.04 ms",
+      "index": 112,
+      "ts": "2026-08-06T13:58:53.022347+00:00",
+      "duration_ms": 2.04
+    },
+    {
+      "agent": "Escalation",
+      "status": "started",
+      "message": "Escalation started",
+      "detail": "INC0012348",
+      "index": 113,
+      "ts": "2026-08-06T13:58:53.023375+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Escalation",
+      "status": "running",
+      "message": "Recommending support team",
+      "detail": "INC0012348",
+      "index": 114,
+      "ts": "2026-08-06T13:58:53.024136+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Escalation",
+      "status": "completed",
+      "message": "Escalated to Network Team",
+      "detail": "FLEXlm license server unreachable; firewall on port 4085 requires a network change.",
+      "index": 115,
+      "ts": "2026-08-06T13:58:53.024942+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Escalation",
+      "status": "completed",
+      "message": "Escalation completed",
+      "detail": "1.48 ms",
+      "index": 116,
+      "ts": "2026-08-06T13:58:53.025617+00:00",
+      "duration_ms": 1.48
+    },
+    {
+      "agent": "Commander",
+      "status": "completed",
+      "message": "Escalated to Network Team",
+      "detail": "INC0012348",
+      "index": 117,
+      "ts": "2026-08-06T13:58:53.031555+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Report Generation",
+      "status": "started",
+      "message": "Report Generation started",
+      "detail": "INC0012348",
+      "index": 118,
+      "ts": "2026-08-06T13:58:53.032126+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Report Generation",
+      "status": "running",
+      "message": "Generating RCA report",
+      "detail": "INC0012348",
+      "index": 119,
+      "ts": "2026-08-06T13:58:53.032501+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Report Generation",
+      "status": "completed",
+      "message": "RCA report ready",
+      "detail": "escalation=True",
+      "index": 120,
+      "ts": "2026-08-06T13:58:53.033021+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Report Generation",
+      "status": "completed",
+      "message": "Report Generation completed",
+      "detail": "1.01 ms",
+      "index": 121,
+      "ts": "2026-08-06T13:58:53.033516+00:00",
+      "duration_ms": 1.01
+    },
+    {
+      "agent": "Commander",
+      "status": "completed",
+      "message": "ServiceNow updated with AI analysis",
+      "detail": "INC0012348",
+      "index": 122,
+      "ts": "2026-08-06T13:58:53.109316+00:00",
+      "duration_ms": null
+    }
+  ],
+  "duration_seconds": 0.484
+}

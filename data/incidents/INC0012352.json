@@ -1,0 +1,25 @@
+{
+  "number": "INC0012352",
+  "title": "BOM Import Failed",
+  "priority": "P3",
+  "state": "New",
+  "category": "Application",
+  "subcategory": "ENOVIA",
+  "short_description": "Bill of Material import to ENOVIA fails.",
+  "description": "BOM spreadsheet import to ENOVIA fails with \"BOM import failed: invalid material reference in row 144\". Sporadic, only for a specific product family.",
+  "impact": "Low",
+  "urgency": "Low",
+  "assignment_group": "PLM Support L2",
+  "caller": "Rosalind.Franklin",
+  "created_at": "2026-08-05T10:45:00Z",
+  "log_file": "INC0012352.log",
+  "expected_root_cause": "Invalid material reference / BOM mapping mismatch in the import template",
+  "expected_resolutions": [
+    "Correct the offending row in the source data",
+    "Check BOM import mapping configuration",
+    "Re-run the import after data correction"
+  ],
+  "expected_outcome": "Escalated",
+  "escalation_team": "PLM Admin",
+  "escalation_reason": "BOM import data correction is owned by the PLM data administrator."
+}

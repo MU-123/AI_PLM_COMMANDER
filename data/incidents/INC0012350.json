@@ -1,0 +1,25 @@
+{
+  "number": "INC0012350",
+  "title": "Database Connection Timeout",
+  "priority": "P2",
+  "state": "New",
+  "category": "Infrastructure",
+  "subcategory": "ENOVIA",
+  "short_description": "ENOVIA application reports database connection timeouts.",
+  "description": "ENOVIA services intermittently report \"Connection timeout while accessing database\" during check-in and search operations. Database driver pool exhaustion suspected.",
+  "impact": "Medium",
+  "urgency": "Medium",
+  "assignment_group": "PLM Infrastructure",
+  "caller": "Alan.Turing",
+  "created_at": "2026-08-05T10:15:00Z",
+  "log_file": "INC0012350.log",
+  "expected_root_cause": "Database connection pool exhaustion / database server load",
+  "expected_resolutions": [
+    "Verify database connectivity and load",
+    "Increase database connection pool size",
+    "Restart the ENOVIA application service to reset pool"
+  ],
+  "expected_outcome": "Resolved",
+  "escalation_team": "",
+  "escalation_reason": ""
+}

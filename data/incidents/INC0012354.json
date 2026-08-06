@@ -1,0 +1,25 @@
+{
+  "number": "INC0012354",
+  "title": "ENOVIA login lockout",
+  "priority": "P2",
+  "state": "Resolved",
+  "category": "Authentication",
+  "subcategory": "3DEXPERIENCE",
+  "short_description": "User account repeatedly locked out of ENOVIA.",
+  "description": "User locked out after failed SSO authentication attempts to ENOVIA.",
+  "impact": "Medium",
+  "urgency": "Medium",
+  "assignment_group": "PLM Support L1",
+  "caller": "Michael.Faraday",
+  "created_at": "2026-08-03T08:00:00Z",
+  "resolved_at": "2026-08-03T10:05:00Z",
+  "log_file": "INC0012354.log",
+  "expected_root_cause": "Account lockout policy triggered by credential mismatch; password reset resolved",
+  "expected_resolutions": [
+    "Reset password and unlock the user account",
+    "Verify SSO/IdP configuration"
+  ],
+  "expected_outcome": "Resolved",
+  "escalation_team": "",
+  "escalation_reason": ""
+}

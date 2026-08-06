@@ -1,0 +1,175 @@
+[
+  {
+    "number": "INC0009876",
+    "title": "CATIA check-in connection timeout",
+    "priority": "P2",
+    "state": "Resolved",
+    "description": "User unable to check in CATIA model. Error 'Connection timeout while accessing ENOVIA' reported by connector.",
+    "root_cause": "Stale connection pool in ENOVIA Connector service.",
+    "resolution_actions": [
+      "Restarted ENOVIA Connector service.",
+      "Cleared connector local cache.",
+      "Verified database connectivity."
+    ],
+    "resolved_solution": "Restart the ENOVIA Connector service and clear the local cache to reset the connection pool.",
+    "resolution_minutes": 42,
+    "resolved_by": "PLM Support L2"
+  },
+  {
+    "number": "INC0009653",
+    "title": "ENOVIA login locked out",
+    "priority": "P2",
+    "state": "Resolved",
+    "description": "User locked out of ENOVIA after failed SSO login attempts.",
+    "root_cause": "Credential mismatch triggered the account lockout policy.",
+    "resolution_actions": [
+      "Reset password.",
+      "Unlocked the user account.",
+      "Verified SSO attribute mapping."
+    ],
+    "resolved_solution": "Reset the user password, unlock the account and verify SSO/IdP mapping.",
+    "resolution_minutes": 35,
+    "resolved_by": "PLM Support L1"
+  },
+  {
+    "number": "INC0009510",
+    "title": "CAD upload storage quota",
+    "priority": "P3",
+    "state": "Resolved",
+    "description": "Large CATPart uploads fail with storage quota exceeded.",
+    "root_cause": "Upload storage and temp quota exhausted on the file store.",
+    "resolution_actions": [
+      "Freed temp disk space.",
+      "Raised the vault storage quota.",
+      "Restarted the upload worker."
+    ],
+    "resolved_solution": "Free temp disk space, raise the storage quota and restart the upload worker.",
+    "resolution_minutes": 55,
+    "resolved_by": "PLM Support L2"
+  },
+  {
+    "number": "INC0009487",
+    "title": "License server down",
+    "priority": "P1",
+    "state": "Resolved",
+    "description": "All CATIA users cannot obtain a license; FLEXlm not responding.",
+    "root_cause": "License server (lmgrd) process down.",
+    "resolution_actions": [
+      "Restarted lmgrd and vendor daemon.",
+      "Verified port 27000 listening.",
+      "Confirmed license pool availability."
+    ],
+    "resolved_solution": "Restart the license server services and verify the pool with lmstat.",
+    "resolution_minutes": 30,
+    "resolved_by": "PLM Infrastructure"
+  },
+  {
+    "number": "INC0009444",
+    "title": "Workflow approval stuck",
+    "priority": "P3",
+    "state": "Resolved",
+    "description": "Change approval workflow stuck at Reviewer node.",
+    "root_cause": "Missing routing rule for the Reviewer approval node.",
+    "resolution_actions": [
+      "Added the missing routing rule.",
+      "Restarted the workflow engine.",
+      "Re-assigned the approver."
+    ],
+    "resolved_solution": "Add the missing routing rule, restart the workflow engine and re-assign the task.",
+    "resolution_minutes": 70,
+    "resolved_by": "PLM Support L2"
+  },
+  {
+    "number": "INC0009402",
+    "title": "Database pool exhaustion",
+    "priority": "P2",
+    "state": "Resolved",
+    "description": "ENOVIA reports connection timeouts while accessing database.",
+    "root_cause": "Database connection pool exhausted under load.",
+    "resolution_actions": [
+      "Increased connection pool size.",
+      "Restarted the ENOVIA application service.",
+      "Identified long-running queries."
+    ],
+    "resolved_solution": "Increase the database connection pool size and restart the ENOVIA application service.",
+    "resolution_minutes": 80,
+    "resolved_by": "PLM Infrastructure"
+  },
+  {
+    "number": "INC0009366",
+    "title": "Sync job endpoint unreachable",
+    "priority": "P3",
+    "state": "Resolved",
+    "description": "Nightly PLM sync fails with target endpoint unreachable.",
+    "root_cause": "Firewall rule change blocked the sync endpoint.",
+    "resolution_actions": [
+      "Restored the firewall rule.",
+      "Restarted the sync job.",
+      "Verified endpoint reachability."
+    ],
+    "resolved_solution": "Restore the firewall rule for the sync endpoint and restart the sync job.",
+    "resolution_minutes": 65,
+    "resolved_by": "PLM Infrastructure"
+  },
+  {
+    "number": "INC0009311",
+    "title": "BOM import invalid material",
+    "priority": "P4",
+    "state": "Resolved",
+    "description": "BOM import fails on invalid material reference.",
+    "root_cause": "Unknown material code in the source spreadsheet.",
+    "resolution_actions": [
+      "Corrected the material code.",
+      "Re-ran the import successfully."
+    ],
+    "resolved_solution": "Correct the invalid material reference and re-run the BOM import.",
+    "resolution_minutes": 25,
+    "resolved_by": "PLM Support L2"
+  },
+  {
+    "number": "INC0009710",
+    "title": "3DEXPERIENCE login session expiry",
+    "priority": "P3",
+    "state": "Resolved",
+    "description": "Users repeatedly logged out of 3DEXPERIENCE during CATIA operations.",
+    "root_cause": "Session timeout policy set too aggressive for batch operations.",
+    "resolution_actions": [
+      "Adjusted session idle timeout.",
+      "Enabled keep-alive for connector sessions."
+    ],
+    "resolved_solution": "Extend the platform session idle-timeout and enable keep-alive for connector sessions.",
+    "resolution_minutes": 120,
+    "resolved_by": "PLM Infrastructure"
+  },
+  {
+    "number": "INC0009545",
+    "title": "ENOVIA QueryService slow responses",
+    "priority": "P2",
+    "state": "Resolved",
+    "description": "Search and check-in operations intermittently slow; QueryService responses >5000ms.",
+    "root_cause": "ENOVIA FCS memory pressure and connection pool saturation.",
+    "resolution_actions": [
+      "Restarted ENOVIA FCS service.",
+      "Increased connection pool max connections.",
+      "Enabled health checks."
+    ],
+    "resolved_solution": "Restart the ENOVIA FCS and raise the connection pool limit with health checks enabled.",
+    "resolution_minutes": 75,
+    "resolved_by": "PLM Infrastructure"
+  },
+  {
+    "number": "INC0009207",
+    "title": "License pool exhaustion",
+    "priority": "P2",
+    "state": "Resolved",
+    "description": "Intermittent license checkout failures during peak hours.",
+    "root_cause": "License pool exhausted by parallel batch checkouts.",
+    "resolution_actions": [
+      "Optimised the license pool allocation.",
+      "Scheduled batch jobs off-peak."
+    ],
+    "resolved_solution": "Optimise license pool allocation and schedule batch checkouts off-peak.",
+    "resolution_minutes": 95,
+    "resolved_by": "PLM Infrastructure"
+  }
+]

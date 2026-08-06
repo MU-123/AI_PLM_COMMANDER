@@ -1,0 +1,6 @@
+2026-08-05 10:30:01,910 INFO sync-agent  pid=8855 svc=SyncService msg="Starting nightly PLM sync job SYNC-2026-081"
+2026-08-05 10:30:05,304 WARN sync-agent  pid=8855 svc=SyncService msg="Target endpoint eng-mfg-sync:443 slow to respond"
+2026-08-05 10:30:08,112 ERROR sync-agent pid=8855 svc=SyncService msg="Synchronization failed: target endpoint unreachable"
+2026-08-05 10:30:12,440 WARN sync-agent pid=8855 svc=SyncService msg="Retry 1 for SYNC-2026-081"
+2026-08-05 10:30:16,900 ERROR sync-agent pid=8855 svc=SyncService msg="Synchronization failed: target endpoint unreachable"
+2026-08-05 10:30:20,550 ERROR sync-agent pid=8855 svc=SyncService msg="Sync job aborted after retries"

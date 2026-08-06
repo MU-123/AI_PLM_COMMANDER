@@ -1,0 +1,25 @@
+{
+  "number": "INC0012348",
+  "title": "License Server Unavailable",
+  "priority": "P1",
+  "state": "New",
+  "category": "Licensing",
+  "subcategory": "CATIA",
+  "short_description": "CATIA V5 cannot obtain a license from the license server.",
+  "description": "All users report \"Cannot obtain a license. License server is unavailable.\" at startup of CATIA V5. License checkout times out against the FLEXlm server.",
+  "impact": "High",
+  "urgency": "High",
+  "assignment_group": "PLM Support L1",
+  "caller": "Galileo.Galilei",
+  "created_at": "2026-08-05T09:45:00Z",
+  "log_file": "INC0012348.log",
+  "expected_root_cause": "License server (FLEXlm) service down / license pool exhausted",
+  "expected_resolutions": [
+    "Restart the license server service",
+    "Verify available license count in the pool",
+    "Check network reachability to the license server"
+  ],
+  "expected_outcome": "Escalated",
+  "escalation_team": "Network Team",
+  "escalation_reason": "FLEXlm license server unreachable; firewall on port 4085 requires a network change."
+}

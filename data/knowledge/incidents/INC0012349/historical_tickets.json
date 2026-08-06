@@ -1,0 +1,22 @@
+[
+  {
+    "number": "INC4-2349-01",
+    "title": "Workflow approval stalled at Reviewer node",
+    "description": "Engineering change workflow failed to advance at the Reviewer approval node because the routing configuration for the node was missing.",
+    "state": "Resolved",
+    "root_cause": "Workflow routing configuration missing for the Reviewer approval node",
+    "resolved_solution": "Verified the routing config, added the missing transition rule, restarted the workflow engine, and retried the task.",
+    "resolution_minutes": 55,
+    "resolved_by": "Dmitri"
+  },
+  {
+    "number": "INC4-2349-02",
+    "title": "Stuck approval after approver reassignment",
+    "description": "Approval task remained stuck after the original approver was unavailable; re-assignment and retry were handled after config correction.",
+    "state": "Resolved",
+    "root_cause": "Workflow routing configuration missing for the Reviewer approval node",
+    "resolved_solution": "Re-assigned the approver via the task engine, restarted the workflow service, and verified transition to Released.",
+    "resolution_minutes": 40,
+    "resolved_by": "Hannah"
+  }
+]

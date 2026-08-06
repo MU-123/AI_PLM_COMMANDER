@@ -1,0 +1,836 @@
+{
+  "incident": {
+    "number": "INC0012351",
+    "title": "PLM Sync Failure",
+    "priority": "P2",
+    "state": "Pending Escalation",
+    "category": "Application",
+    "subcategory": "3DEXPERIENCE",
+    "short_description": "Scheduled PLM data synchronization job is failing.",
+    "description": "Nightly PLM sync job between engineering and manufacturing environments fails with \"Synchronization failed: target endpoint unreachable\" after a firewall change.",
+    "impact": "Medium",
+    "urgency": "Medium",
+    "assignment_group": "PLM Infrastructure",
+    "assigned_to": "Unassigned",
+    "caller": "Grace.Hopper",
+    "created_at": "2026-08-05T10:30:00Z",
+    "updated_at": "2026-08-06T14:38:54.942804Z",
+    "resolved_at": null,
+    "work_notes": [
+      {
+        "ts": "2026-08-06T14:38:52.021983+00:00",
+        "source": "PLM Commander",
+        "text": "Verification FAILED; escalated to Infrastructure Team. Target sync endpoint unreachable after firewall change; network infrastructure change required."
+      },
+      {
+        "ts": "2026-08-06T14:38:52.028740+00:00",
+        "source": "PLM Commander",
+        "text": "PLM Commander AI copilot completed analysis. Suggested first action: Restart the failed sync job. Escalated to Infrastructure Team."
+      },
+      {
+        "ts": "2026-08-06T14:38:54.866096+00:00",
+        "source": "PLM Commander",
+        "text": "Verification FAILED; escalated to Infrastructure Team. Target sync endpoint unreachable after firewall change; network infrastructure change required."
+      },
+      {
+        "ts": "2026-08-06T14:38:54.875003+00:00",
+        "source": "PLM Commander",
+        "text": "PLM Commander AI copilot completed analysis. Suggested first action: Restart the failed sync job. Escalated to Infrastructure Team."
+      }
+    ],
+    "ai_analysis": {
+      "what_happened": "Scheduled PLM data synchronization job is failing. Error: Synchronization failed: target endpoint unreachable",
+      "affected_applications": [
+        "3DEXPERIENCE"
+      ],
+      "primary_module": "unknown",
+      "severity": "P2",
+      "log_summary": "Parsed 6 log lines from 'SyncService'. Detected 3 error(s) across 1 signature(s); dominant signature 'SYNC_FAILED' with 3 occurrence(s).",
+      "root_cause": {
+        "cause": "Sync target endpoint unreachable or misconfigured firewall for the job handled by SyncService.",
+        "confidence": 0.93,
+        "supporting_evidence": [
+          "Dominant error: SYNC_FAILED (count=3) in service SyncService",
+          "Knowledge hit: historical_ticket 'INC4-2351-01' (similarity 83%)",
+          "Knowledge hit: runbook 'runbook.md' (similarity 83%)",
+          "Knowledge hit: runbook 'runbook.md' (similarity 79%)",
+          "Incident INC0012351 - PLM Sync Failure (priority P2)",
+          "Affected module: 3DEXPERIENCE"
+        ],
+        "explanation": "Root cause is inferred by correlating the parsed log signatures, the retrieved knowledge base entries and the incident metadata for this specific incident. Confidence combines log evidence strength, knowledge corroboration and incident severity."
+      },
+      "recommendations": [
+        {
+          "action": "Restart the failed sync job",
+          "confidence": 0.95,
+          "detail": "Re-runs the aborted synchronization job.",
+          "automated": true,
+          "command": "enovia-ctl sync run --job SYNC-xxx"
+        },
+        {
+          "action": "Verify source and target endpoint reachability",
+          "confidence": 0.88,
+          "detail": "Confirms both sync endpoints are reachable.",
+          "automated": false,
+          "command": "ping eng-mfg-sync"
+        },
+        {
+          "action": "Check firewall rules for the sync service",
+          "confidence": 0.84,
+          "detail": "Validates the sync ports are open.",
+          "automated": false,
+          "command": "enovia-ctl firewall check --service sync"
+        }
+      ],
+      "automation": {
+        "mode": "simulated",
+        "steps": [
+          {
+            "name": "Restart the failed sync job",
+            "status": "completed",
+            "detail": "Simulated action applied: Restart the failed sync job.",
+            "command": "enovia-ctl sync run --job SYNC-xxx",
+            "result": true
+          },
+          {
+            "name": "Health check: Sync Failed",
+            "status": "completed",
+            "detail": "Simulated health probe passed: Verify sync endpoints and last run..",
+            "command": "enovia-ctl sync status",
+            "result": true
+          }
+        ]
+      },
+      "verification": {
+        "health_check": "FAIL",
+        "service_status": "Down/Degraded",
+        "incident_status": "Pending Escalation",
+        "resolution_confidence": 0.2,
+        "is_resolved": false,
+        "detail": "Health check FAIL: enovia-ctl sync status not reachable. Sync Service still failing; 'SYNC_FAILED' errors remain in the logs after remediation."
+      },
+      "escalation": {
+        "recommended_team": "Infrastructure Team",
+        "reason": "Target sync endpoint unreachable after firewall change; network infrastructure change required.",
+        "next_action": "Hand off to Infrastructure Team to apply 'Restart the failed sync job' under Infrastructure Team ownership, then re-verify the service health.",
+        "escalated": true
+      },
+      "report_markdown": "# RCA Report - INC0012351\n\n**Title:** PLM Sync Failure\n**Generated:** 2026-08-06T14:38:54.869890+00:00\n\n## Summary\nPLM Sync Failure. Nightly PLM sync job between engineering and manufacturing environments fails with \"Synchronization failed: target endpoint unreachable\" after a firewall change.. Log analysis identified 3 error(s); root cause assessed at 93% confidence. simulated remediation did not resolve the issue; verification FAILED and the incident is escalated to Infrastructure Team.\n\n## Root Cause Analysis\n- **Cause:** Sync target endpoint unreachable or misconfigured firewall for the job handled by SyncService.\n- **Confidence:** 93%\n- **Evidence:**\n  - Dominant error: SYNC_FAILED (count=3) in service SyncService\n  - Knowledge hit: historical_ticket 'INC4-2351-01' (similarity 83%)\n  - Knowledge hit: runbook 'runbook.md' (similarity 83%)\n  - Knowledge hit: runbook 'runbook.md' (similarity 79%)\n  - Incident INC0012351 - PLM Sync Failure (priority P2)\n  - Affected module: 3DEXPERIENCE\n\n## Log Highlights\n- SYNC_FAILED x3 (SyncService)\n\n## Knowledge References\n- historical_ticket: INC4-2351-01 (83%)\n- runbook: runbook.md (83%)\n- runbook: runbook.md (79%)\n- teams_history: teams.md (77%)\n- historical_ticket: INC4-2351-02 (76%)\n- engineer_notes: engineer_notes.md (75%)\n- sop: sop.md (71%)\n- sop: sop.md (68%)\n- teams_history: teams.md (60%)\n- runbook: runbook.md (59%)\n- sop: sop.md (57%)\n- engineer_notes: engineer_notes.md (57%)\n- runbook: runbook.md (54%)\n- runbook: runbook.md (54%)\n- runbook: runbook.md (49%)\n- sop: sop.md (47%)\n- engineer_notes: engineer_notes.md (42%)\n\n## Recommended Actions\n- Restart the failed sync job (95%)\n- Verify source and target endpoint reachability (88%)\n- Check firewall rules for the sync service (84%)\n\n## Automation Performed\n- Restart the failed sync job - completed\n- Health check: Sync Failed - completed\n\n## Verification\n- **Result:** Incident Requires Escalation\n- **Health Check:** FAIL\n- **Service Status:** Down/Degraded\n- **Recommended Team:** Infrastructure Team\n- **Reason:** Target sync endpoint unreachable after firewall change; network infrastructure change required.\n- **Next Action:** Hand off to Infrastructure Team to apply 'Restart the failed sync job' under Infrastructure Team ownership, then re-verify the service health.",
+      "ai_confidence": 0.93
+    },
+    "extended": {},
+    "log_file": "INC0012351.log",
+    "expected_root_cause": "Target sync endpoint unreachable after firewall change",
+    "expected_resolutions": [
+      "Restart the failed sync job",
+      "Verify source and target endpoint reachability",
+      "Check firewall rules for the sync service"
+    ],
+    "expected_outcome": "Escalated",
+    "escalation_team": "Infrastructure Team",
+    "escalation_reason": "Target sync endpoint unreachable after firewall change; network infrastructure change required."
+  },
+  "incident_analysis": {
+    "what_happened": "Scheduled PLM data synchronization job is failing. Error: Synchronization failed: target endpoint unreachable",
+    "affected_applications": [
+      "3DEXPERIENCE"
+    ],
+    "primary_module": "unknown",
+    "severity": "P2",
+    "category": "Application",
+    "subcategory": "3DEXPERIENCE",
+    "assessment": "P2 incident affecting 3DEXPERIENCE (unknown). User-reported scheduled plm data synchronization job is failing.. High impact - requires immediate investigation."
+  },
+  "log_analysis": {
+    "total_lines": 6,
+    "errors_found": 3,
+    "primary_error": {
+      "line": "2026-08-05 10:30:08,112 ERROR sync-agent pid=8855 svc=SyncService msg=\"Synchronization failed: target endpoint unreachable\"",
+      "timestamp": "2026-08-05 10:30:08,112",
+      "level": "ERROR",
+      "message": "Synchronization failed: target endpoint unreachable",
+      "service": "SyncService",
+      "error_type": "SYNC_FAILED",
+      "count": 3,
+      "matched": true
+    },
+    "evidence": [
+      {
+        "line": "2026-08-05 10:30:08,112 ERROR sync-agent pid=8855 svc=SyncService msg=\"Synchronization failed: target endpoint unreachable\"",
+        "timestamp": "2026-08-05 10:30:08,112",
+        "level": "ERROR",
+        "message": "Synchronization failed: target endpoint unreachable",
+        "service": "SyncService",
+        "error_type": "SYNC_FAILED",
+        "count": 3,
+        "matched": true
+      }
+    ],
+    "summary": "Parsed 6 log lines from 'SyncService'. Detected 3 error(s) across 1 signature(s); dominant signature 'SYNC_FAILED' with 3 occurrence(s)."
+  },
+  "knowledge": {
+    "query": "PLM Sync Failure Application 3DEXPERIENCE Scheduled PLM data synchronization job is failing. Nightly PLM sync job between engineering and manufacturing environments fails with \"Synchronization failed: target endpoint unreachable\" after a firewall change. SYNC_FAILED",
+    "hits": [
+      {
+        "source_type": "historical_ticket",
+        "source": "INC4-2351-01",
+        "title": "PLM sync stalled after manufacturing endpoint firewall update",
+        "snippet": "Historical incident INC4-2351-01: PLM sync stalled after manufacturing endpoint firewall update. Scheduled engineering-to-manufacturing sync job timed out; target endpoint unreachable on the sync port. Root cause: Target sync endpoint unreachable after a firewall change disabled the PLM_SYNC_SVC rule.. Resolution:",
+        "similarity": 0.834,
+        "resolved_solution": "",
+        "incident": "INC0012351"
+      },
+      {
+        "source_type": "runbook",
+        "source": "runbook.md",
+        "title": "INC0012351 — PLM Sync Failure",
+        "snippet": "Scheduled PLM data synchronization job between engineering and manufacturing environments is failing. The sync job exits with a connection timeout before transferring any data.",
+        "similarity": 0.831,
+        "resolved_solution": null,
+        "incident": "INC0012351"
+      },
+      {
+        "source_type": "runbook",
+        "source": "runbook.md",
+        "title": "INC0012351 — PLM Sync Failure",
+        "snippet": "1. Confirm the sync job state: `jobutil list --name plm_eng_to_mfg`\n2. Restart the failed job: `syncctl restart --job plm_eng_to_mfg`\n3. Verify source endpoint reachability:\n   `ping -t onprem-eng.plm.corp:8443`\n4. Verify target endpoint reachability:\n   `test-netconnection manu-sync.plm.corp -port 8443`\n5. Check current firewall rules for the sync service:\n   `netsh advfirewall firewall show rule",
+        "similarity": 0.791,
+        "resolved_solution": null,
+        "incident": "INC0012351"
+      },
+      {
+        "source_type": "teams_history",
+        "source": "teams.md",
+        "title": "INC0012351 — Teams Chat",
+        "snippet": "**Fatima:** The 2am PLM sync job between engineering and manufacturing failed again. Last run shows a connection timeout.\n\n**Jonas:** Checking the target endpoint now. Let me run a reachability test against the sync port.\n\n**Jonas:** Target is not answering on 8443. Source side is healthy. This points to the firewall, not the data.\n\n**Ravi:** I pulled the rule list. The PLM_SYNC_SVC rule was disab",
+        "similarity": 0.774,
+        "resolved_solution": null,
+        "incident": "INC0012351"
+      },
+      {
+        "source_type": "historical_ticket",
+        "source": "INC4-2351-02",
+        "title": "PLM sync flapping due to intermittent port block",
+        "snippet": "Historical incident INC4-2351-02: PLM sync flapping due to intermittent port block. Sync job failed on multiple runs with timeouts; reachability to the target endpoint was intermittent. Root cause: Target sync endpoint unreachable after a firewall change left the rule disabled.. Resolution:",
+        "similarity": 0.763,
+        "resolved_solution": "",
+        "incident": "INC0012351"
+      },
+      {
+        "source_type": "engineer_notes",
+        "source": "engineer_notes.md",
+        "title": "INC0012351 — Engineer Notes",
+        "snippet": "1. Re-enable the sync service firewall rule:\n   `netsh advfirewall firewall set rule name=PLM_SYNC_SVC new enable=yes`\n   Re-opens the sync port blocked by the firewall change.\n\n2. Restart the failed sync job after connectivity is restored:\n   `syncctl restart --job plm_eng_to_mfg`\n   Re-queues the job once the endpoint is reachable.\n\n3. Verify end-to-end reachability on the sync port:\n   `test-ne",
+        "similarity": 0.746,
+        "resolved_solution": null,
+        "incident": "INC0012351"
+      },
+      {
+        "source_type": "sop",
+        "source": "sop.md",
+        "title": "INC0012351 — SOP: PLM Sync Failure",
+        "snippet": "Standard procedure for diagnosing and restoring failing PLM data synchronization jobs between the engineering and manufacturing environments.",
+        "similarity": 0.708,
+        "resolved_solution": null,
+        "incident": "INC0012351"
+      },
+      {
+        "source_type": "sop",
+        "source": "sop.md",
+        "title": "INC0012351 — SOP: PLM Sync Failure",
+        "snippet": "1. Acknowledge the alert and check the job scheduler for the failed run.\n2. Isolate the failure phase: connection vs. data transfer.\n3. Test source and target endpoint reachability.\n4. Inspect firewall rules specific to the sync service.\n5. Restart the job only after connectivity is confirmed.\n6. Verify the full sync completes and logs show no errors.",
+        "similarity": 0.68,
+        "resolved_solution": null,
+        "incident": "INC0012351"
+      },
+      {
+        "source_type": "teams_history",
+        "source": "teams.md",
+        "title": "INC0012351 — Teams Chat",
+        "snippet": "-enabled.\n\n**Ravi:** Re-enabled the rule and the port is open again. Can you re-test connectivity?\n\n**Jonas:** Endpoint reachable now. Restarting the failed sync job.\n\n**Fatima:** Sync job restarted and completed cleanly. Data is flowing again — I'll flag the firewall change for review.",
+        "similarity": 0.598,
+        "resolved_solution": null,
+        "incident": "INC0012351"
+      },
+      {
+        "source_type": "runbook",
+        "source": "runbook.md",
+        "title": "INC0012351 — PLM Sync Failure",
+        "snippet": "- Engineering 3DEXPERIENCE sync service (source)\n- Manufacturing 3DEXPERIENCE target endpoint\n- Firewall rule set protecting the target sync port\n- Shared sync job scheduler/queue",
+        "similarity": 0.594,
+        "resolved_solution": null,
+        "incident": "INC0012351"
+      },
+      {
+        "source_type": "sop",
+        "source": "sop.md",
+        "title": "INC0012351 — SOP: PLM Sync Failure",
+        "snippet": "If the same firewall rule-change recurs, the root cause is a missing change-control gate on the sync port. Enforce reachability monitoring to catch this before it impacts the schedule.",
+        "similarity": 0.573,
+        "resolved_solution": null,
+        "incident": "INC0012351"
+      },
+      {
+        "source_type": "engineer_notes",
+        "source": "engineer_notes.md",
+        "title": "INC0012351 — Engineer Notes",
+        "snippet": "- The failure always surfaces as a connection timeout, not a data error, because the job dies before any records transfer.\n- The target endpoint was never down; the port was closed by a firewall rule change that slipped through change-control.\n- Check the change-management log when reachability fails despite a healthy source.",
+        "similarity": 0.566,
+        "resolved_solution": null,
+        "incident": "INC0012351"
+      },
+      {
+        "source_type": "runbook",
+        "source": "runbook.md",
+        "title": "INC0012351 — PLM Sync Failure",
+        "snippet": "Escalate to the Network Operations team if a firewall change is blocking the port, and to the PLM platform admin if the endpoint refuses connections after rules are verified.",
+        "similarity": 0.544,
+        "resolved_solution": null,
+        "incident": "INC0012351"
+      },
+      {
+        "source_type": "runbook",
+        "source": "runbook.md",
+        "title": "INC0012351 — PLM Sync Failure",
+        "snippet": "enabled and the port is open end-to-end.\n7. If the rule changed, re-open the port and re-test reachability.\n8. Restart the sync job once connectivity is confirmed.",
+        "similarity": 0.537,
+        "resolved_solution": null,
+        "incident": "INC0012351"
+      },
+      {
+        "source_type": "runbook",
+        "source": "runbook.md",
+        "title": "INC0012351 — PLM Sync Failure",
+        "snippet": "- Add the sync port to a firewall change review checklist.\n- Set up synthetic reachability monitoring with alerting on the target endpoint.",
+        "similarity": 0.486,
+        "resolved_solution": null,
+        "incident": "INC0012351"
+      },
+      {
+        "source_type": "sop",
+        "source": "sop.md",
+        "title": "INC0012351 — SOP: PLM Sync Failure",
+        "snippet": "- Initial triage: 15 minutes\n- Endpoint/firewall diagnosis: 30 minutes\n- Job restored: 1 hour\n- Full backfill sync complete: 4 hours",
+        "similarity": 0.468,
+        "resolved_solution": null,
+        "incident": "INC0012351"
+      },
+      {
+        "source_type": "engineer_notes",
+        "source": "engineer_notes.md",
+        "title": "INC0012351 — Engineer Notes",
+        "snippet": "nfirms the firewall change is actually resolved before restarting.",
+        "similarity": 0.425,
+        "resolved_solution": null,
+        "incident": "INC0012351"
+      }
+    ]
+  },
+  "root_cause": {
+    "cause": "Sync target endpoint unreachable or misconfigured firewall for the job handled by SyncService.",
+    "confidence": 0.93,
+    "supporting_evidence": [
+      "Dominant error: SYNC_FAILED (count=3) in service SyncService",
+      "Knowledge hit: historical_ticket 'INC4-2351-01' (similarity 83%)",
+      "Knowledge hit: runbook 'runbook.md' (similarity 83%)",
+      "Knowledge hit: runbook 'runbook.md' (similarity 79%)",
+      "Incident INC0012351 - PLM Sync Failure (priority P2)",
+      "Affected module: 3DEXPERIENCE"
+    ],
+    "explanation": "Root cause is inferred by correlating the parsed log signatures, the retrieved knowledge base entries and the incident metadata for this specific incident. Confidence combines log evidence strength, knowledge corroboration and incident severity."
+  },
+  "resolution": {
+    "recommendations": [
+      {
+        "action": "Restart the failed sync job",
+        "confidence": 0.95,
+        "detail": "Re-runs the aborted synchronization job.",
+        "automated": true,
+        "command": "enovia-ctl sync run --job SYNC-xxx"
+      },
+      {
+        "action": "Verify source and target endpoint reachability",
+        "confidence": 0.88,
+        "detail": "Confirms both sync endpoints are reachable.",
+        "automated": false,
+        "command": "ping eng-mfg-sync"
+      },
+      {
+        "action": "Check firewall rules for the sync service",
+        "confidence": 0.84,
+        "detail": "Validates the sync ports are open.",
+        "automated": false,
+        "command": "enovia-ctl firewall check --service sync"
+      }
+    ]
+  },
+  "automation": {
+    "mode": "simulated",
+    "steps": [
+      {
+        "name": "Restart the failed sync job",
+        "status": "completed",
+        "detail": "Simulated action applied: Restart the failed sync job.",
+        "command": "enovia-ctl sync run --job SYNC-xxx",
+        "result": true
+      },
+      {
+        "name": "Health check: Sync Failed",
+        "status": "completed",
+        "detail": "Simulated health probe passed: Verify sync endpoints and last run..",
+        "command": "enovia-ctl sync status",
+        "result": true
+      }
+    ]
+  },
+  "verification": {
+    "health_check": "FAIL",
+    "service_status": "Down/Degraded",
+    "incident_status": "Pending Escalation",
+    "resolution_confidence": 0.2,
+    "is_resolved": false,
+    "detail": "Health check FAIL: enovia-ctl sync status not reachable. Sync Service still failing; 'SYNC_FAILED' errors remain in the logs after remediation."
+  },
+  "escalation": {
+    "recommended_team": "Infrastructure Team",
+    "reason": "Target sync endpoint unreachable after firewall change; network infrastructure change required.",
+    "next_action": "Hand off to Infrastructure Team to apply 'Restart the failed sync job' under Infrastructure Team ownership, then re-verify the service health.",
+    "escalated": true
+  },
+  "report": {
+    "incident_number": "INC0012351",
+    "title": "PLM Sync Failure",
+    "summary": "PLM Sync Failure. Nightly PLM sync job between engineering and manufacturing environments fails with \"Synchronization failed: target endpoint unreachable\" after a firewall change.. Log analysis identified 3 error(s); root cause assessed at 93% confidence. simulated remediation did not resolve the issue; verification FAILED and the incident is escalated to Infrastructure Team.",
+    "root_cause": {
+      "cause": "Sync target endpoint unreachable or misconfigured firewall for the job handled by SyncService.",
+      "confidence": 0.93,
+      "supporting_evidence": [
+        "Dominant error: SYNC_FAILED (count=3) in service SyncService",
+        "Knowledge hit: historical_ticket 'INC4-2351-01' (similarity 83%)",
+        "Knowledge hit: runbook 'runbook.md' (similarity 83%)",
+        "Knowledge hit: runbook 'runbook.md' (similarity 79%)",
+        "Incident INC0012351 - PLM Sync Failure (priority P2)",
+        "Affected module: 3DEXPERIENCE"
+      ],
+      "explanation": "Root cause is inferred by correlating the parsed log signatures, the retrieved knowledge base entries and the incident metadata for this specific incident. Confidence combines log evidence strength, knowledge corroboration and incident severity."
+    },
+    "log_highlights": [
+      "SYNC_FAILED x3 (SyncService)"
+    ],
+    "knowledge_references": [
+      "historical_ticket: INC4-2351-01 (83%)",
+      "runbook: runbook.md (83%)",
+      "runbook: runbook.md (79%)",
+      "teams_history: teams.md (77%)",
+      "historical_ticket: INC4-2351-02 (76%)",
+      "engineer_notes: engineer_notes.md (75%)",
+      "sop: sop.md (71%)",
+      "sop: sop.md (68%)",
+      "teams_history: teams.md (60%)",
+      "runbook: runbook.md (59%)",
+      "sop: sop.md (57%)",
+      "engineer_notes: engineer_notes.md (57%)",
+      "runbook: runbook.md (54%)",
+      "runbook: runbook.md (54%)",
+      "runbook: runbook.md (49%)",
+      "sop: sop.md (47%)",
+      "engineer_notes: engineer_notes.md (42%)"
+    ],
+    "recommendations": [
+      "Restart the failed sync job (95%)",
+      "Verify source and target endpoint reachability (88%)",
+      "Check firewall rules for the sync service (84%)"
+    ],
+    "automation_performed": [
+      "Restart the failed sync job - completed",
+      "Health check: Sync Failed - completed"
+    ],
+    "resolved": false,
+    "escalation_team": "Infrastructure Team",
+    "escalation_reason": "Target sync endpoint unreachable after firewall change; network infrastructure change required.",
+    "escalation_next_action": "Hand off to Infrastructure Team to apply 'Restart the failed sync job' under Infrastructure Team ownership, then re-verify the service health.",
+    "escaltion_recommended": true,
+    "generated_at": "2026-08-06T14:38:54.869890Z"
+  },
+  "timeline": [
+    {
+      "agent": "ServiceNow",
+      "status": "running",
+      "message": "Fetching incident from ServiceNow...",
+      "detail": "Requesting incident INC0012351 from mock instance",
+      "ts": "fetch",
+      "index": -2,
+      "duration_ms": null
+    },
+    {
+      "agent": "ServiceNow",
+      "status": "completed",
+      "message": "Incident fetched",
+      "detail": "Incident INC0012351 received from ServiceNow",
+      "ts": "fetch",
+      "index": -1,
+      "duration_ms": null
+    },
+    {
+      "agent": "Commander",
+      "status": "started",
+      "message": "Commander started",
+      "detail": "INC0012351",
+      "index": 42,
+      "ts": "2026-08-06T14:38:54.382169+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Commander",
+      "status": "info",
+      "message": "Knowledge index ready",
+      "detail": "132 chunks indexed",
+      "index": 43,
+      "ts": "2026-08-06T14:38:54.395414+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Incident Analysis",
+      "status": "started",
+      "message": "Incident Analysis started",
+      "detail": "INC0012351",
+      "index": 44,
+      "ts": "2026-08-06T14:38:54.395992+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Incident Analysis",
+      "status": "running",
+      "message": "Classifying incident",
+      "detail": "INC0012351",
+      "index": 45,
+      "ts": "2026-08-06T14:38:54.396509+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Incident Analysis",
+      "status": "completed",
+      "message": "Classification complete",
+      "detail": "P2 incident affecting 3DEXPERIENCE (unknown). User-reported scheduled plm data synchronization job is failing.. High impact - requires immediate investigation.",
+      "index": 46,
+      "ts": "2026-08-06T14:38:54.397246+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Incident Analysis",
+      "status": "completed",
+      "message": "Incident Analysis completed",
+      "detail": "1.19 ms",
+      "index": 47,
+      "ts": "2026-08-06T14:38:54.397703+00:00",
+      "duration_ms": 1.19
+    },
+    {
+      "agent": "Log Analysis",
+      "status": "started",
+      "message": "Log Analysis started",
+      "detail": "INC0012351",
+      "index": 48,
+      "ts": "2026-08-06T14:38:54.398450+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Log Analysis",
+      "status": "running",
+      "message": "Parsing application logs",
+      "detail": "C:\\AAI Commandos\\data\\logs\\INC0012351.log",
+      "index": 49,
+      "ts": "2026-08-06T14:38:54.399354+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Log Analysis",
+      "status": "completed",
+      "message": "3 errors; primary=SYNC_FAILED x3",
+      "detail": "Parsed 6 log lines from 'SyncService'. Detected 3 error(s) across 1 signature(s); dominant signature 'SYNC_FAILED' with 3 occurrence(s).",
+      "index": 50,
+      "ts": "2026-08-06T14:38:54.401294+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Log Analysis",
+      "status": "completed",
+      "message": "Log Analysis completed",
+      "detail": "3.11 ms",
+      "index": 51,
+      "ts": "2026-08-06T14:38:54.402227+00:00",
+      "duration_ms": 3.11
+    },
+    {
+      "agent": "Knowledge RAG",
+      "status": "started",
+      "message": "Knowledge RAG started",
+      "detail": "INC0012351",
+      "index": 52,
+      "ts": "2026-08-06T14:38:54.402957+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Knowledge RAG",
+      "status": "running",
+      "message": "Querying knowledge base",
+      "detail": "INC0012351",
+      "index": 53,
+      "ts": "2026-08-06T14:38:54.403693+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Knowledge RAG",
+      "status": "completed",
+      "message": "17 results",
+      "detail": "top hit: historical_ticket INC4-2351-01 @83%",
+      "index": 54,
+      "ts": "2026-08-06T14:38:54.849007+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Knowledge RAG",
+      "status": "completed",
+      "message": "Knowledge RAG completed",
+      "detail": "445.97 ms",
+      "index": 55,
+      "ts": "2026-08-06T14:38:54.849657+00:00",
+      "duration_ms": 445.97
+    },
+    {
+      "agent": "Root Cause Analysis",
+      "status": "started",
+      "message": "Root Cause Analysis started",
+      "detail": "INC0012351",
+      "index": 56,
+      "ts": "2026-08-06T14:38:54.850257+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Root Cause Analysis",
+      "status": "running",
+      "message": "Correlating log + knowledge evidence",
+      "detail": "INC0012351",
+      "index": 57,
+      "ts": "2026-08-06T14:38:54.850676+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Root Cause Analysis",
+      "status": "completed",
+      "message": "Confidence 93%",
+      "detail": "Sync target endpoint unreachable or misconfigured firewall for the job handled by SyncService.",
+      "index": 58,
+      "ts": "2026-08-06T14:38:54.851320+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Root Cause Analysis",
+      "status": "completed",
+      "message": "Root Cause Analysis completed",
+      "detail": "1.19 ms",
+      "index": 59,
+      "ts": "2026-08-06T14:38:54.851864+00:00",
+      "duration_ms": 1.19
+    },
+    {
+      "agent": "Resolution Recommendation",
+      "status": "started",
+      "message": "Resolution Recommendation started",
+      "detail": "INC0012351",
+      "index": 60,
+      "ts": "2026-08-06T14:38:54.852233+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Resolution Recommendation",
+      "status": "running",
+      "message": "Ranking remediation options",
+      "detail": "INC0012351",
+      "index": 61,
+      "ts": "2026-08-06T14:38:54.852586+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Resolution Recommendation",
+      "status": "completed",
+      "message": "top: Restart the failed sync job @95%",
+      "detail": "Ranked fix list generated",
+      "index": 62,
+      "ts": "2026-08-06T14:38:54.853111+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Resolution Recommendation",
+      "status": "completed",
+      "message": "Resolution Recommendation completed",
+      "detail": "0.87 ms",
+      "index": 63,
+      "ts": "2026-08-06T14:38:54.853455+00:00",
+      "duration_ms": 0.87
+    },
+    {
+      "agent": "Automation",
+      "status": "started",
+      "message": "Automation started",
+      "detail": "INC0012351",
+      "index": 64,
+      "ts": "2026-08-06T14:38:54.853993+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Automation",
+      "status": "running",
+      "message": "Remediation (simulated)",
+      "detail": "INC0012351",
+      "index": 65,
+      "ts": "2026-08-06T14:38:54.854709+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Automation",
+      "status": "completed",
+      "message": "2/2 steps",
+      "detail": "simulated",
+      "index": 66,
+      "ts": "2026-08-06T14:38:54.855341+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Automation",
+      "status": "completed",
+      "message": "Automation completed",
+      "detail": "1.78 ms",
+      "index": 67,
+      "ts": "2026-08-06T14:38:54.856498+00:00",
+      "duration_ms": 1.78
+    },
+    {
+      "agent": "Incident Verification",
+      "status": "started",
+      "message": "Incident Verification started",
+      "detail": "INC0012351",
+      "index": 68,
+      "ts": "2026-08-06T14:38:54.857753+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Incident Verification",
+      "status": "running",
+      "message": "Running health check",
+      "detail": "INC0012351",
+      "index": 69,
+      "ts": "2026-08-06T14:38:54.858499+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Incident Verification",
+      "status": "completed",
+      "message": "Verification FAILED - escalation required",
+      "detail": "Health check FAIL: enovia-ctl sync status not reachable. Sync Service still failing; 'SYNC_FAILED' errors remain in the logs after remediation.",
+      "index": 70,
+      "ts": "2026-08-06T14:38:54.859306+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Incident Verification",
+      "status": "completed",
+      "message": "Incident Verification completed",
+      "detail": "1.47 ms",
+      "index": 71,
+      "ts": "2026-08-06T14:38:54.859973+00:00",
+      "duration_ms": 1.47
+    },
+    {
+      "agent": "Escalation",
+      "status": "started",
+      "message": "Escalation started",
+      "detail": "INC0012351",
+      "index": 72,
+      "ts": "2026-08-06T14:38:54.860545+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Escalation",
+      "status": "running",
+      "message": "Recommending support team",
+      "detail": "INC0012351",
+      "index": 73,
+      "ts": "2026-08-06T14:38:54.861309+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Escalation",
+      "status": "completed",
+      "message": "Escalated to Infrastructure Team",
+      "detail": "Target sync endpoint unreachable after firewall change; network infrastructure change required.",
+      "index": 74,
+      "ts": "2026-08-06T14:38:54.861875+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Escalation",
+      "status": "completed",
+      "message": "Escalation completed",
+      "detail": "1.12 ms",
+      "index": 75,
+      "ts": "2026-08-06T14:38:54.862429+00:00",
+      "duration_ms": 1.12
+    },
+    {
+      "agent": "Commander",
+      "status": "completed",
+      "message": "Escalated to Infrastructure Team",
+      "detail": "INC0012351",
+      "index": 76,
+      "ts": "2026-08-06T14:38:54.868289+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Report Generation",
+      "status": "started",
+      "message": "Report Generation started",
+      "detail": "INC0012351",
+      "index": 77,
+      "ts": "2026-08-06T14:38:54.868799+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Report Generation",
+      "status": "running",
+      "message": "Generating RCA report",
+      "detail": "INC0012351",
+      "index": 78,
+      "ts": "2026-08-06T14:38:54.869253+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Report Generation",
+      "status": "completed",
+      "message": "RCA report ready",
+      "detail": "escalation=True",
+      "index": 79,
+      "ts": "2026-08-06T14:38:54.869916+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Report Generation",
+      "status": "completed",
+      "message": "Report Generation completed",
+      "detail": "1.55 ms",
+      "index": 80,
+      "ts": "2026-08-06T14:38:54.870823+00:00",
+      "duration_ms": 1.55
+    },
+    {
+      "agent": "Commander",
+      "status": "completed",
+      "message": "ServiceNow updated with AI analysis",
+      "detail": "INC0012351",
+      "index": 81,
+      "ts": "2026-08-06T14:38:54.945283+00:00",
+      "duration_ms": null
+    }
+  ],
+  "duration_seconds": 0.564
+}

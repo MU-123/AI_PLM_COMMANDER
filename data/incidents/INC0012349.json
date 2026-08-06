@@ -1,0 +1,25 @@
+{
+  "number": "INC0012349",
+  "title": "Workflow Approval Failed",
+  "priority": "P2",
+  "state": "New",
+  "category": "Application",
+  "subcategory": "ENOVIA",
+  "short_description": "Engineering change workflow approval fails to advance.",
+  "description": "Change action approval workflow stops at the second approver. Error: \"Workflow approval failed: routing configuration missing for node Reviewer.\"",
+  "impact": "Medium",
+  "urgency": "Medium",
+  "assignment_group": "PLM Support L2",
+  "caller": "Thomas.Edison",
+  "created_at": "2026-08-05T10:00:00Z",
+  "log_file": "INC0012349.log",
+  "expected_root_cause": "Workflow routing configuration missing for the Reviewer approval node",
+  "expected_resolutions": [
+    "Verify workflow routing configuration for the approval node",
+    "Restart the workflow engine service",
+    "Re-assign the approver and retry the task"
+  ],
+  "expected_outcome": "Escalated",
+  "escalation_team": "L2 Support (Workflow Config)",
+  "escalation_reason": "Approval routing configuration change requires a workflow administrator."
+}

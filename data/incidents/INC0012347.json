@@ -1,0 +1,25 @@
+{
+  "number": "INC0012347",
+  "title": "CAD File Upload Failed",
+  "priority": "P2",
+  "state": "New",
+  "category": "Application",
+  "subcategory": "3DEXPERIENCE",
+  "short_description": "Uploading large CATPart files to 3DSpace fails mid-transfer.",
+  "description": "CAD file upload to 3DSpace fails at roughly 80% with error \"File upload failed: storage quota exceeded\". Occurs only with files larger than 1 GB.",
+  "impact": "Medium",
+  "urgency": "Medium",
+  "assignment_group": "PLM Support L1",
+  "caller": "Ada.Lovelace",
+  "created_at": "2026-08-05T09:30:00Z",
+  "log_file": "INC0012347.log",
+  "expected_root_cause": "Upload storage/temp quota exhausted on the file store",
+  "expected_resolutions": [
+    "Check and free storage / temp disk space",
+    "Restart the upload worker service",
+    "Clear upload cache and retry transfer"
+  ],
+  "expected_outcome": "Resolved",
+  "escalation_team": "",
+  "escalation_reason": ""
+}

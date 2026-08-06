@@ -1,0 +1,22 @@
+[
+  {
+    "number": "INC4-2351-01",
+    "title": "PLM sync stalled after manufacturing endpoint firewall update",
+    "description": "Scheduled engineering-to-manufacturing sync job timed out; target endpoint unreachable on the sync port.",
+    "state": "Resolved",
+    "root_cause": "Target sync endpoint unreachable after a firewall change disabled the PLM_SYNC_SVC rule.",
+    "resolution_solution": "Re-enabled the firewall rule and restarted the failed sync job via syncctl.",
+    "resolution_minutes": 55,
+    "resolved_by": "Ravi"
+  },
+  {
+    "number": "INC4-2351-02",
+    "title": "PLM sync flapping due to intermittent port block",
+    "description": "Sync job failed on multiple runs with timeouts; reachability to the target endpoint was intermittent.",
+    "state": "Resolved",
+    "root_cause": "Target sync endpoint unreachable after a firewall change left the rule disabled.",
+    "resolution_solution": "Verified endpoint reachability, re-enabled the firewall rule, and restored the job schedule.",
+    "resolution_minutes": 70,
+    "resolved_by": "Jonas"
+  }
+]

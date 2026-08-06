@@ -1,0 +1,8 @@
+2026-08-05 10:15:01,304 INFO  enovia-app pid=4420 svc=ENOVIACore msg="Starting search query for part PDF-2026-90"
+2026-08-05 10:15:02,551 WARN  enovia-app  pid=4420 svc=ENOVIACore msg="Connection pool 90% consumed"
+2026-08-05 10:15:03,208 ERROR enovia-app  pid=4420 svc=ENOVIACore msg="Connection timeout while accessing database"
+2026-08-05 10:15:06,100 WARN  enovia-app  pid=4420 svc=ENOVIACore msg="Connection pool exhausted, waiting"
+2026-08-05 10:15:09,441 ERROR enovia-app  pid=4420 svc=ENOVIACore msg="Connection timeout while accessing database"
+2026-08-05 10:15:12,888 ERROR enovia-app  pid=4420 svc=ENOVIACore msg="Cannot establish database connection: pool exhausted"
+2026-08-05 10:15:15,210 ERROR enovia-app  pid=4420 svc=ENOVIACore msg="Connection timeout while accessing database"
+2026-08-05 10:15:20,003 ERROR enovia-app  pid=4420 svc=ENOVIACore msg="Connection timeout while accessing database"

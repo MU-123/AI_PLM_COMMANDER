@@ -1,0 +1,22 @@
+[
+  {
+    "number": "INC4-2345-01",
+    "title": "CATIA model will not check in to 3DEXPERIENCE after nightly build",
+    "state": "Resolved",
+    "description": "Designer reported a hung check-in submission. The connector trace captured an open-drain timeout when the enovia-connector tried to reach the ENOVIA data source right after the deployment.",
+    "root_cause": "Stale connection pool in the enovia-connector left open connections pointing at the old data source endpoint after the nightly build.",
+    "resolved_solution": "Restarted the connector service and cleared the local connector cache, then confirmed the database port with a connectivity probe before retrying the check-in.",
+    "resolution_minutes": 22,
+    "resolved_by": "Aman Verma"
+  },
+  {
+    "number": "INC4-2345-02",
+    "title": "Intermittent check-in timeout for large assembly models",
+    "state": "Resolved",
+    "description": "Multiple designers hit a connection timeout while accessing ENOVIA only when submitting large assemblies. The connector service appeared healthy but did not respond to new requests.",
+    "root_cause": "Connector connection pool became saturated and would not recycle, so new check-in requests timed out against the ENOVIA data source.",
+    "resolved_solution": "Bounced the connector service and cleared the cached descriptors, which reset the pool and restored immediate responsiveness for large model uploads.",
+    "resolution_minutes": 18,
+    "resolved_by": "Priya Nair"
+  }
+]

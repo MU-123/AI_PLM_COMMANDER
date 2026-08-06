@@ -1,0 +1,22 @@
+[
+  {
+    "number": "INC4-2346-01",
+    "title": "User locked out of ENOVIA after repeated invalid credential attempts",
+    "state": "Resolved",
+    "description": "A user could not sign in to ENOVIA and their account became locked after entering a stale password several times. The auth service log recorded a lockout event for the account.",
+    "root_cause": "Credential mismatch in the authentication service left the stored password out of sync with the directory, triggering repeated submission failures.",
+    "resolved_solution": "Reset the password and cleared the lockout flag on the account, then restarted the authentication service to accept the corrected credentials.",
+    "resolution_minutes": 16,
+    "resolved_by": "Wei Chen"
+  },
+  {
+    "number": "INC4-2346-02",
+    "title": "Sign-in rejected because the IdP mapping for the user is invalid",
+    "state": "Resolved",
+    "description": "The client entered valid credentials but the auth flow failed during redirect because the user's SSO mapping referenced the wrong authority server, leaving the session blocked.",
+    "root_cause": "The SSO/IdP configuration for the user referenced a decommissioned directory, so the authentication service could not validate the user.",
+    "resolved_solution": "Corrected the SSO/IdP configuration to point at the current directory and reset the password so secure sign-in could complete.",
+    "resolution_minutes": 27,
+    "resolved_by": "Elena Rossi"
+  }
+]

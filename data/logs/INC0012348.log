@@ -1,0 +1,8 @@
+2026-08-05 09:45:01,100 INFO  license-client pid=9012 svc=CATIALicMsg="CATIA V5 requesting license CATIA_HD2"
+2026-08-05 09:45:02,400 WARN  license-client pid=9012 svc=CATIALicMsg="License server unreachable on port 27000"
+2026-08-05 09:45:05,210 ERROR license-client pid=9012 svc=CATIALicMsg="Cannot obtain a license: license server is unavailable"
+2026-08-05 09:45:09,118 ERROR license-client pid=9012 svc=CATIALicMsg="License checkout failed: FLEXlm not responding"
+2026-08-05 09:45:14,331 WARN  license-client pid=9012 svc=CATIALicMsg="License server unreachable on port 27000"
+2026-08-05 09:45:20,503 ERROR license-client pid=9012 svc=CATIALicMsg="Cannot obtain a license: license server is unavailable"
+2026-08-05 09:45:25,210 ERROR license-client pid=9012 svc=CATIALicMsg="License checkout failed: license pool exhausted"
+2026-08-05 09:45:30,100 ERROR license-client pid=9012 svc=CATIALicMsg="Cannot obtain a license: license server is unavailable"

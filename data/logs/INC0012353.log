@@ -1,0 +1,6 @@
+2026-08-04 09:00:02,210 INFO enovia-connector pid=1111 svc=ENOVIAConnector msg="Check-in started model A-2026-07"
+2026-08-04 09:00:06,408 ERROR enovia-connector pid=1111 svc=ENOVIAConnector msg="Connection timeout while accessing ENOVIA"
+2026-08-04 09:00:08,310 ERROR enovia-connector pid=1111 svc=ENOVIAConnector msg="Connection timeout while accessing ENOVIA"
+2026-08-04 09:00:11,050 INFO enovia-connector pid=1111 svc=ENOVIAConnector msg="Connector restart performed by support"
+2026-08-04 09:00:12,100 INFO enovia-connector pid=1111 svc=ENOVIAConnector msg="Check-in resumed after connector restart"
+2026-08-04 09:00:13,402 INFO enovia-connector pid=1111 svc=ENOVIAConnector msg="Check-in completed successfully"

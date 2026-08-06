@@ -1,0 +1,6 @@
+2026-08-05 10:45:01,100 INFO bom-import pid=3010 svc=ImportService msg="Starting BOM import file 'BOM-2026-A.xlsx'"
+2026-08-05 10:45:05,221 INFO bom-import pid=3010 svc=ImportService msg="Processing row 140 of 300"
+2026-08-05 10:45:06,701 WARN bom-import pid=3010 svc=ImportService msg="Row 144 references unknown material code MT-88"
+2026-08-05 10:45:07,112 ERROR bom-import pid=3010 svc=ImportService msg="BOM import failed: invalid material reference in row 144"
+2026-08-05 10:45:09,440 WARN bom-import pid=3010 svc=ImportService msg="Mapping for material codes incomplete"
+2026-08-05 10:45:11,208 ERROR bom-import pid=3010 svc=ImportService msg="BOM import failed: invalid material reference in row 144"

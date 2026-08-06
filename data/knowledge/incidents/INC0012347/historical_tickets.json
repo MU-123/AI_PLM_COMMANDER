@@ -1,0 +1,22 @@
+[
+  {
+    "number": "INC4-2347-01",
+    "title": "3DSpace upload stalls for large CATPart files",
+    "description": "User reports a 1.8 GB CATPart stalls at 62% during upload and never completes.",
+    "state": "Resolved",
+    "root_cause": "Upload storage and temp quota exhausted on the file store.",
+    "resolved_solution": "Freed the temp spill partition by deleting stale fragments and restarted the upload worker service.",
+    "resolution_minutes": 42,
+    "resolved_by": "Lucia"
+  },
+  {
+    "number": "INC4-2347-02",
+    "title": "Intermittent upload aborts tied to full upload cache",
+    "description": "Multiple small uploads began aborting mid-transfer after the shared cache directory filled with orphan chunks.",
+    "state": "Resolved",
+    "root_cause": "Upload storage/temp quota exhausted on the file store, inflating the dedicated upload cache.",
+    "resolved_solution": "Cleared the upload cache and retried the transfer; a purge job prevented a recurrence.",
+    "resolution_minutes": 26,
+    "resolved_by": "Sofia"
+  }
+]

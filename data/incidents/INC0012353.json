@@ -1,0 +1,25 @@
+{
+  "number": "INC0012353",
+  "title": "CATIA check-in timeout",
+  "priority": "P2",
+  "state": "Resolved",
+  "category": "Application",
+  "subcategory": "3DEXPERIENCE",
+  "short_description": "Transient CATIA check-in timeout on ENOVIA.",
+  "description": "Intermittent connection timeout while checking in CATIA models to ENOVIA.",
+  "impact": "Medium",
+  "urgency": "Medium",
+  "assignment_group": "PLM Support L2",
+  "caller": "James.Maxwell",
+  "created_at": "2026-08-04T09:00:00Z",
+  "resolved_at": "2026-08-04T10:12:00Z",
+  "log_file": "INC0012353.log",
+  "expected_root_cause": "Stale connection pool in ENOVIA connector; resolved by restart and cache clear",
+  "expected_resolutions": [
+    "Restart ENOVIA Connector service",
+    "Clear connector local cache"
+  ],
+  "expected_outcome": "Resolved",
+  "escalation_team": "",
+  "escalation_reason": ""
+}

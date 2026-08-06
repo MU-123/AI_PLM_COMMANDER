@@ -1,0 +1,811 @@
+{
+  "incident": {
+    "number": "INC0012352",
+    "title": "BOM Import Failed",
+    "priority": "P3",
+    "state": "Pending Escalation",
+    "category": "Application",
+    "subcategory": "ENOVIA",
+    "short_description": "Bill of Material import to ENOVIA fails.",
+    "description": "BOM spreadsheet import to ENOVIA fails with \"BOM import failed: invalid material reference in row 144\". Sporadic, only for a specific product family.",
+    "impact": "Low",
+    "urgency": "Low",
+    "assignment_group": "PLM Support L2",
+    "assigned_to": "Unassigned",
+    "caller": "Rosalind.Franklin",
+    "created_at": "2026-08-05T10:45:00Z",
+    "updated_at": "2026-08-06T14:24:38.061201Z",
+    "resolved_at": null,
+    "work_notes": [
+      {
+        "ts": "2026-08-06T14:24:37.978355+00:00",
+        "source": "PLM Commander",
+        "text": "Verification FAILED; escalated to PLM Admin. BOM import data correction is owned by the PLM data administrator."
+      },
+      {
+        "ts": "2026-08-06T14:24:37.987282+00:00",
+        "source": "PLM Commander",
+        "text": "PLM Commander AI copilot completed analysis. Suggested first action: Correct the offending row in the source data. Escalated to PLM Admin."
+      }
+    ],
+    "ai_analysis": {
+      "what_happened": "Bill of Material import to ENOVIA fails. Error: BOM import failed: invalid material reference in row 144",
+      "affected_applications": [
+        "ENOVIA"
+      ],
+      "primary_module": "unknown",
+      "severity": "P3",
+      "log_summary": "Parsed 6 log lines from 'ImportService'. Detected 2 error(s) across 1 signature(s); dominant signature 'BOM_IMPORT_FAILED' with 2 occurrence(s).",
+      "root_cause": {
+        "cause": "Invalid BOM data / mapping mismatch in the import performed by ImportService.",
+        "confidence": 0.89,
+        "supporting_evidence": [
+          "Dominant error: BOM_IMPORT_FAILED (count=2) in service ImportService",
+          "Knowledge hit: runbook 'runbook.md' (similarity 84%)",
+          "Knowledge hit: runbook 'runbook.md' (similarity 82%)",
+          "Knowledge hit: runbook 'runbook.md' (similarity 81%)",
+          "Incident INC0012352 - BOM Import Failed (priority P3)",
+          "Affected module: ENOVIA"
+        ],
+        "explanation": "Root cause is inferred by correlating the parsed log signatures, the retrieved knowledge base entries and the incident metadata for this specific incident. Confidence combines log evidence strength, knowledge corroboration and incident severity."
+      },
+      "recommendations": [
+        {
+          "action": "Correct the offending row in the source data",
+          "confidence": 0.94,
+          "detail": "Fixes the invalid material reference.",
+          "automated": false,
+          "command": "python bom_fix.py --row 144"
+        },
+        {
+          "action": "Check BOM import mapping configuration",
+          "confidence": 0.86,
+          "detail": "Validates the column mapping for the import.",
+          "automated": false,
+          "command": "enovia-ctl bom mapping-check"
+        },
+        {
+          "action": "Re-run the import after data correction",
+          "confidence": 0.84,
+          "detail": "Executes the corrected import.",
+          "automated": false,
+          "command": "enovia-ctl bom import --file <file>"
+        }
+      ],
+      "automation": {
+        "mode": "simulated",
+        "steps": [
+          {
+            "name": "Health check: Bom Import Failed",
+            "status": "completed",
+            "detail": "Simulated health probe passed: Validate BOM import data..",
+            "command": "enovia-ctl bom validate",
+            "result": true
+          }
+        ]
+      },
+      "verification": {
+        "health_check": "FAIL",
+        "service_status": "Down/Degraded",
+        "incident_status": "Pending Escalation",
+        "resolution_confidence": 0.2,
+        "is_resolved": false,
+        "detail": "Health check FAIL: enovia-ctl bom validate not reachable. BOM Import Service still failing; 'BOM_IMPORT_FAILED' errors remain in the logs after remediation."
+      },
+      "escalation": {
+        "recommended_team": "PLM Admin",
+        "reason": "BOM import data correction is owned by the PLM data administrator.",
+        "next_action": "Hand off to PLM Admin to apply 'Correct the offending row in the source data' under PLM Admin ownership, then re-verify the service health.",
+        "escalated": true
+      },
+      "report_markdown": "# RCA Report - INC0012352\n\n**Title:** BOM Import Failed\n**Generated:** 2026-08-06T14:24:37.983397+00:00\n\n## Summary\nBOM Import Failed. BOM spreadsheet import to ENOVIA fails with \"BOM import failed: invalid material reference in row 144\". Sporadic, only for a specific product family.. Log analysis identified 2 error(s); root cause assessed at 89% confidence. simulated remediation did not resolve the issue; verification FAILED and the incident is escalated to PLM Admin.\n\n## Root Cause Analysis\n- **Cause:** Invalid BOM data / mapping mismatch in the import performed by ImportService.\n- **Confidence:** 89%\n- **Evidence:**\n  - Dominant error: BOM_IMPORT_FAILED (count=2) in service ImportService\n  - Knowledge hit: runbook 'runbook.md' (similarity 84%)\n  - Knowledge hit: runbook 'runbook.md' (similarity 82%)\n  - Knowledge hit: runbook 'runbook.md' (similarity 81%)\n  - Incident INC0012352 - BOM Import Failed (priority P3)\n  - Affected module: ENOVIA\n\n## Log Highlights\n- BOM_IMPORT_FAILED x2 (ImportService)\n\n## Knowledge References\n- runbook: runbook.md (84%)\n- runbook: runbook.md (82%)\n- runbook: runbook.md (81%)\n- historical_ticket: INC4-2352-02 (81%)\n- teams_history: teams.md (81%)\n- historical_ticket: INC4-2352-01 (80%)\n- engineer_notes: engineer_notes.md (80%)\n- engineer_notes: engineer_notes.md (78%)\n- runbook: runbook.md (75%)\n- engineer_notes: engineer_notes.md (75%)\n- runbook: runbook.md (72%)\n- sop: sop.md (72%)\n- sop: sop.md (70%)\n- teams_history: teams.md (60%)\n- runbook: runbook.md (56%)\n- sop: sop.md (52%)\n- sop: sop.md (28%)\n\n## Recommended Actions\n- Correct the offending row in the source data (94%)\n- Check BOM import mapping configuration (86%)\n- Re-run the import after data correction (84%)\n\n## Automation Performed\n- Health check: Bom Import Failed - completed\n\n## Verification\n- **Result:** Incident Requires Escalation\n- **Health Check:** FAIL\n- **Service Status:** Down/Degraded\n- **Recommended Team:** PLM Admin\n- **Reason:** BOM import data correction is owned by the PLM data administrator.\n- **Next Action:** Hand off to PLM Admin to apply 'Correct the offending row in the source data' under PLM Admin ownership, then re-verify the service health.",
+      "ai_confidence": 0.89
+    },
+    "extended": {},
+    "log_file": "INC0012352.log",
+    "expected_root_cause": "Invalid material reference / BOM mapping mismatch in the import template",
+    "expected_resolutions": [
+      "Correct the offending row in the source data",
+      "Check BOM import mapping configuration",
+      "Re-run the import after data correction"
+    ],
+    "expected_outcome": "Escalated",
+    "escalation_team": "PLM Admin",
+    "escalation_reason": "BOM import data correction is owned by the PLM data administrator."
+  },
+  "incident_analysis": {
+    "what_happened": "Bill of Material import to ENOVIA fails. Error: BOM import failed: invalid material reference in row 144",
+    "affected_applications": [
+      "ENOVIA"
+    ],
+    "primary_module": "unknown",
+    "severity": "P3",
+    "category": "Application",
+    "subcategory": "ENOVIA",
+    "assessment": "P3 incident affecting ENOVIA (unknown). User-reported bill of material import to enovia fails.. High impact - requires immediate investigation."
+  },
+  "log_analysis": {
+    "total_lines": 6,
+    "errors_found": 2,
+    "primary_error": {
+      "line": "2026-08-05 10:45:07,112 ERROR bom-import pid=3010 svc=ImportService msg=\"BOM import failed: invalid material reference in row 144\"",
+      "timestamp": "2026-08-05 10:45:07,112",
+      "level": "ERROR",
+      "message": "BOM import failed: invalid material reference in row 144",
+      "service": "ImportService",
+      "error_type": "BOM_IMPORT_FAILED",
+      "count": 2,
+      "matched": true
+    },
+    "evidence": [
+      {
+        "line": "2026-08-05 10:45:07,112 ERROR bom-import pid=3010 svc=ImportService msg=\"BOM import failed: invalid material reference in row 144\"",
+        "timestamp": "2026-08-05 10:45:07,112",
+        "level": "ERROR",
+        "message": "BOM import failed: invalid material reference in row 144",
+        "service": "ImportService",
+        "error_type": "BOM_IMPORT_FAILED",
+        "count": 2,
+        "matched": true
+      }
+    ],
+    "summary": "Parsed 6 log lines from 'ImportService'. Detected 2 error(s) across 1 signature(s); dominant signature 'BOM_IMPORT_FAILED' with 2 occurrence(s)."
+  },
+  "knowledge": {
+    "query": "BOM Import Failed Application ENOVIA Bill of Material import to ENOVIA fails. BOM spreadsheet import to ENOVIA fails with \"BOM import failed: invalid material reference in row 144\". Sporadic, only for a specific product family. BOM_IMPORT_FAILED",
+    "hits": [
+      {
+        "source_type": "runbook",
+        "source": "runbook.md",
+        "title": "INC0012352 — BOM Import Failed",
+        "snippet": "1. Review the import job log to identify the offending row:\n   `bom_import log --latest`\n2. Locate the bad material reference:\n   `enovia item validate --field material_reference`\n3. Inspect the mapping configuration:\n   `enovia bom mapping get --name default_import`\n4. Cross-check the offending row in the source data:\n   `Get-Content bom_import.xlsx` (inspect Material column)\n5. Correct the mater",
+        "similarity": 0.843,
+        "resolved_solution": null,
+        "incident": "INC0012352"
+      },
+      {
+        "source_type": "runbook",
+        "source": "runbook.md",
+        "title": "INC0012352 — BOM Import Failed",
+        "snippet": "Re-validate the corrected entry: `enovia item validate --row 87`\n7. Re-run the import:\n   `enovia bom-import run --input bom_import.xlsx`",
+        "similarity": 0.815,
+        "resolved_solution": null,
+        "incident": "INC0012352"
+      },
+      {
+        "source_type": "runbook",
+        "source": "runbook.md",
+        "title": "INC0012352 — BOM Import Failed",
+        "snippet": "Bill of Material import to ENOVIA fails. The import job aborts with a validation error before any items are created.",
+        "similarity": 0.807,
+        "resolved_solution": null,
+        "incident": "INC0012352"
+      },
+      {
+        "source_type": "historical_ticket",
+        "source": "INC4-2352-02",
+        "title": "BOM mapping mismatch blocking ENOVIA import",
+        "snippet": "Historical incident INC4-2352-02: BOM mapping mismatch blocking ENOVIA import. BOM import failed because the template column mapped to a material code different from the source value. Root cause: BOM mapping mismatch in the import template caused an invalid material reference.. Resolution:",
+        "similarity": 0.807,
+        "resolved_solution": "",
+        "incident": "INC0012352"
+      },
+      {
+        "source_type": "teams_history",
+        "source": "teams.md",
+        "title": "INC0012352 — Teams Chat",
+        "snippet": "**Isabel:** The BOM import to ENOVIA just failed. It aborted validation and nothing was created.\n\n**Isabel:** Pulling the job log now to find which row failed.\n\n**Daniel:** The log points to row 87 — the material reference in that cell does not exist in the master data.\n\n**Yuki:** I compared it to the BOM import mapping config. The template column maps to a material code, but the source data has a",
+        "similarity": 0.806,
+        "resolved_solution": null,
+        "incident": "INC0012352"
+      },
+      {
+        "source_type": "historical_ticket",
+        "source": "INC4-2352-01",
+        "title": "BOM import rejected on invalid material reference",
+        "snippet": "Historical incident INC4-2352-01: BOM import rejected on invalid material reference. ENOVIA BOM import aborted validation on a row containing a material code absent from the master data. Root cause: Invalid material reference in the source BOM caused a mapping mismatch in the import template.. Resolution:",
+        "similarity": 0.805,
+        "resolved_solution": "",
+        "incident": "INC0012352"
+      },
+      {
+        "source_type": "engineer_notes",
+        "source": "engineer_notes.md",
+        "title": "INC0012352 — Engineer Notes",
+        "snippet": "1. Validate a single offending row after editing the source data:\n   `enovia item validate --row 87`\n   — Confirms the corrected material reference resolves before the full import.\n\n2. Fix the material reference directly in the source workbook:\n   `enovia bom-import patch --row 87 --field material_reference`\n   — Corrects the bad value in the source data without re-editing the file.\n\n3. Re-run the",
+        "similarity": 0.8,
+        "resolved_solution": null,
+        "incident": "INC0012352"
+      },
+      {
+        "source_type": "engineer_notes",
+        "source": "engineer_notes.md",
+        "title": "INC0012352 — Engineer Notes",
+        "snippet": "port run --input bom_import.xlsx`\n   — Reprocesses the corrected BOM into ENOVIA.",
+        "similarity": 0.776,
+        "resolved_solution": null,
+        "incident": "INC0012352"
+      },
+      {
+        "source_type": "runbook",
+        "source": "runbook.md",
+        "title": "INC0012352 — BOM Import Failed",
+        "snippet": "- Add data validation rules to block unknown material references at import time.\n- Reconcile the BOM template mapping against ENOVIA master data before each import.",
+        "similarity": 0.75,
+        "resolved_solution": null,
+        "incident": "INC0012352"
+      },
+      {
+        "source_type": "engineer_notes",
+        "source": "engineer_notes.md",
+        "title": "INC0012352 — Engineer Notes",
+        "snippet": "- The import aborts during validation, so no partial BOM data is written to ENOVIA — safe to re-run after correction.\n- The failing row is always flagged with its row number in the job log; always check that first.\n- A missing material reference in the source is nearly always a mapping mismatch in the template, not a system fault.",
+        "similarity": 0.75,
+        "resolved_solution": null,
+        "incident": "INC0012352"
+      },
+      {
+        "source_type": "runbook",
+        "source": "runbook.md",
+        "title": "INC0012352 — BOM Import Failed",
+        "snippet": "- ENOVIA BOM import service\n- Import template / mapping configuration\n- Source Microsoft Excel BOM workbook\n- Material reference master data",
+        "similarity": 0.723,
+        "resolved_solution": null,
+        "incident": "INC0012352"
+      },
+      {
+        "source_type": "sop",
+        "source": "sop.md",
+        "title": "INC0012352 — SOP: BOM Import Failed",
+        "snippet": "Standard procedure for diagnosing and correcting failed Bill of Material imports into ENOVIA.",
+        "similarity": 0.715,
+        "resolved_solution": null,
+        "incident": "INC0012352"
+      },
+      {
+        "source_type": "sop",
+        "source": "sop.md",
+        "title": "INC0012352 — SOP: BOM Import Failed",
+        "snippet": "1. Acknowledge the import failure alert and open the import job log.\n2. Identify the offending row reported by the validator.\n3. Compare the row value against the BOM import mapping configuration.\n4. Correct the material reference in the source data or fix the mapping.\n5. Re-validate the corrected row before rerunning.\n6. Re-run the import and confirm the BOM loads completely.",
+        "similarity": 0.703,
+        "resolved_solution": null,
+        "incident": "INC0012352"
+      },
+      {
+        "source_type": "teams_history",
+        "source": "teams.md",
+        "title": "INC0012352 — Teams Chat",
+        "snippet": "al reference in row 87 of the source workbook.\n\n**Daniel:** Mapping looks correct once the value is fixed. Re-validating the corrected row.\n\n**Isabel:** Re-running the import. It completed with the full BOM loaded.",
+        "similarity": 0.596,
+        "resolved_solution": null,
+        "incident": "INC0012352"
+      },
+      {
+        "source_type": "runbook",
+        "source": "runbook.md",
+        "title": "INC0012352 — BOM Import Failed",
+        "snippet": "Escalate to the ENOVIA data steward if the material master is missing values, and to the CAD/PDM team if the mapping configuration is outdated.",
+        "similarity": 0.559,
+        "resolved_solution": null,
+        "incident": "INC0012352"
+      },
+      {
+        "source_type": "sop",
+        "source": "sop.md",
+        "title": "INC0012352 — SOP: BOM Import Failed",
+        "snippet": "If imports keep failing on the same material reference, the root cause is a mapping mismatch in the template. Update the mapping configuration so future rows resolve correctly.",
+        "similarity": 0.52,
+        "resolved_solution": null,
+        "incident": "INC0012352"
+      },
+      {
+        "source_type": "sop",
+        "source": "sop.md",
+        "title": "INC0012352 — SOP: BOM Import Failed",
+        "snippet": "- Initial triage: 10 minutes\n- Identify offending row: 20 minutes\n- Data correction + mapping check: 30 minutes\n- Import re-run complete: 1 hour",
+        "similarity": 0.277,
+        "resolved_solution": null,
+        "incident": "INC0012352"
+      }
+    ]
+  },
+  "root_cause": {
+    "cause": "Invalid BOM data / mapping mismatch in the import performed by ImportService.",
+    "confidence": 0.89,
+    "supporting_evidence": [
+      "Dominant error: BOM_IMPORT_FAILED (count=2) in service ImportService",
+      "Knowledge hit: runbook 'runbook.md' (similarity 84%)",
+      "Knowledge hit: runbook 'runbook.md' (similarity 82%)",
+      "Knowledge hit: runbook 'runbook.md' (similarity 81%)",
+      "Incident INC0012352 - BOM Import Failed (priority P3)",
+      "Affected module: ENOVIA"
+    ],
+    "explanation": "Root cause is inferred by correlating the parsed log signatures, the retrieved knowledge base entries and the incident metadata for this specific incident. Confidence combines log evidence strength, knowledge corroboration and incident severity."
+  },
+  "resolution": {
+    "recommendations": [
+      {
+        "action": "Correct the offending row in the source data",
+        "confidence": 0.94,
+        "detail": "Fixes the invalid material reference.",
+        "automated": false,
+        "command": "python bom_fix.py --row 144"
+      },
+      {
+        "action": "Check BOM import mapping configuration",
+        "confidence": 0.86,
+        "detail": "Validates the column mapping for the import.",
+        "automated": false,
+        "command": "enovia-ctl bom mapping-check"
+      },
+      {
+        "action": "Re-run the import after data correction",
+        "confidence": 0.84,
+        "detail": "Executes the corrected import.",
+        "automated": false,
+        "command": "enovia-ctl bom import --file <file>"
+      }
+    ]
+  },
+  "automation": {
+    "mode": "simulated",
+    "steps": [
+      {
+        "name": "Health check: Bom Import Failed",
+        "status": "completed",
+        "detail": "Simulated health probe passed: Validate BOM import data..",
+        "command": "enovia-ctl bom validate",
+        "result": true
+      }
+    ]
+  },
+  "verification": {
+    "health_check": "FAIL",
+    "service_status": "Down/Degraded",
+    "incident_status": "Pending Escalation",
+    "resolution_confidence": 0.2,
+    "is_resolved": false,
+    "detail": "Health check FAIL: enovia-ctl bom validate not reachable. BOM Import Service still failing; 'BOM_IMPORT_FAILED' errors remain in the logs after remediation."
+  },
+  "escalation": {
+    "recommended_team": "PLM Admin",
+    "reason": "BOM import data correction is owned by the PLM data administrator.",
+    "next_action": "Hand off to PLM Admin to apply 'Correct the offending row in the source data' under PLM Admin ownership, then re-verify the service health.",
+    "escalated": true
+  },
+  "report": {
+    "incident_number": "INC0012352",
+    "title": "BOM Import Failed",
+    "summary": "BOM Import Failed. BOM spreadsheet import to ENOVIA fails with \"BOM import failed: invalid material reference in row 144\". Sporadic, only for a specific product family.. Log analysis identified 2 error(s); root cause assessed at 89% confidence. simulated remediation did not resolve the issue; verification FAILED and the incident is escalated to PLM Admin.",
+    "root_cause": {
+      "cause": "Invalid BOM data / mapping mismatch in the import performed by ImportService.",
+      "confidence": 0.89,
+      "supporting_evidence": [
+        "Dominant error: BOM_IMPORT_FAILED (count=2) in service ImportService",
+        "Knowledge hit: runbook 'runbook.md' (similarity 84%)",
+        "Knowledge hit: runbook 'runbook.md' (similarity 82%)",
+        "Knowledge hit: runbook 'runbook.md' (similarity 81%)",
+        "Incident INC0012352 - BOM Import Failed (priority P3)",
+        "Affected module: ENOVIA"
+      ],
+      "explanation": "Root cause is inferred by correlating the parsed log signatures, the retrieved knowledge base entries and the incident metadata for this specific incident. Confidence combines log evidence strength, knowledge corroboration and incident severity."
+    },
+    "log_highlights": [
+      "BOM_IMPORT_FAILED x2 (ImportService)"
+    ],
+    "knowledge_references": [
+      "runbook: runbook.md (84%)",
+      "runbook: runbook.md (82%)",
+      "runbook: runbook.md (81%)",
+      "historical_ticket: INC4-2352-02 (81%)",
+      "teams_history: teams.md (81%)",
+      "historical_ticket: INC4-2352-01 (80%)",
+      "engineer_notes: engineer_notes.md (80%)",
+      "engineer_notes: engineer_notes.md (78%)",
+      "runbook: runbook.md (75%)",
+      "engineer_notes: engineer_notes.md (75%)",
+      "runbook: runbook.md (72%)",
+      "sop: sop.md (72%)",
+      "sop: sop.md (70%)",
+      "teams_history: teams.md (60%)",
+      "runbook: runbook.md (56%)",
+      "sop: sop.md (52%)",
+      "sop: sop.md (28%)"
+    ],
+    "recommendations": [
+      "Correct the offending row in the source data (94%)",
+      "Check BOM import mapping configuration (86%)",
+      "Re-run the import after data correction (84%)"
+    ],
+    "automation_performed": [
+      "Health check: Bom Import Failed - completed"
+    ],
+    "resolved": false,
+    "escalation_team": "PLM Admin",
+    "escalation_reason": "BOM import data correction is owned by the PLM data administrator.",
+    "escalation_next_action": "Hand off to PLM Admin to apply 'Correct the offending row in the source data' under PLM Admin ownership, then re-verify the service health.",
+    "escaltion_recommended": true,
+    "generated_at": "2026-08-06T14:24:37.983397Z"
+  },
+  "timeline": [
+    {
+      "agent": "ServiceNow",
+      "status": "running",
+      "message": "Fetching incident from ServiceNow...",
+      "detail": "Requesting incident INC0012352 from mock instance",
+      "ts": "fetch",
+      "index": -2,
+      "duration_ms": null
+    },
+    {
+      "agent": "ServiceNow",
+      "status": "completed",
+      "message": "Incident fetched",
+      "detail": "Incident INC0012352 received from ServiceNow",
+      "ts": "fetch",
+      "index": -1,
+      "duration_ms": null
+    },
+    {
+      "agent": "Commander",
+      "status": "started",
+      "message": "Commander started",
+      "detail": "INC0012352",
+      "index": 1,
+      "ts": "2026-08-06T14:24:35.542284+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Commander",
+      "status": "info",
+      "message": "Knowledge index ready",
+      "detail": "132 chunks indexed",
+      "index": 2,
+      "ts": "2026-08-06T14:24:37.319661+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Incident Analysis",
+      "status": "started",
+      "message": "Incident Analysis started",
+      "detail": "INC0012352",
+      "index": 3,
+      "ts": "2026-08-06T14:24:37.321468+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Incident Analysis",
+      "status": "running",
+      "message": "Classifying incident",
+      "detail": "INC0012352",
+      "index": 4,
+      "ts": "2026-08-06T14:24:37.323496+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Incident Analysis",
+      "status": "completed",
+      "message": "Classification complete",
+      "detail": "P3 incident affecting ENOVIA (unknown). User-reported bill of material import to enovia fails.. High impact - requires immediate investigation.",
+      "index": 5,
+      "ts": "2026-08-06T14:24:37.324757+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Incident Analysis",
+      "status": "completed",
+      "message": "Incident Analysis completed",
+      "detail": "4.15 ms",
+      "index": 6,
+      "ts": "2026-08-06T14:24:37.327652+00:00",
+      "duration_ms": 4.15
+    },
+    {
+      "agent": "Log Analysis",
+      "status": "started",
+      "message": "Log Analysis started",
+      "detail": "INC0012352",
+      "index": 7,
+      "ts": "2026-08-06T14:24:37.327986+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Log Analysis",
+      "status": "running",
+      "message": "Parsing application logs",
+      "detail": "C:\\AAI Commandos\\data\\logs\\INC0012352.log",
+      "index": 8,
+      "ts": "2026-08-06T14:24:37.328575+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Log Analysis",
+      "status": "completed",
+      "message": "2 errors; primary=BOM_IMPORT_FAILED x2",
+      "detail": "Parsed 6 log lines from 'ImportService'. Detected 2 error(s) across 1 signature(s); dominant signature 'BOM_IMPORT_FAILED' with 2 occurrence(s).",
+      "index": 9,
+      "ts": "2026-08-06T14:24:37.333216+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Log Analysis",
+      "status": "completed",
+      "message": "Log Analysis completed",
+      "detail": "6.08 ms",
+      "index": 10,
+      "ts": "2026-08-06T14:24:37.334286+00:00",
+      "duration_ms": 6.08
+    },
+    {
+      "agent": "Knowledge RAG",
+      "status": "started",
+      "message": "Knowledge RAG started",
+      "detail": "INC0012352",
+      "index": 11,
+      "ts": "2026-08-06T14:24:37.336304+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Knowledge RAG",
+      "status": "running",
+      "message": "Querying knowledge base",
+      "detail": "INC0012352",
+      "index": 12,
+      "ts": "2026-08-06T14:24:37.337703+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Knowledge RAG",
+      "status": "completed",
+      "message": "17 results",
+      "detail": "top hit: runbook runbook.md @84%",
+      "index": 13,
+      "ts": "2026-08-06T14:24:37.953836+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Knowledge RAG",
+      "status": "completed",
+      "message": "Knowledge RAG completed",
+      "detail": "617.36 ms",
+      "index": 14,
+      "ts": "2026-08-06T14:24:37.955051+00:00",
+      "duration_ms": 617.36
+    },
+    {
+      "agent": "Root Cause Analysis",
+      "status": "started",
+      "message": "Root Cause Analysis started",
+      "detail": "INC0012352",
+      "index": 15,
+      "ts": "2026-08-06T14:24:37.956796+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Root Cause Analysis",
+      "status": "running",
+      "message": "Correlating log + knowledge evidence",
+      "detail": "INC0012352",
+      "index": 16,
+      "ts": "2026-08-06T14:24:37.958052+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Root Cause Analysis",
+      "status": "completed",
+      "message": "Confidence 89%",
+      "detail": "Invalid BOM data / mapping mismatch in the import performed by ImportService.",
+      "index": 17,
+      "ts": "2026-08-06T14:24:37.958994+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Root Cause Analysis",
+      "status": "completed",
+      "message": "Root Cause Analysis completed",
+      "detail": "3.28 ms",
+      "index": 18,
+      "ts": "2026-08-06T14:24:37.961330+00:00",
+      "duration_ms": 3.28
+    },
+    {
+      "agent": "Resolution Recommendation",
+      "status": "started",
+      "message": "Resolution Recommendation started",
+      "detail": "INC0012352",
+      "index": 19,
+      "ts": "2026-08-06T14:24:37.963211+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Resolution Recommendation",
+      "status": "running",
+      "message": "Ranking remediation options",
+      "detail": "INC0012352",
+      "index": 20,
+      "ts": "2026-08-06T14:24:37.964979+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Resolution Recommendation",
+      "status": "completed",
+      "message": "top: Correct the offending row in the source data @94%",
+      "detail": "Ranked fix list generated",
+      "index": 21,
+      "ts": "2026-08-06T14:24:37.966722+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Resolution Recommendation",
+      "status": "completed",
+      "message": "Resolution Recommendation completed",
+      "detail": "2.77 ms",
+      "index": 22,
+      "ts": "2026-08-06T14:24:37.967753+00:00",
+      "duration_ms": 2.77
+    },
+    {
+      "agent": "Automation",
+      "status": "started",
+      "message": "Automation started",
+      "detail": "INC0012352",
+      "index": 23,
+      "ts": "2026-08-06T14:24:37.968484+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Automation",
+      "status": "running",
+      "message": "Remediation (simulated)",
+      "detail": "INC0012352",
+      "index": 24,
+      "ts": "2026-08-06T14:24:37.969257+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Automation",
+      "status": "completed",
+      "message": "1/1 steps",
+      "detail": "simulated",
+      "index": 25,
+      "ts": "2026-08-06T14:24:37.970070+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Automation",
+      "status": "completed",
+      "message": "Automation completed",
+      "detail": "1.45 ms",
+      "index": 26,
+      "ts": "2026-08-06T14:24:37.970706+00:00",
+      "duration_ms": 1.45
+    },
+    {
+      "agent": "Incident Verification",
+      "status": "started",
+      "message": "Incident Verification started",
+      "detail": "INC0012352",
+      "index": 27,
+      "ts": "2026-08-06T14:24:37.971190+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Incident Verification",
+      "status": "running",
+      "message": "Running health check",
+      "detail": "INC0012352",
+      "index": 28,
+      "ts": "2026-08-06T14:24:37.971681+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Incident Verification",
+      "status": "completed",
+      "message": "Verification FAILED - escalation required",
+      "detail": "Health check FAIL: enovia-ctl bom validate not reachable. BOM Import Service still failing; 'BOM_IMPORT_FAILED' errors remain in the logs after remediation.",
+      "index": 29,
+      "ts": "2026-08-06T14:24:37.972529+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Incident Verification",
+      "status": "completed",
+      "message": "Incident Verification completed",
+      "detail": "1.19 ms",
+      "index": 30,
+      "ts": "2026-08-06T14:24:37.972865+00:00",
+      "duration_ms": 1.19
+    },
+    {
+      "agent": "Escalation",
+      "status": "started",
+      "message": "Escalation started",
+      "detail": "INC0012352",
+      "index": 31,
+      "ts": "2026-08-06T14:24:37.973162+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Escalation",
+      "status": "running",
+      "message": "Recommending support team",
+      "detail": "INC0012352",
+      "index": 32,
+      "ts": "2026-08-06T14:24:37.973641+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Escalation",
+      "status": "completed",
+      "message": "Escalated to PLM Admin",
+      "detail": "BOM import data correction is owned by the PLM data administrator.",
+      "index": 33,
+      "ts": "2026-08-06T14:24:37.974334+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Escalation",
+      "status": "completed",
+      "message": "Escalation completed",
+      "detail": "1.36 ms",
+      "index": 34,
+      "ts": "2026-08-06T14:24:37.975010+00:00",
+      "duration_ms": 1.36
+    },
+    {
+      "agent": "Commander",
+      "status": "completed",
+      "message": "Escalated to PLM Admin",
+      "detail": "INC0012352",
+      "index": 35,
+      "ts": "2026-08-06T14:24:37.981041+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Report Generation",
+      "status": "started",
+      "message": "Report Generation started",
+      "detail": "INC0012352",
+      "index": 36,
+      "ts": "2026-08-06T14:24:37.981941+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Report Generation",
+      "status": "running",
+      "message": "Generating RCA report",
+      "detail": "INC0012352",
+      "index": 37,
+      "ts": "2026-08-06T14:24:37.982609+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Report Generation",
+      "status": "completed",
+      "message": "RCA report ready",
+      "detail": "escalation=True",
+      "index": 38,
+      "ts": "2026-08-06T14:24:37.983476+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Report Generation",
+      "status": "completed",
+      "message": "Report Generation completed",
+      "detail": "1.6 ms",
+      "index": 39,
+      "ts": "2026-08-06T14:24:37.984211+00:00",
+      "duration_ms": 1.6
+    },
+    {
+      "agent": "Commander",
+      "status": "completed",
+      "message": "ServiceNow updated with AI analysis",
+      "detail": "INC0012352",
+      "index": 40,
+      "ts": "2026-08-06T14:24:38.063632+00:00",
+      "duration_ms": null
+    }
+  ],
+  "duration_seconds": 2.522
+}

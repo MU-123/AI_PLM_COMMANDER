@@ -1,0 +1,22 @@
+[
+  {
+    "number": "INC4-2348-01",
+    "title": "CATIA V5 cannot obtain a license from FLEXlm server",
+    "description": "All CATIA users on one floor fail to check out design features to the license server responding.",
+    "state": "Resolved",
+    "root_cause": "FLEXlm license server ceased answering on port 4085 due a firewall rule in the wrong zone.",
+    "resolved_solution": "Repointed the firewall rule to the correct security zone and re-verified connectivity.",
+    "resolution_minutes": 34,
+    "resolved_by": "Suresh"
+  },
+  {
+    "number": "INC4-2348-02",
+    "title": "License pool exhausted for CATIA surface modeling",
+    "description": "Some features disappeared from lmstat with zero available seats during the afternoon batch.",
+    "state": "Resolved",
+    "root_cause": "FLEXlm license pool exhausted because concurrent designers held all allocated seats.",
+    "resolved_solution": "Restarted the license service and confirmed the vendable seat count; monitored peak usage.",
+    "resolution_minutes": 18,
+    "resolved_by": "Neha"
+  }
+]

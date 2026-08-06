@@ -1,0 +1,7 @@
+2026-08-03 08:00:03,112 INFO auth-service pid=9001 svc=AuthService msg="Login request for mfaraday@ds.com"
+2026-08-03 08:00:06,221 WARN auth-service pid=9001 svc=AuthService msg="Invalid credentials supplied for mfaraday@ds.com"
+2026-08-03 08:00:08,408 ERROR auth-service pid=9001 svc=AuthService msg="Login failed: authentication against IdP rejected"
+2026-08-03 08:00:12,001 WARN auth-service pid=9001 svc=AuthService msg="Account mfaraday@ds.com is now LOCKED"
+2026-08-03 08:00:15,118 ERROR auth-service pid=9001 svc=AuthService msg="Login rejected: account locked"
+2026-08-03 08:01:10,300 INFO auth-service pid=9001 svc=AuthService msg="Password reset applied by support"
+2026-08-03 08:01:12,110 INFO auth-service pid=9001 svc=AuthService msg="Login succeeded after password reset"

@@ -1,0 +1,22 @@
+[
+  {
+    "number": "INC4-2352-01",
+    "title": "BOM import rejected on invalid material reference",
+    "description": "ENOVIA BOM import aborted validation on a row containing a material code absent from the master data.",
+    "state": "Resolved",
+    "root_cause": "Invalid material reference in the source BOM caused a mapping mismatch in the import template.",
+    "resolution_solution": "Corrected the offending row in the source data and re-ran the BOM import.",
+    "resolution_minutes": 40,
+    "resolved_by": "Isabel"
+  },
+  {
+    "number": "INC4-2352-02",
+    "title": "BOM mapping mismatch blocking ENOVIA import",
+    "description": "BOM import failed because the template column mapped to a material code different from the source value.",
+    "state": "Resolved",
+    "root_cause": "BOM mapping mismatch in the import template caused an invalid material reference.",
+    "resolution_solution": "Checked and corrected the BOM import mapping configuration, then re-ran the import.",
+    "resolution_minutes": 65,
+    "resolved_by": "Daniel"
+  }
+]

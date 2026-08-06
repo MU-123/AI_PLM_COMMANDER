@@ -1,0 +1,770 @@
+{
+  "incident": {
+    "number": "INC0012347",
+    "title": "CAD File Upload Failed",
+    "priority": "P2",
+    "state": "Resolved",
+    "category": "Application",
+    "subcategory": "3DEXPERIENCE",
+    "short_description": "Uploading large CATPart files to 3DSpace fails mid-transfer.",
+    "description": "CAD file upload to 3DSpace fails at roughly 80% with error \"File upload failed: storage quota exceeded\". Occurs only with files larger than 1 GB.",
+    "impact": "Medium",
+    "urgency": "Medium",
+    "assignment_group": "PLM Support L1",
+    "assigned_to": "Unassigned",
+    "caller": "Ada.Lovelace",
+    "created_at": "2026-08-05T09:30:00Z",
+    "updated_at": "2026-08-06T15:14:17.663846Z",
+    "resolved_at": "2026-08-06T15:14:14.992393Z",
+    "work_notes": [
+      {
+        "ts": "2026-08-06T15:14:14.994777+00:00",
+        "source": "PLM Commander",
+        "text": "Incident verified: health check PASS, service Running. Resolved by automation."
+      },
+      {
+        "ts": "2026-08-06T15:14:15.001985+00:00",
+        "source": "PLM Commander",
+        "text": "PLM Commander AI copilot completed analysis. Suggested first action: Check and free storage / temp disk space. Verified: health check PASS."
+      },
+      {
+        "ts": "2026-08-06T15:14:17.591912+00:00",
+        "source": "PLM Commander",
+        "text": "Incident verified: health check PASS, service Running. Resolved by automation."
+      },
+      {
+        "ts": "2026-08-06T15:14:17.599823+00:00",
+        "source": "PLM Commander",
+        "text": "PLM Commander AI copilot completed analysis. Suggested first action: Check and free storage / temp disk space. Verified: health check PASS."
+      }
+    ],
+    "ai_analysis": {
+      "what_happened": "Uploading large CATPart files to 3DSpace fails mid-transfer. Error: File upload failed: storage quota exceeded",
+      "affected_applications": [
+        "3DEXPERIENCE"
+      ],
+      "primary_module": "unknown",
+      "severity": "P2",
+      "log_summary": "Parsed 9 log lines from 'UploadWorker'. Detected 4 error(s) across 1 signature(s); dominant signature 'UPLOAD_FAILED' with 4 occurrence(s).",
+      "root_cause": {
+        "cause": "Upload storage / temp quota exhausted on the file store used by UploadWorker.",
+        "confidence": 0.92,
+        "supporting_evidence": [
+          "Dominant error: UPLOAD_FAILED (count=4) in service UploadWorker",
+          "Knowledge hit: sop 'sop.md' (similarity 83%)",
+          "Knowledge hit: runbook 'runbook.md' (similarity 77%)",
+          "Knowledge hit: historical_ticket 'INC4-2347-01' (similarity 73%)",
+          "Incident INC0012347 - CAD File Upload Failed (priority P2)",
+          "Affected module: 3DEXPERIENCE"
+        ],
+        "explanation": "Root cause is inferred by correlating the parsed log signatures, the retrieved knowledge base entries and the incident metadata for this specific incident. Confidence combines log evidence strength, knowledge corroboration and incident severity."
+      },
+      "recommendations": [
+        {
+          "action": "Check and free storage / temp disk space",
+          "confidence": 0.97,
+          "detail": "Raises the failing storage or temp quota.",
+          "automated": false,
+          "command": "df -h && enovia-ctl vault check"
+        },
+        {
+          "action": "Restart the upload worker service",
+          "confidence": 0.86,
+          "detail": "Resets the upload worker after a failed transfer.",
+          "automated": true,
+          "command": "systemctl restart upload-worker"
+        },
+        {
+          "action": "Clear upload cache and retry the transfer",
+          "confidence": 0.82,
+          "detail": "Removes partial transfer state.",
+          "automated": false,
+          "command": "enovia-ctl upload clear-cache"
+        }
+      ],
+      "automation": {
+        "mode": "simulated",
+        "steps": [
+          {
+            "name": "Restart the upload worker service",
+            "status": "completed",
+            "detail": "Simulated action applied: Restart the upload worker service.",
+            "command": "systemctl restart upload-worker",
+            "result": true
+          },
+          {
+            "name": "Health check: Upload Failed",
+            "status": "completed",
+            "detail": "Simulated health probe passed: Verify upload storage capacity..",
+            "command": "enovia-ctl storage check",
+            "result": true
+          }
+        ]
+      },
+      "verification": {
+        "health_check": "PASS",
+        "service_status": "Running",
+        "incident_status": "Resolved",
+        "resolution_confidence": 0.92,
+        "is_resolved": true,
+        "detail": "Health check PASS: enovia-ctl storage check reachable. Upload Worker is Running; no further 'UPLOAD_FAILED' errors observed in the logs."
+      },
+      "escalation": null,
+      "report_markdown": "# RCA Report - INC0012347\n\n**Title:** CAD File Upload Failed\n**Generated:** 2026-08-06T15:14:17.596397+00:00\n\n## Summary\nCAD File Upload Failed. CAD file upload to 3DSpace fails at roughly 80% with error \"File upload failed: storage quota exceeded\". Occurs only with files larger than 1 GB.. Log analysis identified 4 error(s); root cause assessed at 92% confidence. simulated remediation applied and verified: health check PASS, incident resolved.\n\n## Root Cause Analysis\n- **Cause:** Upload storage / temp quota exhausted on the file store used by UploadWorker.\n- **Confidence:** 92%\n- **Evidence:**\n  - Dominant error: UPLOAD_FAILED (count=4) in service UploadWorker\n  - Knowledge hit: sop 'sop.md' (similarity 83%)\n  - Knowledge hit: runbook 'runbook.md' (similarity 77%)\n  - Knowledge hit: historical_ticket 'INC4-2347-01' (similarity 73%)\n  - Incident INC0012347 - CAD File Upload Failed (priority P2)\n  - Affected module: 3DEXPERIENCE\n\n## Log Highlights\n- UPLOAD_FAILED x4 (UploadWorker)\n\n## Knowledge References\n- sop: sop.md (83%)\n- runbook: runbook.md (77%)\n- historical_ticket: INC4-2347-01 (73%)\n- teams_history: teams.md (60%)\n- sop: sop.md (57%)\n- runbook: runbook.md (54%)\n- runbook: runbook.md (53%)\n- historical_ticket: INC4-2347-02 (53%)\n- engineer_notes: engineer_notes.md (47%)\n- runbook: runbook.md (45%)\n- teams_history: teams.md (41%)\n- runbook: runbook.md (40%)\n- sop: sop.md (36%)\n- engineer_notes: engineer_notes.md (35%)\n- sop: sop.md (33%)\n\n## Recommended Actions\n- Check and free storage / temp disk space (97%)\n- Restart the upload worker service (86%)\n- Clear upload cache and retry the transfer (82%)\n\n## Automation Performed\n- Restart the upload worker service - completed\n- Health check: Upload Failed - completed\n\n## Verification\n- **Result:** Incident Successfully Resolved\n- **Health Check:** PASS\n- **Service Status:** Running",
+      "ai_confidence": 0.92
+    },
+    "extended": {},
+    "log_file": "INC0012347.log",
+    "expected_root_cause": "Upload storage/temp quota exhausted on the file store",
+    "expected_resolutions": [
+      "Check and free storage / temp disk space",
+      "Restart the upload worker service",
+      "Clear upload cache and retry transfer"
+    ],
+    "expected_outcome": "Resolved",
+    "escalation_team": "",
+    "escalation_reason": ""
+  },
+  "incident_analysis": {
+    "what_happened": "Uploading large CATPart files to 3DSpace fails mid-transfer. Error: File upload failed: storage quota exceeded",
+    "affected_applications": [
+      "3DEXPERIENCE"
+    ],
+    "primary_module": "unknown",
+    "severity": "P2",
+    "category": "Application",
+    "subcategory": "3DEXPERIENCE",
+    "assessment": "P2 incident affecting 3DEXPERIENCE (unknown). User-reported uploading large catpart files to 3dspace fails mid-transfer.. High impact - requires immediate investigation."
+  },
+  "log_analysis": {
+    "total_lines": 9,
+    "errors_found": 4,
+    "primary_error": {
+      "line": "2026-08-05 09:30:26,905 ERROR upload-worker pid=7781 svc=UploadWorker msg=\"File upload failed: storage quota exceeded\"",
+      "timestamp": "2026-08-05 09:30:26,905",
+      "level": "ERROR",
+      "message": "File upload failed: storage quota exceeded",
+      "service": "UploadWorker",
+      "error_type": "UPLOAD_FAILED",
+      "count": 4,
+      "matched": true
+    },
+    "evidence": [
+      {
+        "line": "2026-08-05 09:30:26,905 ERROR upload-worker pid=7781 svc=UploadWorker msg=\"File upload failed: storage quota exceeded\"",
+        "timestamp": "2026-08-05 09:30:26,905",
+        "level": "ERROR",
+        "message": "File upload failed: storage quota exceeded",
+        "service": "UploadWorker",
+        "error_type": "UPLOAD_FAILED",
+        "count": 4,
+        "matched": true
+      }
+    ],
+    "summary": "Parsed 9 log lines from 'UploadWorker'. Detected 4 error(s) across 1 signature(s); dominant signature 'UPLOAD_FAILED' with 4 occurrence(s)."
+  },
+  "knowledge": {
+    "query": "CAD File Upload Failed Application 3DEXPERIENCE Uploading large CATPart files to 3DSpace fails mid-transfer. CAD file upload to 3DSpace fails at roughly 80% with error \"File upload failed: storage quota exceeded\". Occurs only with files larger than 1 GB. UPLOAD_FAILED",
+    "hits": [
+      {
+        "source_type": "sop",
+        "source": "sop.md",
+        "title": "SOP: Large CATPart Upload Recovery",
+        "snippet": "Restore reliable CAD file uploads into 3DSpace when transfer aborts due to exhausted upload temp quota on the file store.",
+        "similarity": 0.826,
+        "resolved_solution": null,
+        "incident": "INC0012347"
+      },
+      {
+        "source_type": "runbook",
+        "source": "runbook.md",
+        "title": "Runbook: CAD File Upload Failed",
+        "snippet": "Uploading large CATPart files to 3DSpace fails mid-transfer. The transfer starts normally then stalls or aborts before completion, often at a consistent percentage.",
+        "similarity": 0.774,
+        "resolved_solution": null,
+        "incident": "INC0012347"
+      },
+      {
+        "source_type": "historical_ticket",
+        "source": "INC4-2347-01",
+        "title": "3DSpace upload stalls for large CATPart files",
+        "snippet": "Historical incident INC4-2347-01: 3DSpace upload stalls for large CATPart files. User reports a 1.8 GB CATPart stalls at 62% during upload and never completes. Root cause: Upload storage and temp quota exhausted on the file store.. Resolution: Freed the temp spill partition by deleting stale fragments and restarted the upload worker service.",
+        "similarity": 0.733,
+        "resolved_solution": "Freed the temp spill partition by deleting stale fragments and restarted the upload worker service.",
+        "incident": "INC0012347"
+      },
+      {
+        "source_type": "teams_history",
+        "source": "teams.md",
+        "title": "Teams: INC0012347",
+        "snippet": "**Sofia:** Anyone else seeing big CATPart uploads to 3DSpace die partway through?\n\n**Kenji:** Yes, the temp partition hosting the file store is pegged at 100%. Old fragments never got cleaned up.\n\n**Lucia:** I purged files older than two days and restarted the upload worker service.\n\n**Kenji:** Why did it tank even with the worker alive? It should be splitting the stream.\n\n**Sofia:** The worker ca",
+        "similarity": 0.604,
+        "resolved_solution": null,
+        "incident": "INC0012347"
+      },
+      {
+        "source_type": "sop",
+        "source": "sop.md",
+        "title": "SOP: Large CATPart Upload Recovery",
+        "snippet": "1. Open a remote session to the StorageNode host.\n2. Inspect upload temp usage and reclaim disk space by purging stale fragments.\n3. Restart the upload worker service and clear the upload cache.\n4. Trigger a fresh CATPart upload and confirm it completes end to end.\n5. Record final disk headroom in the ticket before closing.",
+        "similarity": 0.567,
+        "resolved_solution": null,
+        "incident": "INC0012347"
+      },
+      {
+        "source_type": "runbook",
+        "source": "runbook.md",
+        "title": "Runbook: CAD File Upload Failed",
+        "snippet": "If the transfer still fails after cache clear, escalate to Senior Storage Engineer and disable upload throttling on the dynamic page quota.",
+        "similarity": 0.538,
+        "resolved_solution": null,
+        "incident": "INC0012347"
+      },
+      {
+        "source_type": "runbook",
+        "source": "runbook.md",
+        "title": "Runbook: CAD File Upload Failed",
+        "snippet": "1. `df -h /dsp/data/upload_tmp` — confirm the upload temp mount is at 100%.\n2. `find /dsp/data/upload_tmp -type f -mtime +2 -delete` to purge stale transfer fragments.\n3. `systemctl status dsuploadworker` to verify the worker process is alive.\n4. `systemctl restart dsuploadworker` to clear tranched in-flight upload handles.\n5. `rm -rf /dsp/cache/* && du -sh /dsp/cache` to wipe and confirm the uplo",
+        "similarity": 0.533,
+        "resolved_solution": null,
+        "incident": "INC0012347"
+      },
+      {
+        "source_type": "historical_ticket",
+        "source": "INC4-2347-02",
+        "title": "Intermittent upload aborts tied to full upload cache",
+        "snippet": "Historical incident INC4-2347-02: Intermittent upload aborts tied to full upload cache. Multiple small uploads began aborting mid-transfer after the shared cache directory filled with orphan chunks. Root cause: Upload storage/temp quota exhausted on the file store, inflating the dedicated upload cache.. Resolution: Cleared the upload cache and retried the transfer; a purge job prevented a recurren",
+        "similarity": 0.532,
+        "resolved_solution": "Cleared the upload cache and retried the transfer; a purge job prevented a recurrence.",
+        "incident": "INC0012347"
+      },
+      {
+        "source_type": "engineer_notes",
+        "source": "engineer_notes.md",
+        "title": "Engineer Notes: INC0012347",
+        "snippet": "- Large CATPart transfers stream to a temp spill area before final placement in 3DSpace.\n- Once the spill partition saturates, transfers stall at an arbitrary percentage instead of failing upfront.\n- Purging stale fragments plus a service restart resolves the most cases without data loss.",
+        "similarity": 0.467,
+        "resolved_solution": null,
+        "incident": "INC0012347"
+      },
+      {
+        "source_type": "runbook",
+        "source": "runbook.md",
+        "title": "Runbook: CAD File Upload Failed",
+        "snippet": "- 3DSpace file store / upload repository\n- Upload worker service (StorageNode worker)\n- NAS-backed temp spill partition",
+        "similarity": 0.453,
+        "resolved_solution": null,
+        "incident": "INC0012347"
+      },
+      {
+        "source_type": "teams_history",
+        "source": "teams.md",
+        "title": "Teams: INC0012347",
+        "snippet": "full — it just aborts.\n\n**Lucia:** Cache cleared and a fresh transfer finished. Verification on my side is clean.\n\n**Kenji:** Great, uploading is stable again. Closing this ticket.",
+        "similarity": 0.411,
+        "resolved_solution": null,
+        "incident": "INC0012347"
+      },
+      {
+        "source_type": "runbook",
+        "source": "runbook.md",
+        "title": "Runbook: CAD File Upload Failed",
+        "snippet": "Contact the Storage Ops team if the temp partition cannot be freed below 85% utilization.",
+        "similarity": 0.402,
+        "resolved_solution": null,
+        "incident": "INC0012347"
+      },
+      {
+        "source_type": "sop",
+        "source": "sop.md",
+        "title": "SOP: Large CATPart Upload Recovery",
+        "snippet": "Recurs when oversized CATPart batches exceed the temp partition. Recommend raising the temp spill size and adding an automated fragment purge job.",
+        "similarity": 0.355,
+        "resolved_solution": null,
+        "incident": "INC0012347"
+      },
+      {
+        "source_type": "engineer_notes",
+        "source": "engineer_notes.md",
+        "title": "Engineer Notes: INC0012347",
+        "snippet": "- `find /dsp/data/upload_tmp -type f -mtime +2 -delete` — deletes leftover transfer fragments older than two days.\n- `systemctl restart dsuploadworker` — resets upload worker state and drops held stream handles.\n- `rm -rf /dsp/cache/*` — wipes the upload cache so the retry starts with a clean slate.",
+        "similarity": 0.351,
+        "resolved_solution": null,
+        "incident": "INC0012347"
+      },
+      {
+        "source_type": "sop",
+        "source": "sop.md",
+        "title": "SOP: Large CATPart Upload Recovery",
+        "snippet": "- Triage / acknowledgement: 15 minutes\n- Disk freed and first retry: 30 minutes\n- Full resolution: 60 minutes",
+        "similarity": 0.327,
+        "resolved_solution": null,
+        "incident": "INC0012347"
+      }
+    ]
+  },
+  "root_cause": {
+    "cause": "Upload storage / temp quota exhausted on the file store used by UploadWorker.",
+    "confidence": 0.92,
+    "supporting_evidence": [
+      "Dominant error: UPLOAD_FAILED (count=4) in service UploadWorker",
+      "Knowledge hit: sop 'sop.md' (similarity 83%)",
+      "Knowledge hit: runbook 'runbook.md' (similarity 77%)",
+      "Knowledge hit: historical_ticket 'INC4-2347-01' (similarity 73%)",
+      "Incident INC0012347 - CAD File Upload Failed (priority P2)",
+      "Affected module: 3DEXPERIENCE"
+    ],
+    "explanation": "Root cause is inferred by correlating the parsed log signatures, the retrieved knowledge base entries and the incident metadata for this specific incident. Confidence combines log evidence strength, knowledge corroboration and incident severity."
+  },
+  "resolution": {
+    "recommendations": [
+      {
+        "action": "Check and free storage / temp disk space",
+        "confidence": 0.97,
+        "detail": "Raises the failing storage or temp quota.",
+        "automated": false,
+        "command": "df -h && enovia-ctl vault check"
+      },
+      {
+        "action": "Restart the upload worker service",
+        "confidence": 0.86,
+        "detail": "Resets the upload worker after a failed transfer.",
+        "automated": true,
+        "command": "systemctl restart upload-worker"
+      },
+      {
+        "action": "Clear upload cache and retry the transfer",
+        "confidence": 0.82,
+        "detail": "Removes partial transfer state.",
+        "automated": false,
+        "command": "enovia-ctl upload clear-cache"
+      }
+    ]
+  },
+  "automation": {
+    "mode": "simulated",
+    "steps": [
+      {
+        "name": "Restart the upload worker service",
+        "status": "completed",
+        "detail": "Simulated action applied: Restart the upload worker service.",
+        "command": "systemctl restart upload-worker",
+        "result": true
+      },
+      {
+        "name": "Health check: Upload Failed",
+        "status": "completed",
+        "detail": "Simulated health probe passed: Verify upload storage capacity..",
+        "command": "enovia-ctl storage check",
+        "result": true
+      }
+    ]
+  },
+  "verification": {
+    "health_check": "PASS",
+    "service_status": "Running",
+    "incident_status": "Resolved",
+    "resolution_confidence": 0.92,
+    "is_resolved": true,
+    "detail": "Health check PASS: enovia-ctl storage check reachable. Upload Worker is Running; no further 'UPLOAD_FAILED' errors observed in the logs."
+  },
+  "escalation": null,
+  "report": {
+    "incident_number": "INC0012347",
+    "title": "CAD File Upload Failed",
+    "summary": "CAD File Upload Failed. CAD file upload to 3DSpace fails at roughly 80% with error \"File upload failed: storage quota exceeded\". Occurs only with files larger than 1 GB.. Log analysis identified 4 error(s); root cause assessed at 92% confidence. simulated remediation applied and verified: health check PASS, incident resolved.",
+    "root_cause": {
+      "cause": "Upload storage / temp quota exhausted on the file store used by UploadWorker.",
+      "confidence": 0.92,
+      "supporting_evidence": [
+        "Dominant error: UPLOAD_FAILED (count=4) in service UploadWorker",
+        "Knowledge hit: sop 'sop.md' (similarity 83%)",
+        "Knowledge hit: runbook 'runbook.md' (similarity 77%)",
+        "Knowledge hit: historical_ticket 'INC4-2347-01' (similarity 73%)",
+        "Incident INC0012347 - CAD File Upload Failed (priority P2)",
+        "Affected module: 3DEXPERIENCE"
+      ],
+      "explanation": "Root cause is inferred by correlating the parsed log signatures, the retrieved knowledge base entries and the incident metadata for this specific incident. Confidence combines log evidence strength, knowledge corroboration and incident severity."
+    },
+    "log_highlights": [
+      "UPLOAD_FAILED x4 (UploadWorker)"
+    ],
+    "knowledge_references": [
+      "sop: sop.md (83%)",
+      "runbook: runbook.md (77%)",
+      "historical_ticket: INC4-2347-01 (73%)",
+      "teams_history: teams.md (60%)",
+      "sop: sop.md (57%)",
+      "runbook: runbook.md (54%)",
+      "runbook: runbook.md (53%)",
+      "historical_ticket: INC4-2347-02 (53%)",
+      "engineer_notes: engineer_notes.md (47%)",
+      "runbook: runbook.md (45%)",
+      "teams_history: teams.md (41%)",
+      "runbook: runbook.md (40%)",
+      "sop: sop.md (36%)",
+      "engineer_notes: engineer_notes.md (35%)",
+      "sop: sop.md (33%)"
+    ],
+    "recommendations": [
+      "Check and free storage / temp disk space (97%)",
+      "Restart the upload worker service (86%)",
+      "Clear upload cache and retry the transfer (82%)"
+    ],
+    "automation_performed": [
+      "Restart the upload worker service - completed",
+      "Health check: Upload Failed - completed"
+    ],
+    "resolved": true,
+    "escalation_team": "",
+    "escalation_reason": "",
+    "escalation_next_action": "",
+    "escaltion_recommended": false,
+    "generated_at": "2026-08-06T15:14:17.596397Z"
+  },
+  "timeline": [
+    {
+      "agent": "ServiceNow",
+      "status": "running",
+      "message": "Fetching incident from ServiceNow...",
+      "detail": "Requesting incident INC0012347 from mock instance",
+      "ts": "fetch",
+      "index": -2,
+      "duration_ms": null
+    },
+    {
+      "agent": "ServiceNow",
+      "status": "completed",
+      "message": "Incident fetched",
+      "detail": "Incident INC0012347 received from ServiceNow",
+      "ts": "fetch",
+      "index": -1,
+      "duration_ms": null
+    },
+    {
+      "agent": "Commander",
+      "status": "started",
+      "message": "Commander started",
+      "detail": "INC0012347",
+      "index": 38,
+      "ts": "2026-08-06T15:14:17.160959+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Commander",
+      "status": "info",
+      "message": "Knowledge index ready",
+      "detail": "132 chunks indexed",
+      "index": 39,
+      "ts": "2026-08-06T15:14:17.175159+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Incident Analysis",
+      "status": "started",
+      "message": "Incident Analysis started",
+      "detail": "INC0012347",
+      "index": 40,
+      "ts": "2026-08-06T15:14:17.175878+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Incident Analysis",
+      "status": "running",
+      "message": "Classifying incident",
+      "detail": "INC0012347",
+      "index": 41,
+      "ts": "2026-08-06T15:14:17.176435+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Incident Analysis",
+      "status": "completed",
+      "message": "Classification complete",
+      "detail": "P2 incident affecting 3DEXPERIENCE (unknown). User-reported uploading large catpart files to 3dspace fails mid-transfer.. High impact - requires immediate investigation.",
+      "index": 42,
+      "ts": "2026-08-06T15:14:17.176990+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Incident Analysis",
+      "status": "completed",
+      "message": "Incident Analysis completed",
+      "detail": "0.97 ms",
+      "index": 43,
+      "ts": "2026-08-06T15:14:17.177405+00:00",
+      "duration_ms": 0.97
+    },
+    {
+      "agent": "Log Analysis",
+      "status": "started",
+      "message": "Log Analysis started",
+      "detail": "INC0012347",
+      "index": 44,
+      "ts": "2026-08-06T15:14:17.177834+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Log Analysis",
+      "status": "running",
+      "message": "Parsing application logs",
+      "detail": "C:\\AAI Commandos\\data\\logs\\INC0012347.log",
+      "index": 45,
+      "ts": "2026-08-06T15:14:17.178516+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Log Analysis",
+      "status": "completed",
+      "message": "4 errors; primary=UPLOAD_FAILED x4",
+      "detail": "Parsed 9 log lines from 'UploadWorker'. Detected 4 error(s) across 1 signature(s); dominant signature 'UPLOAD_FAILED' with 4 occurrence(s).",
+      "index": 46,
+      "ts": "2026-08-06T15:14:17.180182+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Log Analysis",
+      "status": "completed",
+      "message": "Log Analysis completed",
+      "detail": "2.85 ms",
+      "index": 47,
+      "ts": "2026-08-06T15:14:17.181019+00:00",
+      "duration_ms": 2.85
+    },
+    {
+      "agent": "Knowledge RAG",
+      "status": "started",
+      "message": "Knowledge RAG started",
+      "detail": "INC0012347",
+      "index": 48,
+      "ts": "2026-08-06T15:14:17.181906+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Knowledge RAG",
+      "status": "running",
+      "message": "Querying knowledge base",
+      "detail": "INC0012347",
+      "index": 49,
+      "ts": "2026-08-06T15:14:17.182416+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Knowledge RAG",
+      "status": "completed",
+      "message": "15 results",
+      "detail": "top hit: sop sop.md @83%",
+      "index": 50,
+      "ts": "2026-08-06T15:14:17.572364+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Knowledge RAG",
+      "status": "completed",
+      "message": "Knowledge RAG completed",
+      "detail": "391.5 ms",
+      "index": 51,
+      "ts": "2026-08-06T15:14:17.573913+00:00",
+      "duration_ms": 391.5
+    },
+    {
+      "agent": "Root Cause Analysis",
+      "status": "started",
+      "message": "Root Cause Analysis started",
+      "detail": "INC0012347",
+      "index": 52,
+      "ts": "2026-08-06T15:14:17.574772+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Root Cause Analysis",
+      "status": "running",
+      "message": "Correlating log + knowledge evidence",
+      "detail": "INC0012347",
+      "index": 53,
+      "ts": "2026-08-06T15:14:17.576270+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Root Cause Analysis",
+      "status": "completed",
+      "message": "Confidence 92%",
+      "detail": "Upload storage / temp quota exhausted on the file store used by UploadWorker.",
+      "index": 54,
+      "ts": "2026-08-06T15:14:17.579080+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Root Cause Analysis",
+      "status": "completed",
+      "message": "Root Cause Analysis completed",
+      "detail": "4.58 ms",
+      "index": 55,
+      "ts": "2026-08-06T15:14:17.580849+00:00",
+      "duration_ms": 4.58
+    },
+    {
+      "agent": "Resolution Recommendation",
+      "status": "started",
+      "message": "Resolution Recommendation started",
+      "detail": "INC0012347",
+      "index": 56,
+      "ts": "2026-08-06T15:14:17.582073+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Resolution Recommendation",
+      "status": "running",
+      "message": "Ranking remediation options",
+      "detail": "INC0012347",
+      "index": 57,
+      "ts": "2026-08-06T15:14:17.582950+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Resolution Recommendation",
+      "status": "completed",
+      "message": "top: Check and free storage / temp disk space @97%",
+      "detail": "Ranked fix list generated",
+      "index": 58,
+      "ts": "2026-08-06T15:14:17.583506+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Resolution Recommendation",
+      "status": "completed",
+      "message": "Resolution Recommendation completed",
+      "detail": "1.21 ms",
+      "index": 59,
+      "ts": "2026-08-06T15:14:17.584157+00:00",
+      "duration_ms": 1.21
+    },
+    {
+      "agent": "Automation",
+      "status": "started",
+      "message": "Automation started",
+      "detail": "INC0012347",
+      "index": 60,
+      "ts": "2026-08-06T15:14:17.584720+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Automation",
+      "status": "running",
+      "message": "Remediation (simulated)",
+      "detail": "INC0012347",
+      "index": 61,
+      "ts": "2026-08-06T15:14:17.585116+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Automation",
+      "status": "completed",
+      "message": "2/2 steps",
+      "detail": "simulated",
+      "index": 62,
+      "ts": "2026-08-06T15:14:17.585806+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Automation",
+      "status": "completed",
+      "message": "Automation completed",
+      "detail": "1.48 ms",
+      "index": 63,
+      "ts": "2026-08-06T15:14:17.586600+00:00",
+      "duration_ms": 1.48
+    },
+    {
+      "agent": "Incident Verification",
+      "status": "started",
+      "message": "Incident Verification started",
+      "detail": "INC0012347",
+      "index": 64,
+      "ts": "2026-08-06T15:14:17.587188+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Incident Verification",
+      "status": "running",
+      "message": "Running health check",
+      "detail": "INC0012347",
+      "index": 65,
+      "ts": "2026-08-06T15:14:17.587579+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Incident Verification",
+      "status": "completed",
+      "message": "Verified resolved - health check PASS",
+      "detail": "Health check PASS: enovia-ctl storage check reachable. Upload Worker is Running; no further 'UPLOAD_FAILED' errors observed in the logs.",
+      "index": 66,
+      "ts": "2026-08-06T15:14:17.588070+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Incident Verification",
+      "status": "completed",
+      "message": "Incident Verification completed",
+      "detail": "0.77 ms",
+      "index": 67,
+      "ts": "2026-08-06T15:14:17.588347+00:00",
+      "duration_ms": 0.77
+    },
+    {
+      "agent": "Commander",
+      "status": "completed",
+      "message": "Incident resolved after verification",
+      "detail": "INC0012347",
+      "index": 68,
+      "ts": "2026-08-06T15:14:17.594729+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Report Generation",
+      "status": "started",
+      "message": "Report Generation started",
+      "detail": "INC0012347",
+      "index": 69,
+      "ts": "2026-08-06T15:14:17.595471+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Report Generation",
+      "status": "running",
+      "message": "Generating RCA report",
+      "detail": "INC0012347",
+      "index": 70,
+      "ts": "2026-08-06T15:14:17.595832+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Report Generation",
+      "status": "completed",
+      "message": "RCA report ready",
+      "detail": "escalation=False",
+      "index": 71,
+      "ts": "2026-08-06T15:14:17.596421+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Report Generation",
+      "status": "completed",
+      "message": "Report Generation completed",
+      "detail": "1.03 ms",
+      "index": 72,
+      "ts": "2026-08-06T15:14:17.596874+00:00",
+      "duration_ms": 1.03
+    },
+    {
+      "agent": "Commander",
+      "status": "completed",
+      "message": "ServiceNow updated with AI analysis",
+      "detail": "INC0012347",
+      "index": 73,
+      "ts": "2026-08-06T15:14:17.665839+00:00",
+      "duration_ms": null
+    }
+  ],
+  "duration_seconds": 0.506
+}
