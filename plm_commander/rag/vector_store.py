@@ -133,12 +133,12 @@ class VectorStore:
             return []
         kwargs: dict = {
             "query_embeddings": [self.embedder([text])[0]],
-            # n_results is bounded by the collection size; Chroma returns
-            # whatever the where-filter matches (possibly fewer than asked).
-            "n_results": min(max(top_k, 200), self._collection.count()),
+            # Chroma returns whatever the where-filter matches, possibly fewer
+            # than requested.
+            "n_results": min(max(top_k, 1), self._collection.count()),
         }
         if where:
-            kwargs["where"] = where
+            kwargs["where"] = self._chroma_where(where)
         res = self._collection.query(**kwargs)
         hits: list[dict] = []
         for doc, meta, dist in zip(
@@ -154,6 +154,13 @@ class VectorStore:
                 }
             )
         return hits
+
+    @staticmethod
+    def _chroma_where(where: dict) -> dict:
+        """Convert flat metadata filters to ChromaDB's $and expression."""
+        if "$and" in where or len(where) <= 1:
+            return where
+        return {"$and": [{key: value} for key, value in where.items()]}
 
     def clear(self) -> None:
         if self._collection.count() > 0:

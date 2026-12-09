@@ -15,7 +15,12 @@ from pathlib import Path
 from loguru import logger
 
 from plm_commander.config import settings
-from plm_commander.models import Incident, IncidentState
+from plm_commander.models import (
+    ApprovalDecision,
+    Incident,
+    IncidentState,
+    RemediationExecution,
+)
 
 
 class MockServiceNow:
@@ -27,16 +32,26 @@ class MockServiceNow:
         self.store_path = self.data_dir / "incidents_store.json"
         self._incidents: dict[str, Incident] = {}
         self.dirty = False
+        self._store_signature: tuple[int, int] | None = None
 
     # -- persistence helpers -------------------------------------------
     def _load(self) -> None:
-        if self._incidents or not self.store_path.exists():
+        if not self.store_path.exists():
+            self._incidents.clear()
+            self._store_signature = None
+            return
+        stat = self.store_path.stat()
+        signature = (stat.st_mtime_ns, stat.st_size)
+        if self._store_signature == signature:
             return
         try:
             raw = json.loads(self.store_path.read_text(encoding="utf-8"))
+            incidents: dict[str, Incident] = {}
             if isinstance(raw, dict):
                 for number, data in raw.items():
-                    self._incidents[number] = Incident.model_validate(data)
+                    incidents[number] = Incident.model_validate(data)
+            self._incidents = incidents
+            self._store_signature = signature
         except Exception as exc:  # pragma: no cover - defensive
             logger.warning("Could not load mock ServiceNow store: {}", exc)
 
@@ -46,6 +61,8 @@ class MockServiceNow:
         self.store_path.write_text(
             json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8"
         )
+        stat = self.store_path.stat()
+        self._store_signature = (stat.st_mtime_ns, stat.st_size)
 
     def reset(self) -> None:
         """Clear all in-memory incidents and delete the persisted store.
@@ -55,6 +72,7 @@ class MockServiceNow:
         """
         with self._lock:
             self._incidents.clear()
+            self._store_signature = None
             if self.store_path.exists():
                 self.store_path.unlink()
 
@@ -110,6 +128,52 @@ class MockServiceNow:
                     "text": text,
                 }
             )
+            incident.updated_at = datetime.now(timezone.utc)
+            self._save()
+            return incident
+
+    def assign_incident(
+        self,
+        number: str,
+        assignment_group: str,
+        assigned_to: str,
+    ) -> Incident:
+        with self._lock:
+            incident = self.get_incident(number)
+            if not incident:
+                raise KeyError(f"Incident {number} not found")
+            incident.assignment_group = assignment_group
+            incident.assigned_to = assigned_to
+            incident.updated_at = datetime.now(timezone.utc)
+            self._save()
+            return incident
+
+    def set_approval_decision(
+        self,
+        number: str,
+        decision: ApprovalDecision,
+    ) -> Incident:
+        with self._lock:
+            incident = self.get_incident(number)
+            if not incident:
+                raise KeyError(f"Incident {number} not found")
+            incident.approval = decision
+            incident.lifecycle_status = decision.status.value
+            incident.updated_at = datetime.now(timezone.utc)
+            self._save()
+            return incident
+
+    def set_remediation_result(
+        self,
+        number: str,
+        result: RemediationExecution,
+    ) -> Incident:
+        with self._lock:
+            incident = self.get_incident(number)
+            if not incident:
+                raise KeyError(f"Incident {number} not found")
+            incident.remediation = result
+            incident.lifecycle_status = result.status
             incident.updated_at = datetime.now(timezone.utc)
             self._save()
             return incident

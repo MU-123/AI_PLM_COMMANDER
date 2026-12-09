@@ -22,12 +22,15 @@ class Orchestrator:
 
     def __init__(self, service_now: MockServiceNow | None = None) -> None:
         self.commander = Commander(service_now=service_now or get_service_now())
+        self._analysis_history: dict[str, AnalysisResult] = {}
 
     def analyze(self, incident_number: str) -> AnalysisResult:
         incident = self.commander.service_now.get_incident(incident_number)
         if not incident:
             raise KeyError(f"Incident {incident_number} not found")
-        return self.commander.run_incident(incident)
+        result = self.commander.run_incident(incident)
+        self._analysis_history[incident_number] = result
+        return result
 
     def timeline(self) -> list[dict]:
         return bus.snapshot()
@@ -37,6 +40,70 @@ class Orchestrator:
 
     def get_incident(self, incident_number: str) -> Incident | None:
         return self.commander.service_now.get_incident(incident_number)
+
+    def submit_approval(
+        self,
+        incident_number: str,
+        approved: bool,
+        engineer: str = "",
+        reason: str = "",
+    ) -> AnalysisResult:
+        """Resume a paused MCP workflow after explicit approval."""
+        result = self.commander.resume_incident(
+            incident_number,
+            approved=approved,
+            engineer=engineer,
+            reason=reason,
+        )
+        self._analysis_history[incident_number] = result
+        return result
+
+    def agent_history(self, incident_number: str | None = None) -> list[dict]:
+        """Return stored agent execution history and timeline."""
+        results = (
+            [self._analysis_history[incident_number]]
+            if incident_number and incident_number in self._analysis_history
+            else list(self._analysis_history.values())
+        )
+        return [
+            {
+                "incident_number": result.incident.number,
+                "agent_state": result.agent_state.value,
+                "approval_status": result.approval_status,
+                "execution_history": [
+                    record.model_dump(mode="json")
+                    for record in result.execution_history
+                ],
+                "timeline": result.timeline,
+                "duration_seconds": result.duration_seconds,
+            }
+            for result in results
+        ]
+
+    def rag_history(self, incident_number: str) -> dict:
+        """Return Agentic RAG attempts for one stored analysis."""
+        result = self._analysis_history.get(incident_number)
+        if result is None:
+            raise KeyError(f"No analysis history for incident {incident_number}")
+        return {
+            "incident_number": incident_number,
+            "query": result.knowledge.query,
+            "insufficient_evidence": result.knowledge.insufficient_evidence,
+            "escalation_required": result.knowledge.escalation_required,
+            "attempts": [
+                attempt.model_dump(mode="json")
+                for attempt in result.knowledge.attempts
+            ],
+            "validated_hits": [
+                hit.model_dump(mode="json")
+                for hit in result.knowledge.hits
+            ],
+            "reasoning_context": (
+                result.knowledge.reasoning_context.model_dump(mode="json")
+                if result.knowledge.reasoning_context
+                else None
+            ),
+        }
 
 
 default_orchestrator = Orchestrator()

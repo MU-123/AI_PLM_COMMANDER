@@ -11,7 +11,7 @@ from __future__ import annotations
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from api.routes import analyze, incidents, rca
+from api.routes import agent, approval, analyze, incidents, mcp, rca
 from api.schemas import HealthResponse
 from plm_commander import __version__
 from plm_commander.config import settings
@@ -47,6 +47,9 @@ def create_app() -> FastAPI:
     app.include_router(incidents.router)
     app.include_router(analyze.router)
     app.include_router(rca.router)
+    app.include_router(mcp.router)
+    app.include_router(agent.router)
+    app.include_router(approval.router)
 
     @app.get("/", include_in_schema=False)
     def root():

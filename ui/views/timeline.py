@@ -99,6 +99,20 @@ def render() -> None:
 
     # All stages revealed: mark every stage completed from the real timeline.
     _draw(placeholder, stages, total, None)
+    if result and result.execution_history:
+        st.markdown("### Agent Decisions & Explanations")
+        rows = [
+            {
+                "State": record.state.value,
+                "Agent": record.agent,
+                "Status": record.status.value,
+                "Detail": record.detail,
+                "Attempts": record.attempts,
+                "Duration ms": record.duration_ms,
+            }
+            for record in result.execution_history
+        ]
+        st.dataframe(rows, use_container_width=True, hide_index=True)
     st.toast(f"✅ AI analysis complete for incident {number}.")
     st.success("AI analysis complete. All pipeline steps finished.")
 

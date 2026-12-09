@@ -1,0 +1,189 @@
+"""MCP manager discovery, validation, invocation and failure tests."""
+
+from __future__ import annotations
+
+import asyncio
+import sys
+from types import SimpleNamespace
+
+import pytest
+from mcp import StdioServerParameters
+
+from plm_commander.config import settings
+from plm_commander.mcp.manager import (
+    MCPArgumentError,
+    MCPConnectionError,
+    MCPManager,
+    MCPToolError,
+)
+from plm_commander.mcp.stdio import SERVER_MODULES
+from plm_commander.models import MCPToolDefinition
+
+
+def _server_parameters(tmp_path, module: str) -> StdioServerParameters:
+    return StdioServerParameters(
+        command=sys.executable,
+        args=["-m", module],
+        cwd=settings.project_dir,
+        env={
+            "PYTHONPATH": str(settings.project_dir),
+            "PLM_INCIDENT_DIR": str(tmp_path),
+        },
+    )
+
+
+def test_manager_discovers_and_invokes_stdio_server(tmp_path):
+    async def run():
+        manager = MCPManager(
+            server_parameters={
+                "servicenow": _server_parameters(
+                    tmp_path,
+                    SERVER_MODULES["servicenow"],
+                )
+            },
+            timeout_seconds=15,
+            retry_attempts=0,
+        )
+        try:
+            status = await manager.connect("servicenow")
+            assert status.status == "connected"
+            assert "get_incident" in status.tools
+
+            payload = await manager.invoke(
+                "servicenow",
+                "update_incident",
+                {
+                    "incident": {
+                        "number": "MCP100",
+                        "title": "MCP test",
+                        "priority": "P3",
+                    }
+                },
+            )
+            assert payload["number"] == "MCP100"
+            assert manager.history[-1].success is True
+
+            got = await manager.invoke(
+                "servicenow",
+                "get_incident",
+                {"number": "MCP100"},
+            )
+            assert got["title"] == "MCP test"
+        finally:
+            await manager.close()
+
+    asyncio.run(run())
+
+
+def test_manager_rejects_invalid_arguments_and_unlisted_tools(tmp_path):
+    async def run():
+        manager = MCPManager(
+            server_parameters={
+                "servicenow": _server_parameters(
+                    tmp_path,
+                    SERVER_MODULES["servicenow"],
+                )
+            },
+            timeout_seconds=15,
+            retry_attempts=0,
+        )
+        try:
+            await manager.connect("servicenow")
+            with pytest.raises(MCPArgumentError):
+                await manager.invoke("servicenow", "get_incident", {})
+            with pytest.raises(MCPToolError):
+                await manager.invoke("servicenow", "unknown_tool", {})
+        finally:
+            await manager.close()
+
+    asyncio.run(run())
+
+
+def test_manager_records_connection_failure():
+    async def run():
+        manager = MCPManager(
+            server_parameters={
+                "servicenow": StdioServerParameters(
+                    command="definitely-not-an-executable",
+                    args=[],
+                )
+            },
+            timeout_seconds=1,
+            retry_attempts=0,
+        )
+        statuses = await manager.connect_all()
+        assert statuses[0].status == "failed"
+        with pytest.raises(MCPConnectionError):
+            await manager.connect("servicenow")
+
+    asyncio.run(run())
+
+
+class _SlowClient:
+    async def call_tool(self, tool_name, arguments):
+        await asyncio.sleep(1)
+
+
+def test_manager_handles_invocation_timeout():
+    async def run():
+        manager = MCPManager(
+            server_parameters={},
+            allowed_tools={"fake": {"slow"}},
+            timeout_seconds=0.01,
+            retry_attempts=0,
+        )
+        manager._clients["fake"] = _SlowClient()
+        manager._tools["fake"] = {
+            "slow": MCPToolDefinition(
+                server="fake",
+                name="slow",
+                input_schema={"type": "object"},
+            )
+        }
+        with pytest.raises(MCPToolError, match="timed out"):
+            await manager.invoke("fake", "slow", {})
+        assert manager.history[-1].success is False
+
+    asyncio.run(run())
+
+
+def test_manager_retries_then_succeeds():
+    class RetryClient:
+        def __init__(self):
+            self.calls = 0
+
+        async def call_tool(self, tool_name, arguments):
+            self.calls += 1
+            if self.calls == 1:
+                raise ConnectionError("temporary MCP failure")
+            return SimpleNamespace(
+                is_error=False,
+                structured_content={"ok": True},
+                content=[],
+            )
+
+    async def run():
+        manager = MCPManager(
+            server_parameters={},
+            allowed_tools={"fake": {"retry"}},
+            timeout_seconds=1,
+            retry_attempts=1,
+            retry_delay_seconds=0,
+        )
+        client = RetryClient()
+        manager._clients["fake"] = client
+        manager._tools["fake"] = {
+            "retry": MCPToolDefinition(
+                server="fake",
+                name="retry",
+                input_schema={"type": "object"},
+            )
+        }
+
+        payload = await manager.invoke("fake", "retry", {})
+
+        assert payload == {"ok": True}
+        assert client.calls == 2
+        assert manager.history[-1].success is True
+
+    asyncio.run(run())

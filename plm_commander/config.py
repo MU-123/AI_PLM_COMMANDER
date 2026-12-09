@@ -6,6 +6,7 @@ enterprise integrations without touching agent code.
 
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -53,7 +54,10 @@ class Settings(BaseSettings):
     knowledge_similarity_threshold: float = 0.35
     # Bump when the knowledge-base layout/content changes so persistent
     # ChromaDB indexes are transparently rebuilt on next start.
-    knowledge_index_version: int = 2
+    knowledge_index_version: int = 3
+
+    # Reasoning backend. "mock" is deterministic and fully offline.
+    reasoning_backend: str = "mock"
 
     # ServiceNow update behaviour
     auto_patch_servicenow: bool = True
@@ -63,6 +67,14 @@ class Settings(BaseSettings):
 
     # Logging
     log_level: str = "INFO"
+
+    # Local MCP server configuration
+    mcp_server_command: str = sys.executable
+    mcp_enabled: bool = False
+    mcp_approval_required: bool = True
+    mcp_timeout_seconds: float = 10.0
+    mcp_retry_attempts: int = 2
+    mcp_retry_delay_seconds: float = 0.2
 
 
 settings = Settings()

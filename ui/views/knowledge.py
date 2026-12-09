@@ -85,6 +85,30 @@ def render() -> None:
     cols[1].metric("Best similarity", f"{knowledge.top.similarity:.0%}" if knowledge.top else "-")
     cols[2].metric("Top source", knowledge.top.source_type.value if knowledge.top else "-")
 
+    st.markdown("#### Agentic RAG Attempts")
+    if knowledge.attempts:
+        attempt_rows = [
+            {
+                "Attempt": attempt.attempt,
+                "Rewritten": "Yes" if attempt.rewritten else "No",
+                "Query": attempt.query,
+                "Before": attempt.hits_before,
+                "Validated": attempt.relevant_hits,
+                "Sufficient": "Yes" if attempt.evaluation.is_sufficient else "No",
+                "Reason": attempt.evaluation.reason,
+            }
+            for attempt in knowledge.attempts
+        ]
+        st.dataframe(attempt_rows, use_container_width=True, hide_index=True)
+    else:
+        st.caption("No retrieval attempt history recorded.")
+
+    if knowledge.insufficient_evidence:
+        st.error(
+            "Insufficient evidence after three bounded retrieval attempts. "
+            "Manual review or escalation is required."
+        )
+
     if not knowledge.hits:
         st.warning("No relevant document found.")
         st.info("No similar historical incident found. Recommendations are based only on log analysis.")
@@ -96,6 +120,14 @@ def render() -> None:
         for h in knowledge.hits
     )
     _render_hit_groups(knowledge)
+
+    st.markdown("#### Evidence Attribution")
+    for hit in knowledge.hits:
+        st.caption(
+            f"{hit.source_type.value}: {hit.source} | "
+            f"similarity {hit.similarity:.0%} | "
+            f"{hit.validation_reason or 'validated'}"
+        )
 
     if not has_historical:
         st.info(

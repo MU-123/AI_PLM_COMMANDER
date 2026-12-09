@@ -51,6 +51,11 @@ def get_incidents() -> list[Incident]:
     return get_orchestrator().incidents()
 
 
+def get_backend_incident(number: str) -> Incident | None:
+    """Read one incident from the shared mock backend."""
+    return get_orchestrator().get_incident(number)
+
+
 def start_analysis(number: str) -> None:
     """Kick off a background analysis run for an incident."""
     if _RUNS.get(number, {}).get("status") == "running":
@@ -166,6 +171,30 @@ def active_result() -> AnalysisResult | None:
     if run and run.get("status") == "done":
         return run.get("result")
     return None
+
+
+def submit_approval(
+    number: str,
+    approved: bool,
+    engineer: str = "",
+    reason: str = "",
+) -> AnalysisResult:
+    """Submit an engineer decision and cache the resumed result."""
+    result = get_orchestrator().submit_approval(
+        number,
+        approved=approved,
+        engineer=engineer,
+        reason=reason,
+    )
+    st.session_state["result"] = result
+    st.session_state["active"] = number
+    _RUNS[number] = {
+        "status": "done",
+        "number": number,
+        "result": result,
+        "error": None,
+    }
+    return result
 
 
 def render_header(number: str | None = None) -> None:

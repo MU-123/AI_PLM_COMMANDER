@@ -19,11 +19,13 @@ from ui import common
 from ui.views import VIEWS
 from ui.views import (
     analytics,
+    approval,
     automation,
     home,
     incident,
     knowledge,
     log_viewer,
+    mcp,
     rca,
     recommendations,
     root_cause,
@@ -97,6 +99,10 @@ elif module == "recommendations":
     recommendations.render()
 elif module == "automation":
     automation.render()
+elif module == "approval":
+    approval.render()
+elif module == "mcp":
+    mcp.render()
 elif module == "verification":
     verification.render()
 elif module == "servicenow_update":

@@ -17,6 +17,7 @@ from loguru import logger
 from plm_commander.agents.base import Agent
 from plm_commander.config import settings
 from plm_commander.models import AnalysisResult, EventStatus, LogAnalysisResult, LogEvidence
+from plm_commander.signatures import SIGNATURES
 
 _LINE_RE = re.compile(
     r"(?P<ts>\S+\s+\S+)\s+(?P<level>DEBUG|INFO|WARN|ERROR|FATAL|TRACE)\s+"
@@ -25,21 +26,8 @@ _LINE_RE = re.compile(
 _MSG_RE = re.compile(r'(?:msg|message)="?(?P<msg>[^"]*)"?')
 _SVC_RE = re.compile(r"\bsvc=([^\s]+)")
 
-# signature -> canonical error type (drives evidence, root cause, resolution)
-_SIGNATURES: list[tuple[re.Pattern, str]] = [
-    (re.compile(r"Connection timeout while accessing ENOVIA|cannot reach ENOVIA", re.IGNORECASE), "ENOVIA_CONNECTION_TIMEOUT"),
-    (re.compile(r"Check-in transaction aborted", re.IGNORECASE), "CHECKIN_ABORTED"),
-    (re.compile(r"Login failed|Invalid credentials|account locked|login rejected", re.IGNORECASE), "SESSION_AUTH"),
-    (re.compile(r"File upload failed|storage quota exceeded|cannot allocate temp space", re.IGNORECASE), "UPLOAD_FAILED"),
-    (re.compile(r"Cannot obtain a license|license server is unavailable|license checkout failed|FLEXlm not responding", re.IGNORECASE), "LICENSE_UNAVAILABLE"),
-    (re.compile(r"Workflow approval failed|routing configuration missing", re.IGNORECASE), "WORKFLOW_APPROVAL_FAILED"),
-    (re.compile(r"Connection timeout while accessing database|database connection|pool exhausted", re.IGNORECASE), "DB_CONNECTION_TIMEOUT"),
-    (re.compile(r"Synchronization failed|target endpoint unreachable|sync job aborted", re.IGNORECASE), "SYNC_FAILED"),
-    (re.compile(r"BOM import failed|invalid material reference|import error", re.IGNORECASE), "BOM_IMPORT_FAILED"),
-]
-
 # Every signature above indicates a fault worth surfacing as evidence.
-ROOT_CAUSE_SIGNATURES = tuple(etype for _, etype in _SIGNATURES)
+ROOT_CAUSE_SIGNATURES = tuple(etype for _, etype in SIGNATURES)
 
 
 def parse_log(text: str) -> LogAnalysisResult:
@@ -57,7 +45,7 @@ def parse_log(text: str) -> LogAnalysisResult:
         mmsg = _MSG_RE.search(ln)
         if mmsg:
             msg = mmsg.group("msg").strip()
-        for sig, etype in _SIGNATURES:
+        for sig, etype in SIGNATURES:
             if sig.search(body) or sig.search(msg):
                 counter[etype] += 1
                 if etype not in first_seen:

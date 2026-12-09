@@ -1,8 +1,9 @@
 fastapi>=0.111
 uvicorn[standard]>=0.30
 streamlit>=1.39
-pydantic>=2.7
+pydantic>=2.12
 pydantic-settings>=2.4
+mcp==2.3.0
 loguru>=0.7
 plotly>=5.22
 pandas>=2.0

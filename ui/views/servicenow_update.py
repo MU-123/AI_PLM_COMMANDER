@@ -158,6 +158,27 @@ def render() -> None:
     notes = _resolve_notes(res, inc)
     timeline = _build_timeline(res, notes, escalated)
 
+    sync_payload = inc.ai_analysis or {}
+    sync_ok = (
+        sync_payload.get("verification", {}).get("is_resolved")
+        == (res.verification.is_resolved if res.verification else None)
+    )
+    st.markdown("### Synchronization Status")
+    st.caption(
+        "AI analysis and incident state match the shared Mock ServiceNow backend."
+        if sync_ok
+        else "The shared Mock ServiceNow backend is authoritative; synchronization is pending."
+    )
+    st.json(
+        {
+            "incident_state": inc.state.value,
+            "lifecycle_status": inc.lifecycle_status,
+            "approval_status": inc.approval.status.value if inc.approval else "none",
+            "remediation_status": inc.remediation.status if inc.remediation else "none",
+            "ai_analysis_present": bool(inc.ai_analysis),
+        }
+    )
+
     # ------------------------------------------------------ 1. Update summary
     if escalated:
         st.markdown(

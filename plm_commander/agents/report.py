@@ -35,7 +35,15 @@ class ReportAgent(Agent):
             if step.result:
                 automation_performed.append(f"{step.name} - {step.status}")
 
-        resolved = ctx.verification.is_resolved if ctx.verification else True
+        rejected = (
+            ctx.approval
+            and ctx.approval.status.value == "rejected"
+        )
+        resolved = (
+            False
+            if rejected
+            else (ctx.verification.is_resolved if ctx.verification else True)
+        )
         esc = ctx.escalation
 
         if resolved:
@@ -47,13 +55,18 @@ class ReportAgent(Agent):
                 f"incident resolved."
             )
         else:
+            rejection_note = (
+                " The engineer rejected the proposed mock remediation."
+                if rejected
+                else ""
+            )
             escalate_to = esc.recommended_team if esc else "L2 Support"
             summary = (
                 f"{inc.title}. {inc.description}. "
                 f"Log analysis identified {ctx.log_analysis.errors_found} error(s); "
                 f"root cause assessed at {ctx.root_cause.confidence:.0%} confidence. "
                 f"{ctx.automation.mode} remediation did not resolve the issue; verification FAILED "
-                f"and the incident is escalated to {escalate_to}."
+                f"and the incident is escalated to {escalate_to}.{rejection_note}"
             )
 
         return RcaReport(

@@ -15,6 +15,7 @@ def render() -> None:
         st.info("Run an analysis first.")
         return
     auto = res.automation
+    remediation = res.remediation
 
     st.markdown("### Automation Status")
     st.markdown(
@@ -30,6 +31,14 @@ def render() -> None:
     with cols[3]:
         render_kpi("Simulated", "Yes" if auto.mode == "simulated" else "No", "acc")
     st.markdown("</div>", unsafe_allow_html=True)
+
+    if remediation:
+        st.markdown("### Approved Remediation Result")
+        st.json(remediation.model_dump(mode="json"))
+        if remediation.status == "failed":
+            st.error(remediation.error or "Mock remediation failed.")
+    elif res.approval_status == "awaiting_engineer_approval":
+        st.warning("Awaiting engineer approval. No remediation has executed.")
 
     if auto.mode == "manual_commands":
         st.info("Automation is disabled - commands are provided for an engineer to run.")

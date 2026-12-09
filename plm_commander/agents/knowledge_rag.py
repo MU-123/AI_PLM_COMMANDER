@@ -14,11 +14,19 @@ from plm_commander.models import (
     AnalysisResult,
     EventStatus,
     KnowledgeHit,
-    KnowledgeResult,
     KnowledgeSourceType,
+)
+from plm_commander.rag.agentic import (
+    DeterministicQueryPlanner,
+    DeterministicRetrievalEvaluator,
+    execute_agentic_rag_async,
+    execute_agentic_rag,
+    QueryPlanner,
+    RetrievalEvaluator,
 )
 from plm_commander.rag.loader import build_index
 from plm_commander.rag.vector_store import VectorStore
+from plm_commander.reasoning import ReasoningProvider, build_reasoning_provider
 
 _DOC_TYPE_MAP = {
     "runbook": KnowledgeSourceType.RUNBOOK,
@@ -28,19 +36,24 @@ _DOC_TYPE_MAP = {
     "engineer_notes": KnowledgeSourceType.ENGINEER_NOTES,
 }
 
-# ask for enough so each doc type in the incident package has a chance to rank
-_QUERY_TOP_K = 12
-
-
 class KnowledgeRagAgent(Agent):
     name = "Knowledge RAG"
 
-    def __init__(self, store: VectorStore | None = None) -> None:
+    def __init__(
+        self,
+        store: VectorStore | None = None,
+        planner: QueryPlanner | None = None,
+        evaluator: RetrievalEvaluator | None = None,
+        reasoning: ReasoningProvider | None = None,
+    ) -> None:
         # If no store passed, use the persistent default and lazily ensure
         # the index exists.
         self._store = store
         self._owned_store = store is None
         self._initialized = store is not None
+        self._planner = planner or DeterministicQueryPlanner()
+        self._evaluator = evaluator or DeterministicRetrievalEvaluator()
+        self._reasoning = reasoning or build_reasoning_provider()
 
     def _ensure_store(self) -> VectorStore:
         if self._store is None:
@@ -52,12 +65,7 @@ class KnowledgeRagAgent(Agent):
         return self._store
 
     def build_query(self, ctx: AnalysisResult) -> str:
-        inc = ctx.incident
-        return (
-            f"{inc.title} {inc.category} {inc.subcategory} {inc.short_description} "
-            f"{inc.description} "
-            f"{ctx.log_analysis.primary_error.error_type if ctx.log_analysis.primary_error else ''}"
-        )
+        return self._planner.plan(ctx).query
 
     def _to_hits(self, vectors: list[dict]) -> list[KnowledgeHit]:
         hits: list[KnowledgeHit] = []
@@ -75,6 +83,7 @@ class KnowledgeRagAgent(Agent):
                     similarity=round(sim, 3),
                     resolved_solution=meta.get("resolved_solution"),
                     incident=str(meta.get("incident", "")),
+                    metadata=meta,
                 )
             )
         # retrieval is already scoped to the incident's own package, so every
@@ -84,10 +93,20 @@ class KnowledgeRagAgent(Agent):
 
     def run(self, ctx: AnalysisResult) -> AnalysisResult:
         store = self._ensure_store()
-        query = self.build_query(ctx)
-        vectors = store.query(query, top_k=_QUERY_TOP_K, where={"incident": ctx.incident.number})
-        ctx.knowledge = KnowledgeResult(query=query, hits=self._to_hits(vectors))
-        logger.debug("RAG returned {} relevant hits for {}", len(ctx.knowledge.hits), ctx.incident.number)
+        ctx.knowledge = execute_agentic_rag(
+            ctx,
+            retrieve=store.query,
+            to_hits=self._to_hits,
+            planner=self._planner,
+            evaluator=self._evaluator,
+            reasoning=self._reasoning,
+        )
+        logger.debug(
+            "Agentic RAG returned {} validated hits in {} attempt(s) for {}",
+            len(ctx.knowledge.hits),
+            len(ctx.knowledge.attempts),
+            ctx.incident.number,
+        )
         return ctx
 
 
@@ -101,7 +120,100 @@ class KnowledgeRagRunner(KnowledgeRagAgent):
             self._emit(self.name, EventStatus.RUNNING.value, "Querying knowledge base", ctx.incident.number)
         ctx = super().run(ctx)
         top = ctx.knowledge.top
-        detail = f"top hit: {top.source_type.value} {top.source} @{top.similarity:.0%}" if top else "no hits"
+        detail = (
+            f"top hit: {top.source_type.value} {top.source} @{top.similarity:.0%}"
+            if top
+            else "no validated evidence"
+        )
         if self._emit:
-            self._emit(self.name, EventStatus.COMPLETED.value, f"{len(ctx.knowledge.hits)} results", detail)
+            self._emit(
+                self.name,
+                EventStatus.COMPLETED.value,
+                f"{len(ctx.knowledge.hits)} validated results in "
+                f"{len(ctx.knowledge.attempts)} attempt(s)",
+                detail,
+            )
         return ctx
+
+
+class MCPKnowledgeRagAgent(Agent):
+    """Agentic RAG agent that retrieves evidence through the Knowledge MCP."""
+
+    name = "Knowledge RAG"
+
+    def __init__(
+        self,
+        manager,
+        planner: QueryPlanner | None = None,
+        evaluator: RetrievalEvaluator | None = None,
+        reasoning: ReasoningProvider | None = None,
+    ) -> None:
+        self._manager = manager
+        self._planner = planner or DeterministicQueryPlanner()
+        self._evaluator = evaluator or DeterministicRetrievalEvaluator()
+        self._reasoning = reasoning or build_reasoning_provider()
+
+    def run(self, ctx: AnalysisResult) -> AnalysisResult:
+        raise RuntimeError("MCPKnowledgeRagAgent.run_async() is required")
+
+    async def run_async(self, ctx: AnalysisResult) -> AnalysisResult:
+        async def retrieve(query: str, top_k: int, where: dict) -> list[dict]:
+            source_types = []
+            doc_type = where.get("doc_type")
+            if isinstance(doc_type, dict):
+                source_types = doc_type.get("$in", [])
+            metadata_filters = {
+                key: value
+                for key, value in where.items()
+                if key not in {"incident", "doc_type"}
+            }
+            return await self._manager.invoke(
+                "knowledge",
+                "search_knowledge",
+                {
+                    "query": query,
+                    "incident_number": ctx.incident.number,
+                    "top_k": top_k,
+                    "source_types": source_types,
+                    "metadata_filters": metadata_filters,
+                },
+            )
+
+        ctx.knowledge = await execute_agentic_rag_async(
+            ctx,
+            retrieve=retrieve,
+            to_hits=self._to_mcp_hits,
+            planner=self._planner,
+            evaluator=self._evaluator,
+            reasoning=self._reasoning,
+        )
+        return ctx
+
+    @staticmethod
+    def _to_mcp_hits(payloads: list[dict]) -> list[KnowledgeHit]:
+        hits: list[KnowledgeHit] = []
+        for payload in payloads:
+            metadata = payload.get("metadata", {})
+            doc_type = _DOC_TYPE_MAP.get(
+                metadata.get("doc_type", "document"),
+                KnowledgeSourceType.SOP,
+            )
+            hits.append(
+                KnowledgeHit(
+                    source_type=doc_type,
+                    source=str(metadata.get("source", "")),
+                    title=str(
+                        metadata.get("doc_title")
+                        or metadata.get("section")
+                        or metadata.get("source")
+                        or "Document"
+                    ),
+                    snippet=str(payload.get("text", ""))[:400],
+                    similarity=round(float(payload.get("similarity", 0.0)), 3),
+                    resolved_solution=metadata.get("resolved_solution"),
+                    incident=str(metadata.get("incident", "")),
+                    metadata=metadata,
+                )
+            )
+        hits.sort(key=lambda hit: hit.similarity, reverse=True)
+        return hits

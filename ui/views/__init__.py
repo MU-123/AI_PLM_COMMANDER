@@ -13,5 +13,7 @@ VIEWS = {
     "Root Cause Analysis": "root_cause",
     "Recommendations": "recommendations",
     "Automation Status": "automation",
+    "Human Approval": "approval",
+    "MCP Operations": "mcp",
     "Analytics": "analytics",
 }

@@ -35,6 +35,27 @@ class VerificationAgent(Agent):
 
     def verify(self, ctx: AnalysisResult) -> VerificationResult:
         inc = ctx.incident
+        failed_step = next(
+            (
+                step
+                for step in ctx.automation.steps
+                if step.status == "failed" or not step.result
+            ),
+            None,
+        )
+        if failed_step:
+            return VerificationResult(
+                health_check="FAIL",
+                service_status="Down/Degraded",
+                incident_status="Pending Escalation",
+                resolution_confidence=0.2,
+                is_resolved=False,
+                detail=(
+                    f"Health check FAIL: mock remediation step "
+                    f"'{failed_step.name}' failed. "
+                    f"{failed_step.detail}"
+                ),
+            )
         outcome = (inc.expected_outcome or "Resolved").strip().lower()
         resolved = outcome != "escalated"
 

@@ -27,6 +27,25 @@ class ServiceNowBackend(Protocol):
 
     def add_work_note(self, number: str, text: str) -> Incident: ...
 
+    def assign_incident(
+        self,
+        number: str,
+        assignment_group: str,
+        assigned_to: str,
+    ) -> Incident: ...
+
+    def set_approval_decision(
+        self,
+        number: str,
+        decision: Any,
+    ) -> Incident: ...
+
+    def set_remediation_result(
+        self,
+        number: str,
+        result: Any,
+    ) -> Incident: ...
+
     def set_ai_analysis(self, number: str, analysis: dict) -> Incident: ...
 
     def set_state(self, number: str, state: str) -> Incident: ...

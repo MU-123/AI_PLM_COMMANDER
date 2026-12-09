@@ -73,6 +73,23 @@ class RootCauseAgent(Agent):
         primary = ctx.log_analysis.primary_error
         top = ctx.knowledge.top
 
+        reasoning = ctx.knowledge.reasoning_context
+        if ctx.knowledge.insufficient_evidence:
+            evidence = (
+                reasoning.supporting_evidence
+                if reasoning
+                else ["No sufficient knowledge evidence was validated."]
+            )
+            return RootCause(
+                cause="Insufficient evidence for a confident root-cause assessment.",
+                confidence=reasoning.confidence if reasoning else 0.45,
+                supporting_evidence=evidence,
+                explanation=(
+                    "Agentic RAG could not validate enough evidence. Manual review "
+                    "or escalation is required."
+                ),
+            )
+
         # ---- determine signature (from logs, else from incident text) ----
         etype = primary.error_type if primary else self._infer_signature(inc)
 
@@ -107,6 +124,9 @@ class RootCauseAgent(Agent):
                 )
         evidence.append(f"Incident {inc.number} - {inc.title} (priority {inc.priority.value})")
         evidence.append(f"Affected module: {inc.subcategory}")
+        if reasoning:
+            evidence.append(reasoning.summary)
+            evidence.extend(reasoning.supporting_evidence)
 
         # --- confidence from evidence -------------------------------------
         conf = base
@@ -127,7 +147,10 @@ class RootCauseAgent(Agent):
             "Root cause is inferred by correlating the parsed log signatures, "
             "the retrieved knowledge base entries and the incident metadata "
             "for this specific incident. Confidence combines log evidence "
-            "strength, knowledge corroboration and incident severity."
+            "strength, knowledge corroboration and incident severity. "
+            f"Reasoning provider: {reasoning.provider}."
+            if reasoning
+            else "Root cause is inferred from log and incident evidence."
         )
         return RootCause(cause=cause, confidence=confidence, supporting_evidence=evidence, explanation=explanation)
 

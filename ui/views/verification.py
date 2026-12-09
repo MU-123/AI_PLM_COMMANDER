@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import streamlit as st
 
-from ui.common import active_result, render_header, render_kpi
+from ui.common import active_result, get_backend_incident, render_header, render_kpi
 
 
 def render() -> None:
@@ -38,6 +38,33 @@ def render() -> None:
     st.markdown("</div>", unsafe_allow_html=True)
 
     st.markdown(f'<div class="blockquote">{ver.detail}</div>', unsafe_allow_html=True)
+
+    incident = get_backend_incident(res.incident.number)
+    if incident:
+        sync_ok = (
+            incident.ai_analysis
+            and incident.ai_analysis.get("verification")
+            and incident.ai_analysis["verification"].get("is_resolved")
+            == ver.is_resolved
+        )
+        st.markdown("### ServiceNow Synchronization")
+        st.caption(
+            "Synchronized"
+            if sync_ok
+            else "Pending or unavailable - the shared backend is authoritative."
+        )
+        st.json(
+            {
+                "incident_state": incident.state.value,
+                "lifecycle_status": incident.lifecycle_status,
+                "approval_status": (
+                    incident.approval.status.value if incident.approval else "none"
+                ),
+                "remediation_status": (
+                    incident.remediation.status if incident.remediation else "none"
+                ),
+            }
+        )
 
     if ver.is_resolved:
         st.success("🟢 Incident Successfully Resolved")

@@ -24,6 +24,7 @@ from loguru import logger
 from plm_commander.config import settings
 from plm_commander.rag.chunker import chunk_document, chunk_text
 from plm_commander.rag.vector_store import VectorStore
+from plm_commander.signatures import infer_error_signature
 
 # filename -> doc_type (must stay in sync with the KnowledgeSourceType enum)
 _FILE_DOC_TYPES = {
@@ -57,15 +58,45 @@ def _package_dirs(knowledge_dir: Path) -> list[Path]:
     return [p for p in sorted(packages.iterdir()) if p.is_dir()]
 
 
-def build_chunks(knowledge_dir: Path | None = None) -> list[dict]:
+def _incident_metadata(incident_dir: Path, incident_no: str) -> dict:
+    path = incident_dir / f"{incident_no}.json"
+    if not path.exists():
+        return {}
+    try:
+        incident = json.loads(path.read_text(encoding="utf-8"))
+    except Exception as exc:  # pragma: no cover - defensive
+        logger.warning("Bad incident dataset {}: {}", path.name, exc)
+        return {}
+    signature = infer_error_signature(
+        " ".join(
+            str(incident.get(key, ""))
+            for key in ("title", "short_description", "description", "expected_root_cause")
+        )
+    )
+    return {
+        "category": str(incident.get("category", "")),
+        "plm_module": str(incident.get("subcategory", "")),
+        "priority": str(incident.get("priority", "")),
+        "error_signature": signature,
+    }
+
+
+def build_chunks(
+    knowledge_dir: Path | None = None,
+    incident_dir: Path | None = None,
+) -> list[dict]:
     kd = knowledge_dir or settings.knowledge_dir
+    incident_data_dir = incident_dir or settings.incident_dir
     chunks: list[dict] = []
 
     for pkg in _package_dirs(kd):
         incident_no = pkg.name
+        incident_metadata = _incident_metadata(incident_data_dir, incident_no)
         for path in sorted(pkg.iterdir()):
             if path.name == "historical_tickets.json":
-                chunks.extend(_load_ticket_chunks(path, incident_no))
+                chunks.extend(
+                    _load_ticket_chunks(path, incident_no, incident_metadata)
+                )
                 continue
             doc_type = _FILE_DOC_TYPES.get(path.name)
             if not doc_type:
@@ -80,13 +111,18 @@ def build_chunks(knowledge_dir: Path | None = None) -> list[dict]:
             ):
                 chunk["metadata"]["incident"] = incident_no
                 chunk["metadata"]["doc_title"] = title
+                chunk["metadata"].update(incident_metadata)
                 chunks.append(chunk)
 
     logger.debug("Built {} chunks from {} incident package(s)", len(chunks), len(_package_dirs(kd)))
     return chunks
 
 
-def _load_ticket_chunks(path: Path, incident_no: str) -> list[dict]:
+def _load_ticket_chunks(
+    path: Path,
+    incident_no: str,
+    incident_metadata: dict | None = None,
+) -> list[dict]:
     payloads: list[dict] = []
     try:
         tickets = json.loads(_read_text(path))
@@ -100,26 +136,30 @@ def _load_ticket_chunks(path: Path, incident_no: str) -> list[dict]:
             f"Resolution: {t.get('resolved_solution', '')}"
         )
         for chunk in chunk_text(text, settings.chunk_size, settings.chunk_overlap):
+            metadata = {
+                "source": t.get("number", ""),
+                "doc_type": "historical_ticket",
+                "section": t.get("title", ""),
+                "resolved_solution": t.get("resolved_solution", ""),
+                "incident": incident_no,
+                "doc_title": t.get("title", ""),
+            }
+            metadata.update(incident_metadata or {})
             payloads.append(
                 {
                     "text": chunk,
-                    "metadata": {
-                        "source": t.get("number", ""),
-                        "doc_type": "historical_ticket",
-                        "section": t.get("title", ""),
-                        "resolved_solution": t.get("resolved_solution", ""),
-                        "incident": incident_no,
-                        "doc_title": t.get("title", ""),
-                    },
+                    "metadata": metadata,
                 }
             )
     return payloads
 
 
 def build_index(
-    store: VectorStore | None = None, knowledge_dir: Path | None = None
+    store: VectorStore | None = None,
+    knowledge_dir: Path | None = None,
+    incident_dir: Path | None = None,
 ) -> tuple[VectorStore, int]:
     store = store or VectorStore()
-    chunks = build_chunks(knowledge_dir)
+    chunks = build_chunks(knowledge_dir, incident_dir)
     count = store.build_index(chunks)
     return store, count

@@ -59,12 +59,136 @@ class EventStatus(str, Enum):
     FAILED = "failed"
 
 
+class AgentExecutionState(str, Enum):
+    IDLE = "idle"
+    FETCHING = "fetching"
+    ANALYZING = "analyzing"
+    RETRIEVING = "retrieving"
+    ROOT_CAUSE = "root_cause"
+    RESOLUTION = "resolution"
+    AWAITING_APPROVAL = "awaiting_approval"
+    REMEDIATING = "remediating"
+    VERIFYING = "verifying"
+    ESCALATING = "escalating"
+    REPORTING = "reporting"
+    PATCHING = "patching"
+    COMPLETED = "completed"
+    ESCALATED = "escalated"
+    FAILED = "failed"
+
+
+class ApprovalStatus(str, Enum):
+    AWAITING = "awaiting"
+    APPROVED = "approved"
+    REJECTED = "rejected"
+
+
 class KnowledgeSourceType(str, Enum):
     RUNBOOK = "runbook"
     SOP = "sop"
     HISTORICAL_TICKET = "historical_ticket"
     TEAMS_HISTORY = "teams_history"
     ENGINEER_NOTES = "engineer_notes"
+
+
+# ---------------------------------------------------------------------------
+# Agentic RAG
+# ---------------------------------------------------------------------------
+class RetrievalPlan(BaseModel):
+    query: str
+    source_types: list[KnowledgeSourceType]
+    metadata_filters: dict[str, Any] = Field(default_factory=dict)
+    attempt: int = 1
+    rewritten: bool = False
+    rationale: str = ""
+
+
+class EvidenceEvaluation(BaseModel):
+    is_sufficient: bool = False
+    relevance_score: float = 0.0
+    supporting_evidence: list[str] = Field(default_factory=list)
+    reason: str = ""
+    insufficient_evidence: bool = False
+    escalation_required: bool = False
+
+
+class RetrievalAttempt(BaseModel):
+    attempt: int
+    query: str
+    source_types: list[KnowledgeSourceType]
+    metadata_filters: dict[str, Any] = Field(default_factory=dict)
+    hits_before: int = 0
+    hits_after: int = 0
+    relevant_hits: int = 0
+    rewritten: bool = False
+    evaluation: EvidenceEvaluation = Field(default_factory=EvidenceEvaluation)
+
+
+class ReasoningContext(BaseModel):
+    provider: str
+    summary: str
+    supporting_evidence: list[str] = Field(default_factory=list)
+    confidence: float = 0.0
+    insufficient_evidence: bool = False
+    escalation_required: bool = False
+
+
+class AgentExecutionRecord(BaseModel):
+    state: AgentExecutionState
+    agent: str
+    status: EventStatus
+    detail: str = ""
+    error: str = ""
+    attempts: int = 1
+    duration_ms: float = 0.0
+    timestamp: datetime = Field(default_factory=utcnow)
+
+
+# ---------------------------------------------------------------------------
+# MCP
+# ---------------------------------------------------------------------------
+class MCPToolDefinition(BaseModel):
+    server: str
+    name: str
+    description: str = ""
+    input_schema: dict[str, Any] = Field(default_factory=dict)
+
+
+class MCPServerStatus(BaseModel):
+    name: str
+    status: str = "disconnected"
+    tools: list[str] = Field(default_factory=list)
+    error: str = ""
+    updated_at: datetime = Field(default_factory=utcnow)
+
+
+class MCPToolInvocation(BaseModel):
+    server: str
+    tool: str
+    arguments: dict[str, Any] = Field(default_factory=dict)
+    success: bool
+    result: Any = None
+    error: str = ""
+    duration_ms: float = 0.0
+    timestamp: datetime = Field(default_factory=utcnow)
+
+
+class ApprovalDecision(BaseModel):
+    status: ApprovalStatus
+    selected_action: str = ""
+    engineer: str = ""
+    reason: str = ""
+    timestamp: datetime = Field(default_factory=utcnow)
+
+
+class RemediationExecution(BaseModel):
+    action: str
+    status: str = "completed"
+    approved: bool = True
+    mock: bool = True
+    step: dict[str, Any] = Field(default_factory=dict)
+    error: str = ""
+    timestamp: datetime = Field(default_factory=utcnow)
 
 
 # ---------------------------------------------------------------------------
@@ -90,6 +214,9 @@ class Incident(BaseModel):
     work_notes: list[dict[str, Any]] = Field(default_factory=list)
     ai_analysis: dict[str, Any] | None = None
     extended: dict[str, Any] = Field(default_factory=dict)
+    approval: ApprovalDecision | None = None
+    remediation: RemediationExecution | None = None
+    lifecycle_status: str = "new"
     # --- data-driven dataset references ---------------------------------
     log_file: str = ""
     expected_root_cause: str = ""
@@ -135,11 +262,18 @@ class KnowledgeHit(BaseModel):
     similarity: float = 0.0
     resolved_solution: str | None = None
     incident: str = ""
+    metadata: dict[str, Any] = Field(default_factory=dict)
+    validated: bool = False
+    validation_reason: str = ""
 
 
 class KnowledgeResult(BaseModel):
     query: str = ""
     hits: list[KnowledgeHit] = Field(default_factory=list)
+    attempts: list[RetrievalAttempt] = Field(default_factory=list)
+    insufficient_evidence: bool = False
+    escalation_required: bool = False
+    reasoning_context: ReasoningContext | None = None
 
     @property
     def top(self) -> KnowledgeHit | None:
@@ -284,3 +418,11 @@ class AnalysisResult(BaseModel):
     report: RcaReport | None = None
     timeline: list[dict[str, Any]] = Field(default_factory=list)
     duration_seconds: float = 0.0
+    agent_state: AgentExecutionState = AgentExecutionState.IDLE
+    approval_status: str = "not_required"
+    approval_decision: str = ""
+    approval: ApprovalDecision | None = None
+    remediation: RemediationExecution | None = None
+    execution_history: list[AgentExecutionRecord] = Field(default_factory=list)
+    mcp_statuses: list[MCPServerStatus] = Field(default_factory=list)
+    mcp_history: list[MCPToolInvocation] = Field(default_factory=list)

@@ -7,6 +7,7 @@ with the AI analysis, work notes, recommendations and RCA.
 
 from __future__ import annotations
 
+import asyncio
 import time
 from typing import Callable
 
@@ -16,16 +17,30 @@ from plm_commander.agents.automation import AutomationRunner
 from plm_commander.agents.base import Agent
 from plm_commander.agents.escalation import EscalationRunner
 from plm_commander.agents.incident_analysis import IncidentAnalysisRunner
-from plm_commander.agents.knowledge_rag import KnowledgeRagRunner
+from plm_commander.agents.knowledge_rag import KnowledgeRagRunner, MCPKnowledgeRagAgent
 from plm_commander.agents.log_analysis import LogAnalysisRunner
 from plm_commander.agents.report import ReportRunner
 from plm_commander.agents.resolution import ResolutionRunner
 from plm_commander.agents.root_cause import RootCauseRunner
+from plm_commander.agents.state import AgentStateMachine
 from plm_commander.agents.verification import VerificationRunner
 from plm_commander.config import settings
 from plm_commander.events import bus
 from plm_commander.integrations.mocks import MockEmail, MockJira, MockTeams
-from plm_commander.models import AnalysisResult, EventStatus, Incident, IncidentState
+from plm_commander.mcp.manager import MCPConnectionError, MCPManager
+from plm_commander.models import (
+    AgentExecutionState,
+    AnalysisResult,
+    ApprovalDecision,
+    ApprovalStatus,
+    AutomationResult,
+    AutomationStep,
+    EventStatus,
+    Incident,
+    IncidentState,
+    LogAnalysisResult,
+    RemediationExecution,
+)
 from plm_commander.servicenow.mock_service_now import MockServiceNow
 
 EmitFn = Callable[[str, str, str, str, float | None], None]
@@ -40,11 +55,30 @@ class Commander(Agent):
         emit: EmitFn | None = None,
         build_rag_index: bool = True,
         store=None,
+        mcp_manager: MCPManager | None = None,
+        mcp_enabled: bool | None = None,
+        approval_required: bool | None = None,
     ) -> None:
+        supplied_service_now = service_now is not None
         self.service_now = service_now or MockServiceNow()
         self._emit = emit or self._emit_default
         self._build_rag_index = build_rag_index
         self._store = store
+        self._mcp_manager = mcp_manager
+        self.mcp_enabled = (
+            mcp_enabled
+            if mcp_enabled is not None
+            else (
+                mcp_manager is not None
+                or (settings.mcp_enabled and not supplied_service_now)
+            )
+        )
+        self.approval_required = (
+            approval_required
+            if approval_required is not None
+            else settings.mcp_approval_required
+        )
+        self.state_machine = AgentStateMachine()
 
     @staticmethod
     def _emit_default(agent: str, status: str, message: str, detail: str, duration_ms: float | None = None) -> None:
@@ -93,6 +127,11 @@ class Commander(Agent):
 
     # ------------------------------------------------------------------
     def run_incident(self, incident: Incident) -> AnalysisResult:
+        if self.mcp_enabled:
+            return self._run_mcp_incident(incident)
+        return self._run_direct_incident(incident)
+
+    def _run_direct_incident(self, incident: Incident) -> AnalysisResult:
         """Execute the full pipeline for a given incident."""
         from plm_commander.rag.loader import build_index
         from plm_commander.rag.vector_store import VectorStore
@@ -159,26 +198,551 @@ class Commander(Agent):
         ctx.timeline = bus.snapshot()
         return ctx
 
-    # ------------------------------------------------------------------
-    def _patch_servicenow(self, ctx: AnalysisResult) -> None:
-        sn = self.service_now
-        number = ctx.incident.number
-        top = ctx.resolution.recommendations[0] if ctx.resolution.recommendations else None
+    def _run_mcp_incident(self, incident: Incident) -> AnalysisResult:
+        """Execute the pipeline with MCP-backed fetch, logs, RAG and patch-back."""
+        bus.clear()
+        start = time.perf_counter()
+        self.state_machine.reset()
+        self._trace(self.name, "started", "Commander MCP workflow started", incident.number)
 
-        analysis_payload = {
+        ctx, statuses, history = asyncio.run(self._mcp_prepare(incident.number))
+        ctx.mcp_statuses = statuses
+        ctx.mcp_history = history
+        self._transition(
+            ctx,
+            AgentExecutionState.FETCHING,
+            "ServiceNow MCP",
+            "Incident fetched through MCP",
+        )
+
+        ctx = self._run_agent(ctx, IncidentAnalysisRunner(emit=self._trace))
+        self._transition(
+            ctx,
+            AgentExecutionState.ANALYZING,
+            "Incident Analysis",
+            "Incident classified",
+        )
+        self._transition(
+            ctx,
+            AgentExecutionState.RETRIEVING,
+            "Knowledge MCP",
+            f"Agentic RAG completed in {len(ctx.knowledge.attempts)} attempt(s)",
+        )
+
+        ctx = self._run_agent(ctx, RootCauseRunner(emit=self._trace))
+        self._transition(
+            ctx,
+            AgentExecutionState.ROOT_CAUSE,
+            "Root Cause Analysis",
+            ctx.root_cause.cause,
+        )
+        ctx = self._run_agent(ctx, ResolutionRunner(emit=self._trace))
+        self._transition(
+            ctx,
+            AgentExecutionState.RESOLUTION,
+            "Resolution Recommendation",
+            "Ranked recommendations generated",
+        )
+
+        if self.approval_required:
+            selected_action = (
+                ctx.resolution.recommendations[0].action
+                if ctx.resolution.recommendations
+                else ""
+            )
+            ctx.approval = ApprovalDecision(
+                status=ApprovalStatus.AWAITING,
+                selected_action=selected_action,
+            )
+            ctx.approval_status = "awaiting_engineer_approval"
+            ctx.incident.approval = ctx.approval
+            ctx.incident.lifecycle_status = "awaiting_approval"
+            pending_payload = ctx.model_dump(mode="json")
+            ctx.incident.extended["analysis_result"] = pending_payload
+            ctx.approval_status = "awaiting_engineer_approval"
+            self._transition(
+                ctx,
+                AgentExecutionState.AWAITING_APPROVAL,
+                "Commander",
+                "Engineer approval required before mock remediation",
+            )
+            asyncio.run(self._mcp_store_pending(ctx))
+            return self._finalize_mcp_context(ctx, start)
+
+        ctx = self._run_agent(ctx, AutomationRunner(emit=self._trace))
+        self._transition(
+            ctx,
+            AgentExecutionState.REMEDIATING,
+            "Automation",
+            ctx.automation.mode,
+        )
+        ctx = self._run_agent(ctx, VerificationRunner(emit=self._trace))
+        self._transition(
+            ctx,
+            AgentExecutionState.VERIFYING,
+            "Incident Verification",
+            ctx.verification.detail,
+        )
+
+        if ctx.verification.is_resolved:
+            ctx = self._run_agent(ctx, ReportRunner(emit=self._trace))
+            self._transition(
+                ctx,
+                AgentExecutionState.REPORTING,
+                "Report Generation",
+                "RCA report generated",
+            )
+        else:
+            ctx = self._run_agent(ctx, EscalationRunner(emit=self._trace))
+            self._transition(
+                ctx,
+                AgentExecutionState.ESCALATING,
+                "Escalation",
+                ctx.escalation.reason,
+            )
+            ctx = self._run_agent(ctx, ReportRunner(emit=self._trace))
+            self._transition(
+                ctx,
+                AgentExecutionState.REPORTING,
+                "Report Generation",
+                "Escalated RCA report generated",
+            )
+
+        if settings.auto_patch_servicenow:
+            ctx, statuses, history = asyncio.run(self._mcp_patch(ctx))
+            ctx.mcp_statuses = statuses
+            ctx.mcp_history = history
+            self._transition(
+                ctx,
+                AgentExecutionState.PATCHING,
+                "ServiceNow MCP",
+                "Incident synchronized through MCP",
+            )
+        else:
+            self._transition(
+                ctx,
+                AgentExecutionState.PATCHING,
+                "ServiceNow MCP",
+                "ServiceNow patch-back disabled",
+            )
+
+        final_state = (
+            AgentExecutionState.COMPLETED
+            if ctx.verification.is_resolved
+            else AgentExecutionState.ESCALATED
+        )
+        self._transition(
+            ctx,
+            final_state,
+            "Commander",
+            "MCP workflow completed",
+        )
+        return self._finalize_mcp_context(ctx, start)
+
+    def resume_incident(
+        self,
+        incident_number: str,
+        approved: bool,
+        engineer: str = "",
+        reason: str = "",
+    ) -> AnalysisResult:
+        """Resume a paused MCP workflow after an explicit approval decision."""
+        if not self.mcp_enabled:
+            raise RuntimeError("Human approval resume is available for MCP workflows")
+        return asyncio.run(
+            self._mcp_resume(incident_number, approved, engineer, reason)
+        )
+
+    async def _mcp_store_pending(self, ctx: AnalysisResult) -> None:
+        manager = self._mcp_manager or MCPManager()
+        async with manager:
+            await manager.invoke(
+                "servicenow",
+                "update_incident",
+                {"incident": ctx.incident.model_dump(mode="json")},
+            )
+            await manager.invoke(
+                "servicenow",
+                "add_work_notes",
+                {
+                    "number": ctx.incident.number,
+                    "text": (
+                        "Recommendation generated; awaiting engineer approval "
+                        "before mock remediation."
+                    ),
+                },
+            )
+
+    async def _mcp_resume(
+        self,
+        incident_number: str,
+        approved: bool,
+        engineer: str,
+        reason: str,
+    ) -> AnalysisResult:
+        manager = self._mcp_manager or MCPManager()
+        async with manager:
+            payload = await manager.invoke(
+                "servicenow",
+                "get_incident",
+                {"number": incident_number},
+            )
+            incident = Incident.model_validate(payload)
+            pending = incident.extended.get("analysis_result")
+            if not pending:
+                raise RuntimeError(
+                    f"Incident {incident_number} has no pending analysis context"
+                )
+            ctx = AnalysisResult.model_validate(pending)
+            ctx.incident = incident
+            self.state_machine.restore(
+                AgentExecutionState.AWAITING_APPROVAL,
+                ctx.execution_history,
+            )
+
+            submitted = await manager.invoke(
+                "servicenow",
+                "submit_approval",
+                {
+                    "number": incident_number,
+                    "approved": approved,
+                    "selected_action": (
+                        ctx.resolution.recommendations[0].action
+                        if ctx.resolution.recommendations
+                        else ""
+                    ),
+                    "engineer": engineer,
+                    "reason": reason,
+                },
+            )
+            incident = Incident.model_validate(submitted)
+            ctx.incident = incident
+            ctx.approval = incident.approval
+            ctx.approval_status = "approved" if approved else "rejected"
+            ctx.approval_decision = "approved" if approved else "rejected"
+            statuses = [
+                status.model_copy(deep=True) for status in manager.statuses
+            ]
+            history = manager.history
+
+        ctx.mcp_statuses = statuses
+        ctx.mcp_history = history
+        start = time.perf_counter()
+
+        if not approved:
+            ctx.incident.escalation_reason = (
+                reason or "Engineer rejected the proposed mock remediation."
+            )
+            ctx = self._run_agent(ctx, EscalationRunner(emit=self._trace))
+            self._transition(
+                ctx,
+                AgentExecutionState.ESCALATING,
+                "Escalation",
+                ctx.escalation.reason,
+            )
+            ctx = self._run_agent(ctx, ReportRunner(emit=self._trace))
+            self._transition(
+                ctx,
+                AgentExecutionState.REPORTING,
+                "Report Generation",
+                "Rejected remediation RCA generated",
+            )
+            ctx, statuses, history = await self._mcp_patch(ctx)
+            ctx.mcp_statuses = statuses
+            ctx.mcp_history = history
+            self._transition(
+                ctx,
+                AgentExecutionState.PATCHING,
+                "ServiceNow MCP",
+                "Rejected lifecycle synchronized",
+            )
+            self._transition(
+                ctx,
+                AgentExecutionState.ESCALATED,
+                "Commander",
+                "Engineer rejected remediation; incident escalated",
+            )
+            return self._finalize_mcp_context(ctx, start)
+
+        self._transition(
+            ctx,
+            AgentExecutionState.REMEDIATING,
+            "Automation",
+            "Approved mock remediation executing",
+        )
+        manager = self._mcp_manager or MCPManager()
+        async with manager:
+            try:
+                remediation_payload = await manager.invoke(
+                    "plm_operations",
+                    "execute_mock_remediation",
+                    {
+                        "incident_number": incident_number,
+                        "action": ctx.approval.selected_action,
+                        "approved": True,
+                    },
+                )
+                ctx.automation = AutomationResult(
+                    mode="simulated",
+                    steps=[
+                        AutomationStep.model_validate(
+                            remediation_payload["step"]
+                        )
+                    ],
+                )
+                ctx.remediation = RemediationExecution.model_validate(
+                    remediation_payload["remediation"]
+                )
+            except Exception as exc:
+                ctx.automation = AutomationResult(
+                    mode="simulated",
+                    steps=[
+                        AutomationStep(
+                            name=ctx.approval.selected_action,
+                            status="failed",
+                            detail=f"Mock remediation failed: {exc}",
+                            result=False,
+                        )
+                    ],
+                )
+                ctx.remediation = RemediationExecution(
+                    action=ctx.approval.selected_action,
+                    status="failed",
+                    approved=True,
+                    mock=True,
+                    error=str(exc),
+                )
+            statuses = [
+                status.model_copy(deep=True) for status in manager.statuses
+            ]
+            history = manager.history
+        ctx.mcp_statuses = statuses
+        ctx.mcp_history = history
+
+        ctx = self._run_agent(ctx, VerificationRunner(emit=self._trace))
+        self._transition(
+            ctx,
+            AgentExecutionState.VERIFYING,
+            "Incident Verification",
+            ctx.verification.detail,
+        )
+
+        if ctx.verification.is_resolved:
+            ctx = self._run_agent(ctx, ReportRunner(emit=self._trace))
+            self._transition(
+                ctx,
+                AgentExecutionState.REPORTING,
+                "Report Generation",
+                "RCA report generated",
+            )
+        else:
+            ctx = self._run_agent(ctx, EscalationRunner(emit=self._trace))
+            self._transition(
+                ctx,
+                AgentExecutionState.ESCALATING,
+                "Escalation",
+                ctx.escalation.reason,
+            )
+            ctx = self._run_agent(ctx, ReportRunner(emit=self._trace))
+            self._transition(
+                ctx,
+                AgentExecutionState.REPORTING,
+                "Report Generation",
+                "Escalated RCA report generated",
+            )
+
+        ctx, statuses, history = await self._mcp_patch(ctx)
+        ctx.mcp_statuses = statuses
+        ctx.mcp_history = history
+        self._transition(
+            ctx,
+            AgentExecutionState.PATCHING,
+            "ServiceNow MCP",
+            "Approved lifecycle synchronized",
+        )
+        final_state = (
+            AgentExecutionState.COMPLETED
+            if ctx.verification.is_resolved
+            else AgentExecutionState.ESCALATED
+        )
+        self._transition(
+            ctx,
+            final_state,
+            "Commander",
+            "Approved lifecycle completed",
+        )
+        return self._finalize_mcp_context(ctx, start)
+
+    def _finalize_mcp_context(
+        self,
+        ctx: AnalysisResult,
+        start: float,
+    ) -> AnalysisResult:
+        ctx.agent_state = self.state_machine.current
+        ctx.execution_history = self.state_machine.history
+        ctx.duration_seconds = round(time.perf_counter() - start, 3)
+        ctx.timeline = bus.snapshot()
+        return ctx
+
+    async def _mcp_prepare(self, incident_number: str):
+        manager = self._mcp_manager or MCPManager()
+        async with manager:
+            failed = [s.name for s in manager.statuses if s.status != "connected"]
+            if failed:
+                raise MCPConnectionError(
+                    f"MCP server connection failed: {', '.join(failed)}"
+                )
+            payload = await manager.invoke(
+                "servicenow",
+                "get_incident",
+                {"number": incident_number},
+            )
+            incident = Incident.model_validate(payload)
+            log_payload = await manager.invoke(
+                "plm_operations",
+                "analyze_application_logs",
+                {"incident_number": incident_number},
+            )
+            ctx = AnalysisResult(
+                incident=incident,
+                log_analysis=LogAnalysisResult.model_validate(log_payload),
+            )
+            rag_agent = MCPKnowledgeRagAgent(manager=manager)
+            ctx = await rag_agent.run_async(ctx)
+            statuses = [status.model_copy(deep=True) for status in manager.statuses]
+            history = manager.history
+        return ctx, statuses, history
+
+    async def _mcp_patch(self, ctx: AnalysisResult):
+        manager = self._mcp_manager or MCPManager()
+        async with manager:
+            analysis_payload = self._build_analysis_payload(ctx)
+            incident = ctx.incident
+            if ctx.approval:
+                incident.approval = ctx.approval
+            if ctx.remediation:
+                incident.remediation = ctx.remediation
+            if ctx.remediation:
+                incident.lifecycle_status = ctx.remediation.status
+            elif ctx.approval:
+                incident.lifecycle_status = ctx.approval.status.value
+            incident.ai_analysis = analysis_payload
+            final_state = (
+                IncidentState.RESOLVED
+                if ctx.verification and ctx.verification.is_resolved
+                else IncidentState.PENDING_ESCALATION
+            )
+            incident.state = final_state
+            if final_state == IncidentState.RESOLVED:
+                incident.resolved_at = incident.updated_at
+
+            updated = await manager.invoke(
+                "servicenow",
+                "update_incident",
+                {"incident": incident.model_dump(mode="json")},
+            )
+            incident = Incident.model_validate(updated)
+            note = (
+                "PLM Commander AI copilot completed analysis."
+                f" Suggested first action: "
+                f"{ctx.resolution.recommendations[0].action if ctx.resolution.recommendations else 'n/a'}."
+            )
+            updated = await manager.invoke(
+                "servicenow",
+                "add_work_notes",
+                {"number": incident.number, "text": note},
+            )
+            incident = Incident.model_validate(updated)
+            updated = await manager.invoke(
+                "servicenow",
+                "update_incident_state",
+                {"number": incident.number, "state": final_state.value},
+            )
+            incident = Incident.model_validate(updated)
+            ctx.incident = incident
+
+            top = ctx.resolution.recommendations[0] if ctx.resolution.recommendations else None
+            await manager.invoke(
+                "plm_operations",
+                "create_mock_jira_ticket",
+                {
+                    "incident_number": incident.number,
+                    "summary": f"Apply AI remediation for {incident.number}",
+                },
+            )
+            await manager.invoke(
+                "plm_operations",
+                "send_mock_teams_notification",
+                {
+                    "channel": "PLM Support",
+                    "message": (
+                        f"AI analysis ready for {incident.number}: "
+                        f"{ctx.root_cause.cause if ctx.root_cause else 'see report'}. "
+                        f"Recommended: {top.action if top else 'n/a'}"
+                    ),
+                },
+            )
+            MockEmail().send(
+                "plm-support@example.com",
+                f"[PLM Commander] RCA ready for {incident.number}",
+                ctx.report.to_markdown() if ctx.report else "",
+            )
+            statuses = [status.model_copy(deep=True) for status in manager.statuses]
+            history = manager.history
+        return ctx, statuses, history
+
+    def _transition(
+        self,
+        ctx: AnalysisResult,
+        state: AgentExecutionState,
+        agent: str,
+        detail: str,
+    ) -> None:
+        record = self.state_machine.transition(
+            state,
+            agent,
+            detail,
+            status=EventStatus.COMPLETED,
+        )
+        ctx.execution_history = self.state_machine.history
+        ctx.agent_state = state
+        self._trace(agent, EventStatus.RUNNING.value, detail, ctx.incident.number)
+        self._trace(agent, EventStatus.COMPLETED.value, detail, ctx.incident.number)
+
+    def _build_analysis_payload(self, ctx: AnalysisResult) -> dict:
+        top = ctx.resolution.recommendations[0] if ctx.resolution.recommendations else None
+        return {
             "what_happened": ctx.incident_analysis.get("what_happened", ""),
             "affected_applications": ctx.incident_analysis.get("affected_applications", []),
             "primary_module": ctx.incident_analysis.get("primary_module", ""),
             "severity": ctx.incident_analysis.get("severity", ""),
             "log_summary": ctx.log_analysis.summary,
             "root_cause": ctx.root_cause.model_dump(mode="json") if ctx.root_cause else None,
-            "recommendations": [r.model_dump(mode="json") for r in ctx.resolution.recommendations],
+            "recommendations": [
+                recommendation.model_dump(mode="json")
+                for recommendation in ctx.resolution.recommendations
+            ],
             "automation": ctx.automation.model_dump(mode="json"),
             "verification": ctx.verification.model_dump(mode="json") if ctx.verification else None,
             "escalation": ctx.escalation.model_dump(mode="json") if ctx.escalation else None,
             "report_markdown": ctx.report.to_markdown() if ctx.report else "",
             "ai_confidence": ctx.root_cause.confidence if ctx.root_cause else 0.0,
+            "top_recommendation": top.action if top else "",
+            "approval": ctx.approval.model_dump(mode="json") if ctx.approval else None,
+            "remediation": (
+                ctx.remediation.model_dump(mode="json")
+                if ctx.remediation
+                else None
+            ),
         }
+
+    # ------------------------------------------------------------------
+    def _patch_servicenow(self, ctx: AnalysisResult) -> None:
+        sn = self.service_now
+        number = ctx.incident.number
+        top = ctx.resolution.recommendations[0] if ctx.resolution.recommendations else None
+
+        analysis_payload = self._build_analysis_payload(ctx)
         sn.set_ai_analysis(number, analysis_payload)
         optional_note = ""
         if ctx.verification and ctx.verification.is_resolved:
