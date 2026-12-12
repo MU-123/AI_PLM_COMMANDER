@@ -1,0 +1,697 @@
+{
+  "incident": {
+    "number": "INC0012355",
+    "title": "License server latency",
+    "priority": "P3",
+    "state": "Resolved",
+    "category": "Licensing",
+    "subcategory": "CATIA",
+    "short_description": "Slow license checkout from FLEXlm server.",
+    "description": "CATIA license checkout intermittently slow; license server CPU saturated.",
+    "impact": "Low",
+    "urgency": "Low",
+    "assignment_group": "PLM Infrastructure",
+    "assigned_to": "Unassigned",
+    "caller": "Isaac.Newton",
+    "created_at": "2026-08-02T09:00:00Z",
+    "updated_at": "2026-12-09T18:51:52.615030Z",
+    "resolved_at": "2026-08-02T12:30:00Z",
+    "work_notes": [
+      {
+        "ts": "2026-12-09T18:51:44.814717+00:00",
+        "source": "PLM Commander",
+        "text": "Incident verified: health check PASS, service Running. Resolved by automation."
+      },
+      {
+        "ts": "2026-12-09T18:51:44.821807+00:00",
+        "source": "PLM Commander",
+        "text": "PLM Commander AI copilot completed analysis. Suggested first action: Restart the license server service. Verified: health check PASS."
+      },
+      {
+        "ts": "2026-12-09T18:51:52.602895+00:00",
+        "source": "PLM Commander",
+        "text": "Incident verified: health check PASS, service Running. Resolved by automation."
+      },
+      {
+        "ts": "2026-12-09T18:51:52.606670+00:00",
+        "source": "PLM Commander",
+        "text": "PLM Commander AI copilot completed analysis. Suggested first action: Restart the license server service. Verified: health check PASS."
+      }
+    ],
+    "ai_analysis": {
+      "what_happened": "Slow license checkout from FLEXlm server. Error: n/a",
+      "affected_applications": [
+        "CATIA"
+      ],
+      "primary_module": "checkout",
+      "severity": "P3",
+      "log_summary": "No known error signature found in 6 log lines.",
+      "root_cause": {
+        "cause": "Insufficient evidence for a confident root-cause assessment.",
+        "confidence": 0.45,
+        "supporting_evidence": [
+          "No sufficient evidence was validated by Agentic RAG.",
+          "The incident requires manual review or escalation."
+        ],
+        "explanation": "Agentic RAG could not validate enough evidence. Manual review or escalation is required."
+      },
+      "recommendations": [
+        {
+          "action": "Restart the license server service",
+          "confidence": 0.9,
+          "detail": "Recovers the FLEXlm license server and vendor daemon.",
+          "automated": true,
+          "command": "systemctl restart lmgrd"
+        },
+        {
+          "action": "Verify available license count in the pool",
+          "confidence": 0.84,
+          "detail": "Confirms licenses are not exhausted.",
+          "automated": false,
+          "command": "lmstat -a"
+        },
+        {
+          "action": "Check network reachability to the license server",
+          "confidence": 0.78,
+          "detail": "Verifies the license port is reachable.",
+          "automated": false,
+          "command": "netstat -an | findstr 27000"
+        }
+      ],
+      "automation": {
+        "mode": "simulated",
+        "steps": [
+          {
+            "name": "Restart the license server service",
+            "status": "completed",
+            "detail": "Simulated action applied: Restart the license server service.",
+            "command": "systemctl restart lmgrd",
+            "result": true
+          }
+        ]
+      },
+      "verification": {
+        "health_check": "PASS",
+        "service_status": "Running",
+        "incident_status": "Resolved",
+        "resolution_confidence": 0.5,
+        "is_resolved": true,
+        "detail": "Health check PASS: health probe reachable. Affected service is Running; no further '' errors observed in the logs."
+      },
+      "escalation": null,
+      "report_markdown": "# RCA Report - INC0012355\n\n**Title:** License server latency\n**Generated:** 2026-12-09T18:51:52.604534+00:00\n\n## Summary\nLicense server latency. CATIA license checkout intermittently slow; license server CPU saturated.. Log analysis identified 0 error(s); root cause assessed at 45% confidence. simulated remediation applied and verified: health check PASS, incident resolved.\n\n## Root Cause Analysis\n- **Cause:** Insufficient evidence for a confident root-cause assessment.\n- **Confidence:** 45%\n- **Evidence:**\n  - No sufficient evidence was validated by Agentic RAG.\n  - The incident requires manual review or escalation.\n\n## Recommended Actions\n- Restart the license server service (90%)\n- Verify available license count in the pool (84%)\n- Check network reachability to the license server (78%)\n\n## Automation Performed\n- Restart the license server service - completed\n\n## Verification\n- **Result:** Incident Successfully Resolved\n- **Health Check:** PASS\n- **Service Status:** Running",
+      "ai_confidence": 0.45,
+      "top_recommendation": "Restart the license server service",
+      "approval": null,
+      "remediation": null
+    },
+    "extended": {},
+    "approval": null,
+    "remediation": null,
+    "lifecycle_status": "new",
+    "log_file": "INC0012355.log",
+    "expected_root_cause": "License server CPU saturation / oversized license pool",
+    "expected_resolutions": [
+      "Restart the license server service",
+      "Optimize license pool size"
+    ],
+    "expected_outcome": "Resolved",
+    "escalation_team": "",
+    "escalation_reason": ""
+  },
+  "incident_analysis": {
+    "what_happened": "Slow license checkout from FLEXlm server. Error: n/a",
+    "affected_applications": [
+      "CATIA"
+    ],
+    "primary_module": "checkout",
+    "severity": "P3",
+    "category": "Licensing",
+    "subcategory": "CATIA",
+    "assessment": "P3 incident affecting CATIA (checkout). User-reported slow license checkout from flexlm server.. High impact - requires immediate investigation."
+  },
+  "log_analysis": {
+    "total_lines": 6,
+    "errors_found": 0,
+    "primary_error": null,
+    "evidence": [],
+    "summary": "No known error signature found in 6 log lines."
+  },
+  "knowledge": {
+    "query": "License server latency  similar historical incident verified fix Only 0 relevant evidence item(s) were validated.",
+    "hits": [],
+    "attempts": [
+      {
+        "attempt": 1,
+        "query": "License server latency Licensing CATIA P3 Slow license checkout from FLEXlm server. CATIA license checkout intermittently slow; license server CPU saturated.",
+        "source_types": [
+          "runbook",
+          "sop",
+          "historical_ticket"
+        ],
+        "metadata_filters": {
+          "incident": "INC0012355",
+          "category": "Licensing",
+          "plm_module": "CATIA",
+          "priority": "P3",
+          "error_signature": "",
+          "doc_type": {
+            "$in": [
+              "runbook",
+              "sop",
+              "historical_ticket"
+            ]
+          }
+        },
+        "hits_before": 0,
+        "hits_after": 0,
+        "relevant_hits": 0,
+        "rewritten": false,
+        "evaluation": {
+          "is_sufficient": false,
+          "relevance_score": 0.0,
+          "supporting_evidence": [],
+          "reason": "Only 0 relevant evidence item(s) were validated.",
+          "insufficient_evidence": true,
+          "escalation_required": true
+        }
+      },
+      {
+        "attempt": 2,
+        "query": "License server latency  root cause resolution Only 0 relevant evidence item(s) were validated.",
+        "source_types": [
+          "runbook",
+          "sop",
+          "historical_ticket"
+        ],
+        "metadata_filters": {
+          "incident": "INC0012355",
+          "category": "Licensing",
+          "plm_module": "CATIA",
+          "error_signature": "",
+          "doc_type": {
+            "$in": [
+              "runbook",
+              "sop",
+              "historical_ticket"
+            ]
+          }
+        },
+        "hits_before": 0,
+        "hits_after": 0,
+        "relevant_hits": 0,
+        "rewritten": true,
+        "evaluation": {
+          "is_sufficient": false,
+          "relevance_score": 0.0,
+          "supporting_evidence": [],
+          "reason": "Only 0 relevant evidence item(s) were validated.",
+          "insufficient_evidence": true,
+          "escalation_required": true
+        }
+      },
+      {
+        "attempt": 3,
+        "query": "License server latency  similar historical incident verified fix Only 0 relevant evidence item(s) were validated.",
+        "source_types": [
+          "runbook",
+          "sop",
+          "historical_ticket"
+        ],
+        "metadata_filters": {
+          "incident": "INC0012355",
+          "doc_type": {
+            "$in": [
+              "runbook",
+              "sop",
+              "historical_ticket"
+            ]
+          }
+        },
+        "hits_before": 0,
+        "hits_after": 0,
+        "relevant_hits": 0,
+        "rewritten": true,
+        "evaluation": {
+          "is_sufficient": false,
+          "relevance_score": 0.0,
+          "supporting_evidence": [],
+          "reason": "Only 0 relevant evidence item(s) were validated.",
+          "insufficient_evidence": true,
+          "escalation_required": true
+        }
+      }
+    ],
+    "insufficient_evidence": true,
+    "escalation_required": true,
+    "reasoning_context": {
+      "provider": "deterministic-mock",
+      "summary": "Insufficient evidence for a confident root-cause assessment.",
+      "supporting_evidence": [
+        "No sufficient evidence was validated by Agentic RAG.",
+        "The incident requires manual review or escalation."
+      ],
+      "confidence": 0.45,
+      "insufficient_evidence": true,
+      "escalation_required": true
+    }
+  },
+  "root_cause": {
+    "cause": "Insufficient evidence for a confident root-cause assessment.",
+    "confidence": 0.45,
+    "supporting_evidence": [
+      "No sufficient evidence was validated by Agentic RAG.",
+      "The incident requires manual review or escalation."
+    ],
+    "explanation": "Agentic RAG could not validate enough evidence. Manual review or escalation is required."
+  },
+  "resolution": {
+    "recommendations": [
+      {
+        "action": "Restart the license server service",
+        "confidence": 0.9,
+        "detail": "Recovers the FLEXlm license server and vendor daemon.",
+        "automated": true,
+        "command": "systemctl restart lmgrd"
+      },
+      {
+        "action": "Verify available license count in the pool",
+        "confidence": 0.84,
+        "detail": "Confirms licenses are not exhausted.",
+        "automated": false,
+        "command": "lmstat -a"
+      },
+      {
+        "action": "Check network reachability to the license server",
+        "confidence": 0.78,
+        "detail": "Verifies the license port is reachable.",
+        "automated": false,
+        "command": "netstat -an | findstr 27000"
+      }
+    ]
+  },
+  "automation": {
+    "mode": "simulated",
+    "steps": [
+      {
+        "name": "Restart the license server service",
+        "status": "completed",
+        "detail": "Simulated action applied: Restart the license server service.",
+        "command": "systemctl restart lmgrd",
+        "result": true
+      }
+    ]
+  },
+  "verification": {
+    "health_check": "PASS",
+    "service_status": "Running",
+    "incident_status": "Resolved",
+    "resolution_confidence": 0.5,
+    "is_resolved": true,
+    "detail": "Health check PASS: health probe reachable. Affected service is Running; no further '' errors observed in the logs."
+  },
+  "escalation": null,
+  "report": {
+    "incident_number": "INC0012355",
+    "title": "License server latency",
+    "summary": "License server latency. CATIA license checkout intermittently slow; license server CPU saturated.. Log analysis identified 0 error(s); root cause assessed at 45% confidence. simulated remediation applied and verified: health check PASS, incident resolved.",
+    "root_cause": {
+      "cause": "Insufficient evidence for a confident root-cause assessment.",
+      "confidence": 0.45,
+      "supporting_evidence": [
+        "No sufficient evidence was validated by Agentic RAG.",
+        "The incident requires manual review or escalation."
+      ],
+      "explanation": "Agentic RAG could not validate enough evidence. Manual review or escalation is required."
+    },
+    "log_highlights": [],
+    "knowledge_references": [],
+    "recommendations": [
+      "Restart the license server service (90%)",
+      "Verify available license count in the pool (84%)",
+      "Check network reachability to the license server (78%)"
+    ],
+    "automation_performed": [
+      "Restart the license server service - completed"
+    ],
+    "resolved": true,
+    "escalation_team": "",
+    "escalation_reason": "",
+    "escalation_next_action": "",
+    "escaltion_recommended": false,
+    "generated_at": "2026-12-09T18:51:52.604534Z"
+  },
+  "timeline": [
+    {
+      "agent": "ServiceNow",
+      "status": "running",
+      "message": "Fetching incident from ServiceNow...",
+      "detail": "Requesting incident INC0012355 from mock instance",
+      "ts": "fetch",
+      "index": -2,
+      "duration_ms": null
+    },
+    {
+      "agent": "ServiceNow",
+      "status": "completed",
+      "message": "Incident fetched",
+      "detail": "Incident INC0012355 received from ServiceNow",
+      "ts": "fetch",
+      "index": -1,
+      "duration_ms": null
+    },
+    {
+      "agent": "Commander",
+      "status": "started",
+      "message": "Commander started",
+      "detail": "INC0012355",
+      "index": 120,
+      "ts": "2026-12-09T18:51:51.174321+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Commander",
+      "status": "info",
+      "message": "Knowledge index ready",
+      "detail": "132 chunks indexed",
+      "index": 121,
+      "ts": "2026-12-09T18:51:51.183228+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Incident Analysis",
+      "status": "started",
+      "message": "Incident Analysis started",
+      "detail": "INC0012355",
+      "index": 122,
+      "ts": "2026-12-09T18:51:51.183513+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Incident Analysis",
+      "status": "running",
+      "message": "Classifying incident",
+      "detail": "INC0012355",
+      "index": 123,
+      "ts": "2026-12-09T18:51:51.183870+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Incident Analysis",
+      "status": "completed",
+      "message": "Classification complete",
+      "detail": "P3 incident affecting CATIA (checkout). User-reported slow license checkout from flexlm server.. High impact - requires immediate investigation.",
+      "index": 124,
+      "ts": "2026-12-09T18:51:51.184156+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Incident Analysis",
+      "status": "completed",
+      "message": "Incident Analysis completed",
+      "detail": "0.58 ms",
+      "index": 125,
+      "ts": "2026-12-09T18:51:51.184448+00:00",
+      "duration_ms": 0.58
+    },
+    {
+      "agent": "Log Analysis",
+      "status": "started",
+      "message": "Log Analysis started",
+      "detail": "INC0012355",
+      "index": 126,
+      "ts": "2026-12-09T18:51:51.184763+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Log Analysis",
+      "status": "running",
+      "message": "Parsing application logs",
+      "detail": "/workspaces/AI_PLM_COMMANDER/data/logs/INC0012355.log",
+      "index": 127,
+      "ts": "2026-12-09T18:51:51.185098+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Log Analysis",
+      "status": "completed",
+      "message": "no errors",
+      "detail": "No known error signature found in 6 log lines.",
+      "index": 128,
+      "ts": "2026-12-09T18:51:51.185756+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Log Analysis",
+      "status": "completed",
+      "message": "Log Analysis completed",
+      "detail": "0.99 ms",
+      "index": 129,
+      "ts": "2026-12-09T18:51:51.186046+00:00",
+      "duration_ms": 0.99
+    },
+    {
+      "agent": "Knowledge RAG",
+      "status": "started",
+      "message": "Knowledge RAG started",
+      "detail": "INC0012355",
+      "index": 130,
+      "ts": "2026-12-09T18:51:51.186280+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Knowledge RAG",
+      "status": "running",
+      "message": "Querying knowledge base",
+      "detail": "INC0012355",
+      "index": 131,
+      "ts": "2026-12-09T18:51:51.186599+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Knowledge RAG",
+      "status": "completed",
+      "message": "0 validated results in 3 attempt(s)",
+      "detail": "no validated evidence",
+      "index": 132,
+      "ts": "2026-12-09T18:51:52.596072+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Knowledge RAG",
+      "status": "completed",
+      "message": "Knowledge RAG completed",
+      "detail": "1409.88 ms",
+      "index": 133,
+      "ts": "2026-12-09T18:51:52.596478+00:00",
+      "duration_ms": 1409.88
+    },
+    {
+      "agent": "Root Cause Analysis",
+      "status": "started",
+      "message": "Root Cause Analysis started",
+      "detail": "INC0012355",
+      "index": 134,
+      "ts": "2026-12-09T18:51:52.596859+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Root Cause Analysis",
+      "status": "running",
+      "message": "Correlating log + knowledge evidence",
+      "detail": "INC0012355",
+      "index": 135,
+      "ts": "2026-12-09T18:51:52.597174+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Root Cause Analysis",
+      "status": "completed",
+      "message": "Confidence 45%",
+      "detail": "Insufficient evidence for a confident root-cause assessment.",
+      "index": 136,
+      "ts": "2026-12-09T18:51:52.597518+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Root Cause Analysis",
+      "status": "completed",
+      "message": "Root Cause Analysis completed",
+      "detail": "0.72 ms",
+      "index": 137,
+      "ts": "2026-12-09T18:51:52.597897+00:00",
+      "duration_ms": 0.72
+    },
+    {
+      "agent": "Resolution Recommendation",
+      "status": "started",
+      "message": "Resolution Recommendation started",
+      "detail": "INC0012355",
+      "index": 138,
+      "ts": "2026-12-09T18:51:52.598193+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Resolution Recommendation",
+      "status": "running",
+      "message": "Ranking remediation options",
+      "detail": "INC0012355",
+      "index": 139,
+      "ts": "2026-12-09T18:51:52.598478+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Resolution Recommendation",
+      "status": "completed",
+      "message": "top: Restart the license server service @90%",
+      "detail": "Ranked fix list generated",
+      "index": 140,
+      "ts": "2026-12-09T18:51:52.598878+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Resolution Recommendation",
+      "status": "completed",
+      "message": "Resolution Recommendation completed",
+      "detail": "0.69 ms",
+      "index": 141,
+      "ts": "2026-12-09T18:51:52.599170+00:00",
+      "duration_ms": 0.69
+    },
+    {
+      "agent": "Automation",
+      "status": "started",
+      "message": "Automation started",
+      "detail": "INC0012355",
+      "index": 142,
+      "ts": "2026-12-09T18:51:52.599458+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Automation",
+      "status": "running",
+      "message": "Remediation (simulated)",
+      "detail": "INC0012355",
+      "index": 143,
+      "ts": "2026-12-09T18:51:52.599782+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Automation",
+      "status": "completed",
+      "message": "1/1 steps",
+      "detail": "simulated",
+      "index": 144,
+      "ts": "2026-12-09T18:51:52.600089+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Automation",
+      "status": "completed",
+      "message": "Automation completed",
+      "detail": "0.59 ms",
+      "index": 145,
+      "ts": "2026-12-09T18:51:52.600373+00:00",
+      "duration_ms": 0.59
+    },
+    {
+      "agent": "Incident Verification",
+      "status": "started",
+      "message": "Incident Verification started",
+      "detail": "INC0012355",
+      "index": 146,
+      "ts": "2026-12-09T18:51:52.600708+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Incident Verification",
+      "status": "running",
+      "message": "Running health check",
+      "detail": "INC0012355",
+      "index": 147,
+      "ts": "2026-12-09T18:51:52.600999+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Incident Verification",
+      "status": "completed",
+      "message": "Verified resolved - health check PASS",
+      "detail": "Health check PASS: health probe reachable. Affected service is Running; no further '' errors observed in the logs.",
+      "index": 148,
+      "ts": "2026-12-09T18:51:52.601329+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Incident Verification",
+      "status": "completed",
+      "message": "Incident Verification completed",
+      "detail": "0.65 ms",
+      "index": 149,
+      "ts": "2026-12-09T18:51:52.601657+00:00",
+      "duration_ms": 0.65
+    },
+    {
+      "agent": "Commander",
+      "status": "completed",
+      "message": "Incident resolved after verification",
+      "detail": "INC0012355",
+      "index": 150,
+      "ts": "2026-12-09T18:51:52.603620+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Report Generation",
+      "status": "started",
+      "message": "Report Generation started",
+      "detail": "INC0012355",
+      "index": 151,
+      "ts": "2026-12-09T18:51:52.603855+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Report Generation",
+      "status": "running",
+      "message": "Generating RCA report",
+      "detail": "INC0012355",
+      "index": 152,
+      "ts": "2026-12-09T18:51:52.604180+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Report Generation",
+      "status": "completed",
+      "message": "RCA report ready",
+      "detail": "escalation=False",
+      "index": 153,
+      "ts": "2026-12-09T18:51:52.604550+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Report Generation",
+      "status": "completed",
+      "message": "Report Generation completed",
+      "detail": "0.69 ms",
+      "index": 154,
+      "ts": "2026-12-09T18:51:52.604873+00:00",
+      "duration_ms": 0.69
+    },
+    {
+      "agent": "Commander",
+      "status": "completed",
+      "message": "ServiceNow updated with AI analysis",
+      "detail": "INC0012355",
+      "index": 155,
+      "ts": "2026-12-09T18:51:52.616116+00:00",
+      "duration_ms": null
+    }
+  ],
+  "duration_seconds": 1.442,
+  "agent_state": "idle",
+  "approval_status": "not_required",
+  "approval_decision": "",
+  "approval": null,
+  "remediation": null,
+  "execution_history": [],
+  "mcp_statuses": [],
+  "mcp_history": []
+}

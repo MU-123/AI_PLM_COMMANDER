@@ -14,16 +14,26 @@
     "assigned_to": "Unassigned",
     "caller": "Alan.Turing",
     "created_at": "2026-08-05T10:15:00Z",
-    "updated_at": "2026-08-06T14:25:41.430285Z",
-    "resolved_at": "2026-08-06T14:25:41.348661Z",
+    "updated_at": "2026-12-09T19:02:51.069171Z",
+    "resolved_at": "2026-12-09T19:02:47.699168Z",
     "work_notes": [
       {
-        "ts": "2026-08-06T14:25:41.351088+00:00",
+        "ts": "2026-12-09T19:02:47.700433+00:00",
         "source": "PLM Commander",
         "text": "Incident verified: health check PASS, service Running. Resolved by automation."
       },
       {
-        "ts": "2026-08-06T14:25:41.356871+00:00",
+        "ts": "2026-12-09T19:02:47.703828+00:00",
+        "source": "PLM Commander",
+        "text": "PLM Commander AI copilot completed analysis. Suggested first action: Verify database connectivity and load. Verified: health check PASS."
+      },
+      {
+        "ts": "2026-12-09T19:02:51.047144+00:00",
+        "source": "PLM Commander",
+        "text": "Incident verified: health check PASS, service Running. Resolved by automation."
+      },
+      {
+        "ts": "2026-12-09T19:02:51.054363+00:00",
         "source": "PLM Commander",
         "text": "PLM Commander AI copilot completed analysis. Suggested first action: Verify database connectivity and load. Verified: health check PASS."
       }
@@ -41,13 +51,18 @@
         "confidence": 0.95,
         "supporting_evidence": [
           "Dominant error: DB_CONNECTION_TIMEOUT (count=6) in service ENOVIACore",
-          "Knowledge hit: runbook 'runbook.md' (similarity 91%)",
-          "Knowledge hit: sop 'sop.md' (similarity 89%)",
-          "Knowledge hit: historical_ticket 'INC4-2350-01' (similarity 89%)",
+          "Knowledge hit: runbook 'runbook.md' (similarity 89%)",
+          "Knowledge hit: sop 'sop.md' (similarity 87%)",
+          "Knowledge hit: historical_ticket 'INC4-2350-01' (similarity 87%)",
           "Incident INC0012350 - Database Connection Timeout (priority P2)",
-          "Affected module: ENOVIA"
+          "Affected module: ENOVIA",
+          "Deterministic mock reasoning correlated the DB_CONNECTION_TIMEOUT log signature with 12 validated knowledge evidence item(s).",
+          "Log signature DB_CONNECTION_TIMEOUT occurred 6 time(s)",
+          "runbook runbook.md validated at 89% similarity",
+          "sop sop.md validated at 87% similarity",
+          "historical_ticket INC4-2350-01 validated at 87% similarity"
         ],
-        "explanation": "Root cause is inferred by correlating the parsed log signatures, the retrieved knowledge base entries and the incident metadata for this specific incident. Confidence combines log evidence strength, knowledge corroboration and incident severity."
+        "explanation": "Root cause is inferred by correlating the parsed log signatures, the retrieved knowledge base entries and the incident metadata for this specific incident. Confidence combines log evidence strength, knowledge corroboration and incident severity. Reasoning provider: deterministic-mock."
       },
       "recommendations": [
         {
@@ -100,10 +115,16 @@
         "detail": "Health check PASS: enovia-ctl db check reachable. ENOVIA Application Service is Running; no further 'DB_CONNECTION_TIMEOUT' errors observed in the logs."
       },
       "escalation": null,
-      "report_markdown": "# RCA Report - INC0012350\n\n**Title:** Database Connection Timeout\n**Generated:** 2026-08-06T14:25:41.354270+00:00\n\n## Summary\nDatabase Connection Timeout. ENOVIA services intermittently report \"Connection timeout while accessing database\" during check-in and search operations. Database driver pool exhaustion suspected.. Log analysis identified 6 error(s); root cause assessed at 95% confidence. simulated remediation applied and verified: health check PASS, incident resolved.\n\n## Root Cause Analysis\n- **Cause:** Database connection pool exhaustion / database load in the ENOVIA data source accessed through ENOVIACore.\n- **Confidence:** 95%\n- **Evidence:**\n  - Dominant error: DB_CONNECTION_TIMEOUT (count=6) in service ENOVIACore\n  - Knowledge hit: runbook 'runbook.md' (similarity 91%)\n  - Knowledge hit: sop 'sop.md' (similarity 89%)\n  - Knowledge hit: historical_ticket 'INC4-2350-01' (similarity 89%)\n  - Incident INC0012350 - Database Connection Timeout (priority P2)\n  - Affected module: ENOVIA\n\n## Log Highlights\n- DB_CONNECTION_TIMEOUT x6 (ENOVIACore)\n\n## Knowledge References\n- runbook: runbook.md (91%)\n- sop: sop.md (89%)\n- historical_ticket: INC4-2350-01 (89%)\n- sop: sop.md (84%)\n- runbook: runbook.md (83%)\n- teams_history: teams.md (82%)\n- engineer_notes: engineer_notes.md (78%)\n- historical_ticket: INC4-2350-02 (72%)\n- sop: sop.md (72%)\n- runbook: runbook.md (67%)\n- engineer_notes: engineer_notes.md (64%)\n- runbook: runbook.md (61%)\n- runbook: runbook.md (52%)\n- teams_history: teams.md (42%)\n- runbook: runbook.md (39%)\n- sop: sop.md (38%)\n\n## Recommended Actions\n- Verify database connectivity and load (96%)\n- Increase the database connection pool size (88%)\n- Restart the ENOVIA application service to reset the pool (84%)\n\n## Automation Performed\n- Restart the ENOVIA application service to reset the pool - completed\n- Health check: Db Connection Timeout - completed\n\n## Verification\n- **Result:** Incident Successfully Resolved\n- **Health Check:** PASS\n- **Service Status:** Running",
-      "ai_confidence": 0.95
+      "report_markdown": "# RCA Report - INC0012350\n\n**Title:** Database Connection Timeout\n**Generated:** 2026-12-09T19:02:51.051270+00:00\n\n## Summary\nDatabase Connection Timeout. ENOVIA services intermittently report \"Connection timeout while accessing database\" during check-in and search operations. Database driver pool exhaustion suspected.. Log analysis identified 6 error(s); root cause assessed at 95% confidence. simulated remediation applied and verified: health check PASS, incident resolved.\n\n## Root Cause Analysis\n- **Cause:** Database connection pool exhaustion / database load in the ENOVIA data source accessed through ENOVIACore.\n- **Confidence:** 95%\n- **Evidence:**\n  - Dominant error: DB_CONNECTION_TIMEOUT (count=6) in service ENOVIACore\n  - Knowledge hit: runbook 'runbook.md' (similarity 89%)\n  - Knowledge hit: sop 'sop.md' (similarity 87%)\n  - Knowledge hit: historical_ticket 'INC4-2350-01' (similarity 87%)\n  - Incident INC0012350 - Database Connection Timeout (priority P2)\n  - Affected module: ENOVIA\n  - Deterministic mock reasoning correlated the DB_CONNECTION_TIMEOUT log signature with 12 validated knowledge evidence item(s).\n  - Log signature DB_CONNECTION_TIMEOUT occurred 6 time(s)\n  - runbook runbook.md validated at 89% similarity\n  - sop sop.md validated at 87% similarity\n  - historical_ticket INC4-2350-01 validated at 87% similarity\n\n## Log Highlights\n- DB_CONNECTION_TIMEOUT x6 (ENOVIACore)\n\n## Knowledge References\n- runbook: runbook.md (89%)\n- sop: sop.md (87%)\n- historical_ticket: INC4-2350-01 (87%)\n- sop: sop.md (83%)\n- runbook: runbook.md (81%)\n- teams_history: teams.md (80%)\n- historical_ticket: INC4-2350-02 (72%)\n- sop: sop.md (71%)\n- runbook: runbook.md (66%)\n- runbook: runbook.md (60%)\n- runbook: runbook.md (52%)\n- teams_history: teams.md (42%)\n\n## Recommended Actions\n- Verify database connectivity and load (96%)\n- Increase the database connection pool size (88%)\n- Restart the ENOVIA application service to reset the pool (84%)\n\n## Automation Performed\n- Restart the ENOVIA application service to reset the pool - completed\n- Health check: Db Connection Timeout - completed\n\n## Verification\n- **Result:** Incident Successfully Resolved\n- **Health Check:** PASS\n- **Service Status:** Running",
+      "ai_confidence": 0.95,
+      "top_recommendation": "Verify database connectivity and load",
+      "approval": null,
+      "remediation": null
     },
     "extended": {},
+    "approval": null,
+    "remediation": null,
+    "lifecycle_status": "new",
     "log_file": "INC0012350.log",
     "expected_root_cause": "Database connection pool exhaustion / database server load",
     "expected_resolutions": [
@@ -154,166 +175,360 @@
     "summary": "Parsed 8 log lines from 'ENOVIACore'. Detected 6 error(s) across 1 signature(s); dominant signature 'DB_CONNECTION_TIMEOUT' with 6 occurrence(s)."
   },
   "knowledge": {
-    "query": "Database Connection Timeout Infrastructure ENOVIA ENOVIA application reports database connection timeouts. ENOVIA services intermittently report \"Connection timeout while accessing database\" during check-in and search operations. Database driver pool exhaustion suspected. DB_CONNECTION_TIMEOUT",
+    "query": "Database Connection Timeout Infrastructure ENOVIA P2 ENOVIA application reports database connection timeouts. ENOVIA services intermittently report \"Connection timeout while accessing database\" during check-in and search operations. Database driver pool exhaustion suspected. DB_CONNECTION_TIMEOUT",
     "hits": [
       {
         "source_type": "runbook",
         "source": "runbook.md",
         "title": "Runbook - Database Connection Timeout",
         "snippet": "- ENOVIA application reports database connection timeouts during normal operations.\n- Users see \"Connection timed out\" errors when opening or saving objects.\n- Error logs show `db.connection.timeout` and pool exhaustion messages.",
-        "similarity": 0.912,
+        "similarity": 0.891,
         "resolved_solution": null,
-        "incident": "INC0012350"
+        "incident": "INC0012350",
+        "metadata": {
+          "doc_title": "Runbook - Database Connection Timeout",
+          "section": "Symptom",
+          "incident": "INC0012350",
+          "source": "runbook.md",
+          "doc_type": "runbook",
+          "error_signature": "DB_CONNECTION_TIMEOUT",
+          "plm_module": "ENOVIA",
+          "category": "Infrastructure",
+          "priority": "P2"
+        },
+        "validated": true,
+        "validation_reason": "metadata matched; semantic=89%; lexical=52%"
       },
       {
         "source_type": "sop",
         "source": "sop.md",
         "title": "SOP - Database Connection Timeout",
         "snippet": "1. Confirm the timeout symptom and capture affected application/database error timestamps.\n2. Run the DB connectivity test and assess database server load (CPU, active sessions, waits).\n3. Check the current connection pool size against observed peak demand.\n4. Increase the pool size in the ENOVIA datasource configuration.\n5. Restart the ENOVIA application service to reset the exhausted pool.\n6. Re",
-        "similarity": 0.889,
+        "similarity": 0.872,
         "resolved_solution": null,
-        "incident": "INC0012350"
+        "incident": "INC0012350",
+        "metadata": {
+          "error_signature": "DB_CONNECTION_TIMEOUT",
+          "priority": "P2",
+          "incident": "INC0012350",
+          "section": "Procedure",
+          "plm_module": "ENOVIA",
+          "doc_type": "sop",
+          "source": "sop.md",
+          "doc_title": "SOP - Database Connection Timeout",
+          "category": "Infrastructure"
+        },
+        "validated": true,
+        "validation_reason": "metadata matched; semantic=87%; lexical=33%"
       },
       {
         "source_type": "historical_ticket",
         "source": "INC4-2350-01",
         "title": "ENOVIA database connection timeouts on session peak",
         "snippet": "Historical incident INC4-2350-01: ENOVIA database connection timeouts on session peak. As application returned connection timeouts while DB sessions spiked; pool reached its max during high load. Root cause: Database connection pool exhaustion / database server load. Resolution: Increased the connection pool size, restarted the ENOVIA service to reset the pool, and confirmed connectivity.",
-        "similarity": 0.887,
+        "similarity": 0.869,
         "resolved_solution": "Increased the connection pool size, restarted the ENOVIA service to reset the pool, and confirmed connectivity.",
-        "incident": "INC0012350"
+        "incident": "INC0012350",
+        "metadata": {
+          "doc_type": "historical_ticket",
+          "section": "ENOVIA database connection timeouts on session peak",
+          "doc_title": "ENOVIA database connection timeouts on session peak",
+          "incident": "INC0012350",
+          "source": "INC4-2350-01",
+          "plm_module": "ENOVIA",
+          "priority": "P2",
+          "error_signature": "DB_CONNECTION_TIMEOUT",
+          "resolved_solution": "Increased the connection pool size, restarted the ENOVIA service to reset the pool, and confirmed connectivity.",
+          "category": "Infrastructure"
+        },
+        "validated": true,
+        "validation_reason": "metadata matched; semantic=87%; lexical=43%"
       },
       {
         "source_type": "sop",
         "source": "sop.md",
         "title": "SOP - Database Connection Timeout",
         "snippet": "Restore reliable database connectivity for the ENOVIA application when connection timeouts occur due to pool exhaustion or database server load.",
-        "similarity": 0.844,
+        "similarity": 0.826,
         "resolved_solution": null,
-        "incident": "INC0012350"
+        "incident": "INC0012350",
+        "metadata": {
+          "section": "Purpose",
+          "plm_module": "ENOVIA",
+          "priority": "P2",
+          "category": "Infrastructure",
+          "doc_type": "sop",
+          "error_signature": "DB_CONNECTION_TIMEOUT",
+          "source": "sop.md",
+          "incident": "INC0012350",
+          "doc_title": "SOP - Database Connection Timeout"
+        },
+        "validated": true,
+        "validation_reason": "metadata matched; semantic=83%; lexical=33%"
       },
       {
         "source_type": "runbook",
         "source": "runbook.md",
         "title": "Runbook - Database Connection Timeout",
         "snippet": "1. Check database connectivity and load:\n   `sqlplus -L user/pass@dbhost:1521/service` then review `v$sysstat` and `v$session` for active sessions.\n2. Verify current pool usage in ENOVIA config (pool size, max connections) and DB wait events.\n3. Increase the database connection pool size in the ENOVIA datasource config (e.g., `MaxPoolSize` to 100).\n4. Restart the ENOVIA application service to rese",
-        "similarity": 0.83,
+        "similarity": 0.814,
         "resolved_solution": null,
-        "incident": "INC0012350"
+        "incident": "INC0012350",
+        "metadata": {
+          "doc_type": "runbook",
+          "section": "Steps to Resolve",
+          "plm_module": "ENOVIA",
+          "error_signature": "DB_CONNECTION_TIMEOUT",
+          "incident": "INC0012350",
+          "doc_title": "Runbook - Database Connection Timeout",
+          "priority": "P2",
+          "category": "Infrastructure",
+          "source": "runbook.md"
+        },
+        "validated": true,
+        "validation_reason": "metadata matched; semantic=81%; lexical=29%"
       },
       {
         "source_type": "teams_history",
         "source": "teams.md",
         "title": "Incident Chat - Database Connection Timeout (INC0012350)",
         "snippet": "**Miguel:** ENOVIA is throwing DB connection timeouts across the plant — objects won't open. Checking `v$session` now.\n**Aisha:** I see pool exhaustion on the app side, max connections reached. DB server CPU is also pinned at 95%.\n**Tom:** Recommend raising the pool size in the datasource config and restarting the ENOVIA service to reset the drained pool.\n**Miguel:** Done — pool bumped to 100 and ",
-        "similarity": 0.825,
+        "similarity": 0.803,
         "resolved_solution": null,
-        "incident": "INC0012350"
-      },
-      {
-        "source_type": "engineer_notes",
-        "source": "engineer_notes.md",
-        "title": "Engineer's Notes - INC0012350",
-        "snippet": "1. `sqlplus -L system/pass@dbhost:1521/ENOVIA` - Verify DB reachable and check `v$sysstat` load before resizing the pool.\n2. Increase `MaxPoolSize` to 100 in the ENOVIA datasource configuration to relieve exhaustion.\n3. `Restart-Service ENOVIAApp` - Reset the exhausted connection pool and release stale sessions.",
-        "similarity": 0.779,
-        "resolved_solution": null,
-        "incident": "INC0012350"
+        "incident": "INC0012350",
+        "metadata": {
+          "category": "Infrastructure",
+          "doc_title": "Incident Chat - Database Connection Timeout (INC0012350)",
+          "section": "Incident Chat - Database Connection Timeout (INC0012350)",
+          "plm_module": "ENOVIA",
+          "priority": "P2",
+          "error_signature": "DB_CONNECTION_TIMEOUT",
+          "source": "teams.md",
+          "incident": "INC0012350",
+          "doc_type": "teams_history"
+        },
+        "validated": true,
+        "validation_reason": "metadata matched; semantic=80%; lexical=24%"
       },
       {
         "source_type": "historical_ticket",
         "source": "INC4-2350-02",
         "title": "High database server load from retained sessions",
         "snippet": "Historical incident INC4-2350-02: High database server load from retained sessions. Database server load stayed high because retained app sessions held connections; resolution restored balance. Root cause: Database connection pool exhaustion / database server load. Resolution: Restarted the ENOVIA application to release stale sessions and added load monitoring to prevent recurrence.",
-        "similarity": 0.724,
+        "similarity": 0.715,
         "resolved_solution": "Restarted the ENOVIA application to release stale sessions and added load monitoring to prevent recurrence.",
-        "incident": "INC0012350"
+        "incident": "INC0012350",
+        "metadata": {
+          "incident": "INC0012350",
+          "source": "INC4-2350-02",
+          "plm_module": "ENOVIA",
+          "priority": "P2",
+          "category": "Infrastructure",
+          "resolved_solution": "Restarted the ENOVIA application to release stale sessions and added load monitoring to prevent recurrence.",
+          "error_signature": "DB_CONNECTION_TIMEOUT",
+          "doc_title": "High database server load from retained sessions",
+          "doc_type": "historical_ticket",
+          "section": "High database server load from retained sessions"
+        },
+        "validated": true,
+        "validation_reason": "metadata matched; semantic=72%; lexical=29%"
       },
       {
         "source_type": "sop",
         "source": "sop.md",
         "title": "SOP - Database Connection Timeout",
         "snippet": "If pool exhaustion repeats, the pool size is being set reactively. Perform a capacity review of concurrent ENOVIA sessions and add DB load monitoring to catch saturation before it triggers timeouts.",
-        "similarity": 0.719,
+        "similarity": 0.71,
         "resolved_solution": null,
-        "incident": "INC0012350"
+        "incident": "INC0012350",
+        "metadata": {
+          "doc_type": "sop",
+          "doc_title": "SOP - Database Connection Timeout",
+          "plm_module": "ENOVIA",
+          "incident": "INC0012350",
+          "priority": "P2",
+          "category": "Infrastructure",
+          "error_signature": "DB_CONNECTION_TIMEOUT",
+          "source": "sop.md",
+          "section": "Recurring Problem"
+        },
+        "validated": true,
+        "validation_reason": "metadata matched; semantic=71%; lexical=19%"
       },
       {
         "source_type": "runbook",
         "source": "runbook.md",
         "title": "Runbook - Database Connection Timeout",
         "snippet": "- ENOVIA application service\n- Oracle / SQL database server\n- Connection pool configuration\n- Network path between app server and database",
-        "similarity": 0.674,
+        "similarity": 0.657,
         "resolved_solution": null,
-        "incident": "INC0012350"
-      },
-      {
-        "source_type": "engineer_notes",
-        "source": "engineer_notes.md",
-        "title": "Engineer's Notes - INC0012350",
-        "snippet": "- Timeouts traced to connection pool exhaustion combined with high database server load.\n- App-side sessions stayed allocated, starving new requests of a DB connection.\n- Server load should be validated before pool growth, otherwise more connections worsen contention.\n- After service restart, monitor pool re-warmup before assuming the fix is fully validated.",
-        "similarity": 0.637,
-        "resolved_solution": null,
-        "incident": "INC0012350"
+        "incident": "INC0012350",
+        "metadata": {
+          "incident": "INC0012350",
+          "doc_type": "runbook",
+          "source": "runbook.md",
+          "plm_module": "ENOVIA",
+          "priority": "P2",
+          "category": "Infrastructure",
+          "error_signature": "DB_CONNECTION_TIMEOUT",
+          "section": "Affected Components",
+          "doc_title": "Runbook - Database Connection Timeout"
+        },
+        "validated": true,
+        "validation_reason": "metadata matched; semantic=66%; lexical=24%"
       },
       {
         "source_type": "runbook",
         "source": "runbook.md",
         "title": "Runbook - Database Connection Timeout",
         "snippet": "ystemctl restart enovia-application`.\n5. Re-run the connectivity test and confirm sessions are released correctly.",
-        "similarity": 0.613,
+        "similarity": 0.603,
         "resolved_solution": null,
-        "incident": "INC0012350"
+        "incident": "INC0012350",
+        "metadata": {
+          "priority": "P2",
+          "doc_type": "runbook",
+          "incident": "INC0012350",
+          "plm_module": "ENOVIA",
+          "category": "Infrastructure",
+          "source": "runbook.md",
+          "section": "Steps to Resolve",
+          "error_signature": "DB_CONNECTION_TIMEOUT",
+          "doc_title": "Runbook - Database Connection Timeout"
+        },
+        "validated": true,
+        "validation_reason": "metadata matched; semantic=60%; lexical=10%"
       },
       {
         "source_type": "runbook",
         "source": "runbook.md",
         "title": "Runbook - Database Connection Timeout",
         "snippet": "- If timeouts persist after pool resize and restart, escalate to the Database Administration team with AWR/load data.\n- Include DB server CPU, session count, and pool saturation numbers.",
-        "similarity": 0.524,
+        "similarity": 0.518,
         "resolved_solution": null,
-        "incident": "INC0012350"
+        "incident": "INC0012350",
+        "metadata": {
+          "section": "Escalation",
+          "source": "runbook.md",
+          "priority": "P2",
+          "incident": "INC0012350",
+          "doc_title": "Runbook - Database Connection Timeout",
+          "plm_module": "ENOVIA",
+          "error_signature": "DB_CONNECTION_TIMEOUT",
+          "category": "Infrastructure",
+          "doc_type": "runbook"
+        },
+        "validated": true,
+        "validation_reason": "metadata matched; semantic=52%; lexical=14%"
       },
       {
         "source_type": "teams_history",
         "source": "teams.md",
         "title": "Incident Chat - Database Connection Timeout (INC0012350)",
         "snippet": ".\n**Aisha:** Sessions are being released properly now; wait events back to normal. Monitoring for the next 30 min.\n**Tom:** No more timeouts seen. Closing this out — raised DB load tracking so we catch it earlier next time.",
-        "similarity": 0.422,
+        "similarity": 0.415,
         "resolved_solution": null,
-        "incident": "INC0012350"
-      },
-      {
-        "source_type": "runbook",
-        "source": "runbook.md",
-        "title": "Runbook - Database Connection Timeout",
-        "snippet": "Do not keep raising the pool blindly; first confirm the database can handle the added connections, otherwise the DB load will simply increase.",
-        "similarity": 0.394,
-        "resolved_solution": null,
-        "incident": "INC0012350"
-      },
-      {
-        "source_type": "sop",
-        "source": "sop.md",
-        "title": "SOP - Database Connection Timeout",
-        "snippet": "- Initial connectivity check: within 10 minutes.\n- Pool resize and service restart: within 45 minutes.\n- Stabilization and monitoring: within 2 hours.",
-        "similarity": 0.378,
-        "resolved_solution": null,
-        "incident": "INC0012350"
+        "incident": "INC0012350",
+        "metadata": {
+          "section": "Incident Chat - Database Connection Timeout (INC0012350)",
+          "doc_type": "teams_history",
+          "priority": "P2",
+          "error_signature": "DB_CONNECTION_TIMEOUT",
+          "category": "Infrastructure",
+          "plm_module": "ENOVIA",
+          "doc_title": "Incident Chat - Database Connection Timeout (INC0012350)",
+          "source": "teams.md",
+          "incident": "INC0012350"
+        },
+        "validated": true,
+        "validation_reason": "metadata matched; semantic=42%; lexical=5%"
       }
-    ]
+    ],
+    "attempts": [
+      {
+        "attempt": 1,
+        "query": "Database Connection Timeout Infrastructure ENOVIA P2 ENOVIA application reports database connection timeouts. ENOVIA services intermittently report \"Connection timeout while accessing database\" during check-in and search operations. Database driver pool exhaustion suspected. DB_CONNECTION_TIMEOUT",
+        "source_types": [
+          "runbook",
+          "sop",
+          "historical_ticket",
+          "teams_history"
+        ],
+        "metadata_filters": {
+          "incident": "INC0012350",
+          "category": "Infrastructure",
+          "plm_module": "ENOVIA",
+          "priority": "P2",
+          "error_signature": "DB_CONNECTION_TIMEOUT",
+          "doc_type": {
+            "$in": [
+              "runbook",
+              "sop",
+              "historical_ticket",
+              "teams_history"
+            ]
+          }
+        },
+        "hits_before": 12,
+        "hits_after": 12,
+        "relevant_hits": 12,
+        "rewritten": false,
+        "evaluation": {
+          "is_sufficient": true,
+          "relevance_score": 0.891,
+          "supporting_evidence": [
+            "runbook runbook.md - Runbook - Database Connection Timeout (similarity 89%)",
+            "sop sop.md - SOP - Database Connection Timeout (similarity 87%)",
+            "historical_ticket INC4-2350-01 - ENOVIA database connection timeouts on session peak (similarity 87%)",
+            "sop sop.md - SOP - Database Connection Timeout (similarity 83%)",
+            "runbook runbook.md - Runbook - Database Connection Timeout (similarity 81%)",
+            "teams_history teams.md - Incident Chat - Database Connection Timeout (INC0012350) (similarity 80%)",
+            "historical_ticket INC4-2350-02 - High database server load from retained sessions (similarity 72%)",
+            "sop sop.md - SOP - Database Connection Timeout (similarity 71%)",
+            "runbook runbook.md - Runbook - Database Connection Timeout (similarity 66%)",
+            "runbook runbook.md - Runbook - Database Connection Timeout (similarity 60%)",
+            "runbook runbook.md - Runbook - Database Connection Timeout (similarity 52%)",
+            "teams_history teams.md - Incident Chat - Database Connection Timeout (INC0012350) (similarity 42%)"
+          ],
+          "reason": "Validated evidence is sufficient.",
+          "insufficient_evidence": false,
+          "escalation_required": false
+        }
+      }
+    ],
+    "insufficient_evidence": false,
+    "escalation_required": false,
+    "reasoning_context": {
+      "provider": "deterministic-mock",
+      "summary": "Deterministic mock reasoning correlated the DB_CONNECTION_TIMEOUT log signature with 12 validated knowledge evidence item(s).",
+      "supporting_evidence": [
+        "Log signature DB_CONNECTION_TIMEOUT occurred 6 time(s)",
+        "runbook runbook.md validated at 89% similarity",
+        "sop sop.md validated at 87% similarity",
+        "historical_ticket INC4-2350-01 validated at 87% similarity"
+      ],
+      "confidence": 0.92,
+      "insufficient_evidence": false,
+      "escalation_required": false
+    }
   },
   "root_cause": {
     "cause": "Database connection pool exhaustion / database load in the ENOVIA data source accessed through ENOVIACore.",
     "confidence": 0.95,
     "supporting_evidence": [
       "Dominant error: DB_CONNECTION_TIMEOUT (count=6) in service ENOVIACore",
-      "Knowledge hit: runbook 'runbook.md' (similarity 91%)",
-      "Knowledge hit: sop 'sop.md' (similarity 89%)",
-      "Knowledge hit: historical_ticket 'INC4-2350-01' (similarity 89%)",
+      "Knowledge hit: runbook 'runbook.md' (similarity 89%)",
+      "Knowledge hit: sop 'sop.md' (similarity 87%)",
+      "Knowledge hit: historical_ticket 'INC4-2350-01' (similarity 87%)",
       "Incident INC0012350 - Database Connection Timeout (priority P2)",
-      "Affected module: ENOVIA"
+      "Affected module: ENOVIA",
+      "Deterministic mock reasoning correlated the DB_CONNECTION_TIMEOUT log signature with 12 validated knowledge evidence item(s).",
+      "Log signature DB_CONNECTION_TIMEOUT occurred 6 time(s)",
+      "runbook runbook.md validated at 89% similarity",
+      "sop sop.md validated at 87% similarity",
+      "historical_ticket INC4-2350-01 validated at 87% similarity"
     ],
-    "explanation": "Root cause is inferred by correlating the parsed log signatures, the retrieved knowledge base entries and the incident metadata for this specific incident. Confidence combines log evidence strength, knowledge corroboration and incident severity."
+    "explanation": "Root cause is inferred by correlating the parsed log signatures, the retrieved knowledge base entries and the incident metadata for this specific incident. Confidence combines log evidence strength, knowledge corroboration and incident severity. Reasoning provider: deterministic-mock."
   },
   "resolution": {
     "recommendations": [
@@ -377,34 +592,35 @@
       "confidence": 0.95,
       "supporting_evidence": [
         "Dominant error: DB_CONNECTION_TIMEOUT (count=6) in service ENOVIACore",
-        "Knowledge hit: runbook 'runbook.md' (similarity 91%)",
-        "Knowledge hit: sop 'sop.md' (similarity 89%)",
-        "Knowledge hit: historical_ticket 'INC4-2350-01' (similarity 89%)",
+        "Knowledge hit: runbook 'runbook.md' (similarity 89%)",
+        "Knowledge hit: sop 'sop.md' (similarity 87%)",
+        "Knowledge hit: historical_ticket 'INC4-2350-01' (similarity 87%)",
         "Incident INC0012350 - Database Connection Timeout (priority P2)",
-        "Affected module: ENOVIA"
+        "Affected module: ENOVIA",
+        "Deterministic mock reasoning correlated the DB_CONNECTION_TIMEOUT log signature with 12 validated knowledge evidence item(s).",
+        "Log signature DB_CONNECTION_TIMEOUT occurred 6 time(s)",
+        "runbook runbook.md validated at 89% similarity",
+        "sop sop.md validated at 87% similarity",
+        "historical_ticket INC4-2350-01 validated at 87% similarity"
       ],
-      "explanation": "Root cause is inferred by correlating the parsed log signatures, the retrieved knowledge base entries and the incident metadata for this specific incident. Confidence combines log evidence strength, knowledge corroboration and incident severity."
+      "explanation": "Root cause is inferred by correlating the parsed log signatures, the retrieved knowledge base entries and the incident metadata for this specific incident. Confidence combines log evidence strength, knowledge corroboration and incident severity. Reasoning provider: deterministic-mock."
     },
     "log_highlights": [
       "DB_CONNECTION_TIMEOUT x6 (ENOVIACore)"
     ],
     "knowledge_references": [
-      "runbook: runbook.md (91%)",
-      "sop: sop.md (89%)",
-      "historical_ticket: INC4-2350-01 (89%)",
-      "sop: sop.md (84%)",
-      "runbook: runbook.md (83%)",
-      "teams_history: teams.md (82%)",
-      "engineer_notes: engineer_notes.md (78%)",
+      "runbook: runbook.md (89%)",
+      "sop: sop.md (87%)",
+      "historical_ticket: INC4-2350-01 (87%)",
+      "sop: sop.md (83%)",
+      "runbook: runbook.md (81%)",
+      "teams_history: teams.md (80%)",
       "historical_ticket: INC4-2350-02 (72%)",
-      "sop: sop.md (72%)",
-      "runbook: runbook.md (67%)",
-      "engineer_notes: engineer_notes.md (64%)",
-      "runbook: runbook.md (61%)",
+      "sop: sop.md (71%)",
+      "runbook: runbook.md (66%)",
+      "runbook: runbook.md (60%)",
       "runbook: runbook.md (52%)",
-      "teams_history: teams.md (42%)",
-      "runbook: runbook.md (39%)",
-      "sop: sop.md (38%)"
+      "teams_history: teams.md (42%)"
     ],
     "recommendations": [
       "Verify database connectivity and load (96%)",
@@ -420,7 +636,7 @@
     "escalation_reason": "",
     "escalation_next_action": "",
     "escaltion_recommended": false,
-    "generated_at": "2026-08-06T14:25:41.354270Z"
+    "generated_at": "2026-12-09T19:02:51.051270Z"
   },
   "timeline": [
     {
@@ -446,8 +662,8 @@
       "status": "started",
       "message": "Commander started",
       "detail": "INC0012350",
-      "index": 42,
-      "ts": "2026-08-06T14:25:40.844089+00:00",
+      "index": 194,
+      "ts": "2026-12-09T19:02:50.428735+00:00",
       "duration_ms": null
     },
     {
@@ -455,8 +671,8 @@
       "status": "info",
       "message": "Knowledge index ready",
       "detail": "132 chunks indexed",
-      "index": 43,
-      "ts": "2026-08-06T14:25:40.854361+00:00",
+      "index": 195,
+      "ts": "2026-12-09T19:02:50.437430+00:00",
       "duration_ms": null
     },
     {
@@ -464,8 +680,8 @@
       "status": "started",
       "message": "Incident Analysis started",
       "detail": "INC0012350",
-      "index": 44,
-      "ts": "2026-08-06T14:25:40.854796+00:00",
+      "index": 196,
+      "ts": "2026-12-09T19:02:50.437753+00:00",
       "duration_ms": null
     },
     {
@@ -473,8 +689,8 @@
       "status": "running",
       "message": "Classifying incident",
       "detail": "INC0012350",
-      "index": 45,
-      "ts": "2026-08-06T14:25:40.855049+00:00",
+      "index": 197,
+      "ts": "2026-12-09T19:02:50.438123+00:00",
       "duration_ms": null
     },
     {
@@ -482,35 +698,35 @@
       "status": "completed",
       "message": "Classification complete",
       "detail": "P2 incident affecting ENOVIA (check-in). User-reported enovia application reports database connection timeouts.. High impact - requires immediate investigation.",
-      "index": 46,
-      "ts": "2026-08-06T14:25:40.855733+00:00",
+      "index": 198,
+      "ts": "2026-12-09T19:02:50.438507+00:00",
       "duration_ms": null
     },
     {
       "agent": "Incident Analysis",
       "status": "completed",
       "message": "Incident Analysis completed",
-      "detail": "1.34 ms",
-      "index": 47,
-      "ts": "2026-08-06T14:25:40.856400+00:00",
-      "duration_ms": 1.34
+      "detail": "0.78 ms",
+      "index": 199,
+      "ts": "2026-12-09T19:02:50.438903+00:00",
+      "duration_ms": 0.78
     },
     {
       "agent": "Log Analysis",
       "status": "started",
       "message": "Log Analysis started",
       "detail": "INC0012350",
-      "index": 48,
-      "ts": "2026-08-06T14:25:40.857070+00:00",
+      "index": 200,
+      "ts": "2026-12-09T19:02:50.439214+00:00",
       "duration_ms": null
     },
     {
       "agent": "Log Analysis",
       "status": "running",
       "message": "Parsing application logs",
-      "detail": "C:\\AAI Commandos\\data\\logs\\INC0012350.log",
-      "index": 49,
-      "ts": "2026-08-06T14:25:40.857996+00:00",
+      "detail": "/workspaces/AI_PLM_COMMANDER/data/logs/INC0012350.log",
+      "index": 201,
+      "ts": "2026-12-09T19:02:50.439617+00:00",
       "duration_ms": null
     },
     {
@@ -518,26 +734,26 @@
       "status": "completed",
       "message": "6 errors; primary=DB_CONNECTION_TIMEOUT x6",
       "detail": "Parsed 8 log lines from 'ENOVIACore'. Detected 6 error(s) across 1 signature(s); dominant signature 'DB_CONNECTION_TIMEOUT' with 6 occurrence(s).",
-      "index": 50,
-      "ts": "2026-08-06T14:25:40.859839+00:00",
+      "index": 202,
+      "ts": "2026-12-09T19:02:50.440315+00:00",
       "duration_ms": null
     },
     {
       "agent": "Log Analysis",
       "status": "completed",
       "message": "Log Analysis completed",
-      "detail": "2.59 ms",
-      "index": 51,
-      "ts": "2026-08-06T14:25:40.860424+00:00",
-      "duration_ms": 2.59
+      "detail": "1.13 ms",
+      "index": 203,
+      "ts": "2026-12-09T19:02:50.440676+00:00",
+      "duration_ms": 1.13
     },
     {
       "agent": "Knowledge RAG",
       "status": "started",
       "message": "Knowledge RAG started",
       "detail": "INC0012350",
-      "index": 52,
-      "ts": "2026-08-06T14:25:40.860966+00:00",
+      "index": 204,
+      "ts": "2026-12-09T19:02:50.441006+00:00",
       "duration_ms": null
     },
     {
@@ -545,35 +761,35 @@
       "status": "running",
       "message": "Querying knowledge base",
       "detail": "INC0012350",
-      "index": 53,
-      "ts": "2026-08-06T14:25:40.861746+00:00",
+      "index": 205,
+      "ts": "2026-12-09T19:02:50.441321+00:00",
       "duration_ms": null
     },
     {
       "agent": "Knowledge RAG",
       "status": "completed",
-      "message": "16 results",
-      "detail": "top hit: runbook runbook.md @91%",
-      "index": 54,
-      "ts": "2026-08-06T14:25:41.340122+00:00",
+      "message": "12 validated results in 1 attempt(s)",
+      "detail": "top hit: runbook runbook.md @89%",
+      "index": 206,
+      "ts": "2026-12-09T19:02:51.035842+00:00",
       "duration_ms": null
     },
     {
       "agent": "Knowledge RAG",
       "status": "completed",
       "message": "Knowledge RAG completed",
-      "detail": "478.89 ms",
-      "index": 55,
-      "ts": "2026-08-06T14:25:41.340632+00:00",
-      "duration_ms": 478.89
+      "detail": "595.37 ms",
+      "index": 207,
+      "ts": "2026-12-09T19:02:51.036707+00:00",
+      "duration_ms": 595.37
     },
     {
       "agent": "Root Cause Analysis",
       "status": "started",
       "message": "Root Cause Analysis started",
       "detail": "INC0012350",
-      "index": 56,
-      "ts": "2026-08-06T14:25:41.341143+00:00",
+      "index": 208,
+      "ts": "2026-12-09T19:02:51.037135+00:00",
       "duration_ms": null
     },
     {
@@ -581,8 +797,8 @@
       "status": "running",
       "message": "Correlating log + knowledge evidence",
       "detail": "INC0012350",
-      "index": 57,
-      "ts": "2026-08-06T14:25:41.341552+00:00",
+      "index": 209,
+      "ts": "2026-12-09T19:02:51.037447+00:00",
       "duration_ms": null
     },
     {
@@ -590,26 +806,26 @@
       "status": "completed",
       "message": "Confidence 95%",
       "detail": "Database connection pool exhaustion / database load in the ENOVIA data source accessed through ENOVIACore.",
-      "index": 58,
-      "ts": "2026-08-06T14:25:41.342199+00:00",
+      "index": 210,
+      "ts": "2026-12-09T19:02:51.037929+00:00",
       "duration_ms": null
     },
     {
       "agent": "Root Cause Analysis",
       "status": "completed",
       "message": "Root Cause Analysis completed",
-      "detail": "1.05 ms",
-      "index": 59,
-      "ts": "2026-08-06T14:25:41.342593+00:00",
-      "duration_ms": 1.05
+      "detail": "0.92 ms",
+      "index": 211,
+      "ts": "2026-12-09T19:02:51.038363+00:00",
+      "duration_ms": 0.92
     },
     {
       "agent": "Resolution Recommendation",
       "status": "started",
       "message": "Resolution Recommendation started",
       "detail": "INC0012350",
-      "index": 60,
-      "ts": "2026-08-06T14:25:41.343139+00:00",
+      "index": 212,
+      "ts": "2026-12-09T19:02:51.038737+00:00",
       "duration_ms": null
     },
     {
@@ -617,8 +833,8 @@
       "status": "running",
       "message": "Ranking remediation options",
       "detail": "INC0012350",
-      "index": 61,
-      "ts": "2026-08-06T14:25:41.343486+00:00",
+      "index": 213,
+      "ts": "2026-12-09T19:02:51.039022+00:00",
       "duration_ms": null
     },
     {
@@ -626,26 +842,26 @@
       "status": "completed",
       "message": "top: Verify database connectivity and load @96%",
       "detail": "Ranked fix list generated",
-      "index": 62,
-      "ts": "2026-08-06T14:25:41.343970+00:00",
+      "index": 214,
+      "ts": "2026-12-09T19:02:51.039479+00:00",
       "duration_ms": null
     },
     {
       "agent": "Resolution Recommendation",
       "status": "completed",
       "message": "Resolution Recommendation completed",
-      "detail": "0.85 ms",
-      "index": 63,
-      "ts": "2026-08-06T14:25:41.344339+00:00",
-      "duration_ms": 0.85
+      "detail": "0.77 ms",
+      "index": 215,
+      "ts": "2026-12-09T19:02:51.039800+00:00",
+      "duration_ms": 0.77
     },
     {
       "agent": "Automation",
       "status": "started",
       "message": "Automation started",
       "detail": "INC0012350",
-      "index": 64,
-      "ts": "2026-08-06T14:25:41.344689+00:00",
+      "index": 216,
+      "ts": "2026-12-09T19:02:51.040171+00:00",
       "duration_ms": null
     },
     {
@@ -653,8 +869,8 @@
       "status": "running",
       "message": "Remediation (simulated)",
       "detail": "INC0012350",
-      "index": 65,
-      "ts": "2026-08-06T14:25:41.345016+00:00",
+      "index": 217,
+      "ts": "2026-12-09T19:02:51.040610+00:00",
       "duration_ms": null
     },
     {
@@ -662,26 +878,26 @@
       "status": "completed",
       "message": "2/2 steps",
       "detail": "simulated",
-      "index": 66,
-      "ts": "2026-08-06T14:25:41.345509+00:00",
+      "index": 218,
+      "ts": "2026-12-09T19:02:51.041034+00:00",
       "duration_ms": null
     },
     {
       "agent": "Automation",
       "status": "completed",
       "message": "Automation completed",
-      "detail": "1.79 ms",
-      "index": 67,
-      "ts": "2026-08-06T14:25:41.346802+00:00",
-      "duration_ms": 1.79
+      "detail": "0.86 ms",
+      "index": 219,
+      "ts": "2026-12-09T19:02:51.041467+00:00",
+      "duration_ms": 0.86
     },
     {
       "agent": "Incident Verification",
       "status": "started",
       "message": "Incident Verification started",
       "detail": "INC0012350",
-      "index": 68,
-      "ts": "2026-08-06T14:25:41.347215+00:00",
+      "index": 220,
+      "ts": "2026-12-09T19:02:51.041836+00:00",
       "duration_ms": null
     },
     {
@@ -689,8 +905,8 @@
       "status": "running",
       "message": "Running health check",
       "detail": "INC0012350",
-      "index": 69,
-      "ts": "2026-08-06T14:25:41.347524+00:00",
+      "index": 221,
+      "ts": "2026-12-09T19:02:51.042691+00:00",
       "duration_ms": null
     },
     {
@@ -698,26 +914,26 @@
       "status": "completed",
       "message": "Verified resolved - health check PASS",
       "detail": "Health check PASS: enovia-ctl db check reachable. ENOVIA Application Service is Running; no further 'DB_CONNECTION_TIMEOUT' errors observed in the logs.",
-      "index": 70,
-      "ts": "2026-08-06T14:25:41.347923+00:00",
+      "index": 222,
+      "ts": "2026-12-09T19:02:51.043124+00:00",
       "duration_ms": null
     },
     {
       "agent": "Incident Verification",
       "status": "completed",
       "message": "Incident Verification completed",
-      "detail": "0.73 ms",
-      "index": 71,
-      "ts": "2026-08-06T14:25:41.348255+00:00",
-      "duration_ms": 0.73
+      "detail": "2.56 ms",
+      "index": 223,
+      "ts": "2026-12-09T19:02:51.045254+00:00",
+      "duration_ms": 2.56
     },
     {
       "agent": "Commander",
       "status": "completed",
       "message": "Incident resolved after verification",
       "detail": "INC0012350",
-      "index": 72,
-      "ts": "2026-08-06T14:25:41.353020+00:00",
+      "index": 224,
+      "ts": "2026-12-09T19:02:51.048359+00:00",
       "duration_ms": null
     },
     {
@@ -725,8 +941,8 @@
       "status": "started",
       "message": "Report Generation started",
       "detail": "INC0012350",
-      "index": 73,
-      "ts": "2026-08-06T14:25:41.353484+00:00",
+      "index": 225,
+      "ts": "2026-12-09T19:02:51.048721+00:00",
       "duration_ms": null
     },
     {
@@ -734,8 +950,8 @@
       "status": "running",
       "message": "Generating RCA report",
       "detail": "INC0012350",
-      "index": 74,
-      "ts": "2026-08-06T14:25:41.353892+00:00",
+      "index": 226,
+      "ts": "2026-12-09T19:02:51.050777+00:00",
       "duration_ms": null
     },
     {
@@ -743,28 +959,36 @@
       "status": "completed",
       "message": "RCA report ready",
       "detail": "escalation=False",
-      "index": 75,
-      "ts": "2026-08-06T14:25:41.354292+00:00",
+      "index": 227,
+      "ts": "2026-12-09T19:02:51.051282+00:00",
       "duration_ms": null
     },
     {
       "agent": "Report Generation",
       "status": "completed",
       "message": "Report Generation completed",
-      "detail": "0.74 ms",
-      "index": 76,
-      "ts": "2026-08-06T14:25:41.354640+00:00",
-      "duration_ms": 0.74
+      "detail": "0.76 ms",
+      "index": 228,
+      "ts": "2026-12-09T19:02:51.051541+00:00",
+      "duration_ms": 0.76
     },
     {
       "agent": "Commander",
       "status": "completed",
       "message": "ServiceNow updated with AI analysis",
       "detail": "INC0012350",
-      "index": 77,
-      "ts": "2026-08-06T14:25:41.432536+00:00",
+      "index": 229,
+      "ts": "2026-12-09T19:02:51.070058+00:00",
       "duration_ms": null
     }
   ],
-  "duration_seconds": 0.589
+  "duration_seconds": 0.642,
+  "agent_state": "idle",
+  "approval_status": "not_required",
+  "approval_decision": "",
+  "approval": null,
+  "remediation": null,
+  "execution_history": [],
+  "mcp_statuses": [],
+  "mcp_history": []
 }
