@@ -39,6 +39,8 @@ from plm_commander.models import (
     Incident,
     IncidentState,
     LogAnalysisResult,
+    MCPServerStatus,
+    MCPToolInvocation,
     RemediationExecution,
 )
 from plm_commander.servicenow.mock_service_now import MockServiceNow
@@ -73,6 +75,8 @@ class Commander(Agent):
                 or (settings.mcp_enabled and not supplied_service_now)
             )
         )
+        if self.mcp_enabled and self._mcp_manager is None:
+            self._mcp_manager = MCPManager()
         self.approval_required = (
             approval_required
             if approval_required is not None
@@ -266,7 +270,9 @@ class Commander(Agent):
                 "Commander",
                 "Engineer approval required before mock remediation",
             )
-            asyncio.run(self._mcp_store_pending(ctx))
+            statuses, history = asyncio.run(self._mcp_store_pending(ctx))
+            ctx.mcp_statuses = statuses
+            ctx.mcp_history = history
             return self._finalize_mcp_context(ctx, start)
 
         ctx = self._run_agent(ctx, AutomationRunner(emit=self._trace))
@@ -353,7 +359,10 @@ class Commander(Agent):
             self._mcp_resume(incident_number, approved, engineer, reason)
         )
 
-    async def _mcp_store_pending(self, ctx: AnalysisResult) -> None:
+    async def _mcp_store_pending(
+        self,
+        ctx: AnalysisResult,
+    ) -> tuple[list[MCPServerStatus], list[MCPToolInvocation]]:
         manager = self._mcp_manager or MCPManager()
         async with manager:
             await manager.invoke(
@@ -372,6 +381,11 @@ class Commander(Agent):
                     ),
                 },
             )
+            statuses = [
+                status.model_copy(deep=True) for status in manager.statuses
+            ]
+            history = manager.history
+        return statuses, history
 
     async def _mcp_resume(
         self,

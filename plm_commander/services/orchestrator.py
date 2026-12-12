@@ -7,6 +7,7 @@ one entry point. Keeps the timeline event bus out of the agent internals.
 from __future__ import annotations
 
 from plm_commander.agents.commander import Commander
+from plm_commander.config import settings
 from plm_commander.events import bus
 from plm_commander.models import AnalysisResult, Incident
 from plm_commander.servicenow.mock_service_now import MockServiceNow, get_service_now
@@ -20,8 +21,17 @@ class Orchestrator:
     single source of truth for the whole dashboard.
     """
 
-    def __init__(self, service_now: MockServiceNow | None = None) -> None:
-        self.commander = Commander(service_now=service_now or get_service_now())
+    def __init__(
+        self,
+        service_now: MockServiceNow | None = None,
+        mcp_enabled: bool | None = None,
+    ) -> None:
+        if mcp_enabled is None:
+            mcp_enabled = settings.mcp_enabled and service_now is None
+        self.commander = Commander(
+            service_now=service_now or get_service_now(),
+            mcp_enabled=mcp_enabled,
+        )
         self._analysis_history: dict[str, AnalysisResult] = {}
 
     def analyze(self, incident_number: str) -> AnalysisResult:
@@ -106,4 +116,4 @@ class Orchestrator:
         }
 
 
-default_orchestrator = Orchestrator()
+default_orchestrator = Orchestrator(mcp_enabled=False)

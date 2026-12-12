@@ -3,8 +3,30 @@
 import pytest
 
 from plm_commander.agents.commander import Commander
+from plm_commander.config import settings
+from plm_commander.mcp.manager import MCPManager
 from plm_commander.models import IncidentState
 from plm_commander.services.orchestrator import Orchestrator
+
+
+def test_orchestrator_uses_configured_mcp_by_default(monkeypatch):
+    monkeypatch.setattr(settings, "mcp_enabled", True)
+
+    orch = Orchestrator()
+
+    assert orch.commander.mcp_enabled is True
+    assert isinstance(orch.commander._mcp_manager, MCPManager)
+
+
+def test_orchestrator_custom_service_now_remains_direct(
+    monkeypatch,
+    seeded_service_now,
+):
+    monkeypatch.setattr(settings, "mcp_enabled", True)
+
+    orch = Orchestrator(service_now=seeded_service_now)
+
+    assert orch.commander.mcp_enabled is False
 
 
 def test_full_pipeline_patches_servicenow(seeded_service_now, vector_store):

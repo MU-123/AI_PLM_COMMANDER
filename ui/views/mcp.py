@@ -2,10 +2,26 @@
 
 from __future__ import annotations
 
+import asyncio
+
 import streamlit as st
+from loguru import logger
 
 from plm_commander.config import settings
+from plm_commander.mcp.manager import MCPManager
+from plm_commander.models import MCPServerStatus
 from ui.common import active_result, render_header, render_kpi
+
+
+def _load_server_statuses() -> list[MCPServerStatus]:
+    async def collect():
+        async with MCPManager() as manager:
+            return [
+                status.model_copy(deep=True)
+                for status in manager.statuses
+            ]
+
+    return asyncio.run(collect())
 
 
 def render() -> None:
@@ -21,6 +37,12 @@ def render() -> None:
 
     statuses = res.mcp_statuses if res else []
     history = res.mcp_history if res else []
+    if settings.mcp_enabled and not statuses:
+        try:
+            statuses = _load_server_statuses()
+        except Exception as exc:
+            logger.error("MCP dashboard health check failed: {}", exc)
+            st.error(f"Could not check MCP server health: {exc}")
 
     cols = st.columns(3)
     with cols[0]:
