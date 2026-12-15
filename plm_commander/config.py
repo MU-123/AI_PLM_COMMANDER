@@ -68,9 +68,10 @@ class Settings(BaseSettings):
     # Logging
     log_level: str = "INFO"
 
-    # Local MCP server configuration
+    # Local MCP server configuration. An absent setting is disabled; .env
+    # example and deployment environment can explicitly enable it.
     mcp_server_command: str = sys.executable
-    mcp_enabled: bool = True
+    mcp_enabled: bool = False
     mcp_approval_required: bool = True
     mcp_timeout_seconds: float = 10.0
     mcp_retry_attempts: int = 2

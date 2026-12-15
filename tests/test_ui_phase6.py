@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+from types import SimpleNamespace
+
 from plm_commander.models import (
     AnalysisResult,
     ApprovalDecision,
@@ -9,8 +12,41 @@ from plm_commander.models import (
     Incident,
     Severity,
 )
+from streamlit.testing.v1 import AppTest
+
 from ui.views.approval import _approval_status
+from ui.views.mcp import _status_rows
 from ui.views import PAGE_ALIASES, SECTION_SUBVIEWS, VIEWS
+
+
+def test_streamlit_app_renders_mcp_page_without_exception():
+    app_path = Path(__file__).resolve().parents[1] / "ui" / "app.py"
+    app = AppTest.from_file(app_path)
+    app.run(timeout=30)
+    app.radio[1].set_value("Integrations & MCP").run(timeout=30)
+
+    assert not app.exception
+    assert "Refresh Connections" in [button.label for button in app.button]
+    assert "Test MCP Connection" in [button.label for button in app.button]
+
+
+def test_mcp_status_rows_handle_missing_optional_timestamp():
+    status = SimpleNamespace(
+        name="knowledge",
+        status="disconnected",
+        tools=[],
+        error="",
+    )
+
+    assert _status_rows([status]) == [
+        {
+            "Server": "knowledge",
+            "Status": "Disconnected",
+            "Tools": 0,
+            "Last successful connection": "-",
+            "Error": "-",
+        }
+    ]
 
 
 def test_approval_status_uses_backend_decision():

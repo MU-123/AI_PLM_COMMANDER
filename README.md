@@ -232,7 +232,7 @@ Copy `.env.example` to `.env`. All settings use the `PLM_` prefix.
 | `PLM_REASONING_BACKEND` | `mock` | Deterministic offline evidence summarisation |
 | `PLM_AUTOMATION_ENABLED` | `true` | Enables mock remediation |
 | `PLM_AUTO_PATCH_SERVICENOW` | `true` | Writes AI analysis back to mock ServiceNow |
-| `PLM_MCP_ENABLED` | `true` | Enable MCP-backed Commander orchestration |
+| `PLM_MCP_ENABLED` | `false` when absent | Enable MCP-backed Commander orchestration |
 | `PLM_MCP_SERVER_COMMAND` | current Python executable | Optional MCP stdio subprocess command |
 | `PLM_MCP_APPROVAL_REQUIRED` | `true` | Pause before mock remediation |
 | `PLM_MCP_TIMEOUT_SECONDS` | `10` | MCP tool timeout |
@@ -245,8 +245,32 @@ Copy `.env.example` to `.env`. All settings use the `PLM_` prefix.
 
 When `PLM_MCP_ENABLED=false`, the existing direct pipeline remains the default.
 When enabled, the Commander fetches incidents, logs, knowledge and patch-back
-through local MCP servers. The development default is enabled; set the variable
-to `false` only when you explicitly want the direct pipeline.
+through local MCP servers. `.env.example` enables MCP for development, while
+an absent setting defaults to disabled.
+
+### Streamlit Cloud configuration
+
+Streamlit Cloud does not automatically read the repository `.env` file. Add
+this to the app's **Settings > Secrets** configuration:
+
+```toml
+PLM_MCP_ENABLED = "true"
+PLM_MCP_APPROVAL_REQUIRED = "true"
+PLM_MCP_TIMEOUT_SECONDS = "10"
+PLM_MCP_RETRY_ATTEMPTS = "2"
+PLM_MCP_RETRY_DELAY_SECONDS = "0.2"
+```
+
+The app also accepts a nested `[PLM]` table, for example:
+
+```toml
+[PLM]
+MCP_ENABLED = "true"
+MCP_APPROVAL_REQUIRED = "true"
+```
+
+Deployment environment variables can instead set the same `PLM_` names.
+Restart the Streamlit app after changing Secrets or deployment variables.
 
 ## MCP testing
 

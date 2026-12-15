@@ -14,7 +14,7 @@
     "assigned_to": "Unassigned",
     "caller": "Thomas.Edison",
     "created_at": "2026-08-05T10:00:00Z",
-    "updated_at": "2026-12-12T18:20:10.470515Z",
+    "updated_at": "2026-12-15T18:35:55.214687Z",
     "resolved_at": null,
     "work_notes": [],
     "ai_analysis": null,
@@ -35,7 +35,7 @@
           "assigned_to": "Unassigned",
           "caller": "Thomas.Edison",
           "created_at": "2026-08-05T10:00:00Z",
-          "updated_at": "2026-12-12T18:20:10.470515Z",
+          "updated_at": "2026-12-15T18:35:55.214687Z",
           "resolved_at": null,
           "work_notes": [],
           "ai_analysis": null,
@@ -45,7 +45,7 @@
             "selected_action": "Verify workflow routing configuration for the node",
             "engineer": "",
             "reason": "",
-            "timestamp": "2026-12-14T18:05:30.431767Z"
+            "timestamp": "2026-12-15T18:42:25.026619Z"
           },
           "remediation": null,
           "lifecycle_status": "awaiting_approval",
@@ -110,16 +110,16 @@
               "resolved_solution": "Verified the routing config, added the missing transition rule, restarted the workflow engine, and retried the task.",
               "incident": "INC0012349",
               "metadata": {
-                "priority": "P2",
-                "doc_title": "Workflow approval stalled at Reviewer node",
-                "error_signature": "WORKFLOW_APPROVAL_FAILED",
-                "source": "INC4-2349-01",
-                "section": "Workflow approval stalled at Reviewer node",
-                "resolved_solution": "Verified the routing config, added the missing transition rule, restarted the workflow engine, and retried the task.",
-                "category": "Application",
                 "doc_type": "historical_ticket",
-                "plm_module": "ENOVIA",
-                "incident": "INC0012349"
+                "section": "Workflow approval stalled at Reviewer node",
+                "doc_title": "Workflow approval stalled at Reviewer node",
+                "resolved_solution": "Verified the routing config, added the missing transition rule, restarted the workflow engine, and retried the task.",
+                "incident": "INC0012349",
+                "priority": "P2",
+                "error_signature": "WORKFLOW_APPROVAL_FAILED",
+                "category": "Application",
+                "source": "INC4-2349-01",
+                "plm_module": "ENOVIA"
               },
               "validated": true,
               "validation_reason": "metadata matched; semantic=77%; lexical=58%"
@@ -133,15 +133,15 @@
               "resolved_solution": null,
               "incident": "INC0012349",
               "metadata": {
+                "source": "runbook.md",
+                "section": "Steps to Resolve",
                 "plm_module": "ENOVIA",
                 "incident": "INC0012349",
-                "priority": "P2",
                 "doc_title": "Runbook - Workflow Approval Failed",
-                "category": "Application",
                 "error_signature": "WORKFLOW_APPROVAL_FAILED",
-                "doc_type": "runbook",
-                "section": "Steps to Resolve",
-                "source": "runbook.md"
+                "category": "Application",
+                "priority": "P2",
+                "doc_type": "runbook"
               },
               "validated": true,
               "validation_reason": "metadata matched; semantic=75%; lexical=47%"
@@ -155,15 +155,15 @@
               "resolved_solution": null,
               "incident": "INC0012349",
               "metadata": {
-                "priority": "P2",
                 "section": "Affected Components",
-                "plm_module": "ENOVIA",
-                "category": "Application",
                 "doc_type": "runbook",
                 "incident": "INC0012349",
                 "source": "runbook.md",
-                "error_signature": "WORKFLOW_APPROVAL_FAILED",
-                "doc_title": "Runbook - Workflow Approval Failed"
+                "plm_module": "ENOVIA",
+                "priority": "P2",
+                "doc_title": "Runbook - Workflow Approval Failed",
+                "category": "Application",
+                "error_signature": "WORKFLOW_APPROVAL_FAILED"
               },
               "validated": true,
               "validation_reason": "metadata matched; semantic=69%; lexical=53%"
@@ -177,15 +177,15 @@
               "resolved_solution": null,
               "incident": "INC0012349",
               "metadata": {
-                "source": "sop.md",
+                "category": "Application",
+                "incident": "INC0012349",
                 "section": "Procedure",
                 "doc_title": "SOP - Workflow Approval Failed",
-                "incident": "INC0012349",
                 "error_signature": "WORKFLOW_APPROVAL_FAILED",
+                "priority": "P2",
+                "source": "sop.md",
                 "doc_type": "sop",
-                "category": "Application",
-                "plm_module": "ENOVIA",
-                "priority": "P2"
+                "plm_module": "ENOVIA"
               },
               "validated": true,
               "validation_reason": "metadata matched; semantic=68%; lexical=42%"
@@ -199,15 +199,15 @@
               "resolved_solution": null,
               "incident": "INC0012349",
               "metadata": {
-                "category": "Application",
-                "doc_type": "runbook",
-                "plm_module": "ENOVIA",
-                "priority": "P2",
-                "source": "runbook.md",
-                "section": "Escalation",
-                "error_signature": "WORKFLOW_APPROVAL_FAILED",
                 "incident": "INC0012349",
-                "doc_title": "Runbook - Workflow Approval Failed"
+                "doc_type": "runbook",
+                "section": "Escalation",
+                "plm_module": "ENOVIA",
+                "error_signature": "WORKFLOW_APPROVAL_FAILED",
+                "source": "runbook.md",
+                "doc_title": "Runbook - Workflow Approval Failed",
+                "priority": "P2",
+                "category": "Application"
               },
               "validated": true,
               "validation_reason": "metadata matched; semantic=68%; lexical=21%"
@@ -221,15 +221,15 @@
               "resolved_solution": null,
               "incident": "INC0012349",
               "metadata": {
-                "source": "teams.md",
                 "section": "Incident Chat - Workflow Approval Failed (INC0012349)",
-                "doc_title": "Incident Chat - Workflow Approval Failed (INC0012349)",
-                "category": "Application",
-                "error_signature": "WORKFLOW_APPROVAL_FAILED",
                 "doc_type": "teams_history",
+                "source": "teams.md",
+                "category": "Application",
+                "incident": "INC0012349",
                 "priority": "P2",
                 "plm_module": "ENOVIA",
-                "incident": "INC0012349"
+                "error_signature": "WORKFLOW_APPROVAL_FAILED",
+                "doc_title": "Incident Chat - Workflow Approval Failed (INC0012349)"
               },
               "validated": true,
               "validation_reason": "metadata matched; semantic=66%; lexical=47%"
@@ -243,16 +243,16 @@
               "resolved_solution": "Re-assigned the approver via the task engine, restarted the workflow service, and verified transition to Released.",
               "incident": "INC0012349",
               "metadata": {
-                "doc_type": "historical_ticket",
                 "incident": "INC0012349",
-                "category": "Application",
-                "source": "INC4-2349-02",
                 "doc_title": "Stuck approval after approver reassignment",
-                "plm_module": "ENOVIA",
-                "resolved_solution": "Re-assigned the approver via the task engine, restarted the workflow service, and verified transition to Released.",
                 "section": "Stuck approval after approver reassignment",
+                "category": "Application",
+                "error_signature": "WORKFLOW_APPROVAL_FAILED",
+                "source": "INC4-2349-02",
+                "resolved_solution": "Re-assigned the approver via the task engine, restarted the workflow service, and verified transition to Released.",
+                "plm_module": "ENOVIA",
                 "priority": "P2",
-                "error_signature": "WORKFLOW_APPROVAL_FAILED"
+                "doc_type": "historical_ticket"
               },
               "validated": true,
               "validation_reason": "metadata matched; semantic=65%; lexical=42%"
@@ -266,15 +266,15 @@
               "resolved_solution": null,
               "incident": "INC0012349",
               "metadata": {
+                "source": "sop.md",
+                "priority": "P2",
                 "doc_title": "SOP - Workflow Approval Failed",
+                "plm_module": "ENOVIA",
                 "doc_type": "sop",
                 "error_signature": "WORKFLOW_APPROVAL_FAILED",
-                "priority": "P2",
-                "section": "Recurring Problem",
-                "category": "Application",
                 "incident": "INC0012349",
-                "plm_module": "ENOVIA",
-                "source": "sop.md"
+                "category": "Application",
+                "section": "Recurring Problem"
               },
               "validated": true,
               "validation_reason": "metadata matched; semantic=61%; lexical=16%"
@@ -289,14 +289,14 @@
               "incident": "INC0012349",
               "metadata": {
                 "section": "Symptom",
-                "source": "runbook.md",
-                "error_signature": "WORKFLOW_APPROVAL_FAILED",
-                "category": "Application",
-                "priority": "P2",
-                "doc_title": "Runbook - Workflow Approval Failed",
-                "plm_module": "ENOVIA",
                 "incident": "INC0012349",
-                "doc_type": "runbook"
+                "plm_module": "ENOVIA",
+                "doc_type": "runbook",
+                "error_signature": "WORKFLOW_APPROVAL_FAILED",
+                "source": "runbook.md",
+                "category": "Application",
+                "doc_title": "Runbook - Workflow Approval Failed",
+                "priority": "P2"
               },
               "validated": true,
               "validation_reason": "metadata matched; semantic=61%; lexical=42%"
@@ -310,15 +310,15 @@
               "resolved_solution": null,
               "incident": "INC0012349",
               "metadata": {
-                "plm_module": "ENOVIA",
                 "incident": "INC0012349",
-                "error_signature": "WORKFLOW_APPROVAL_FAILED",
-                "section": "Purpose",
-                "doc_type": "sop",
+                "priority": "P2",
                 "doc_title": "SOP - Workflow Approval Failed",
                 "category": "Application",
                 "source": "sop.md",
-                "priority": "P2"
+                "plm_module": "ENOVIA",
+                "error_signature": "WORKFLOW_APPROVAL_FAILED",
+                "section": "Purpose",
+                "doc_type": "sop"
               },
               "validated": true,
               "validation_reason": "metadata matched; semantic=58%; lexical=32%"
@@ -332,15 +332,15 @@
               "resolved_solution": null,
               "incident": "INC0012349",
               "metadata": {
-                "doc_type": "runbook",
-                "error_signature": "WORKFLOW_APPROVAL_FAILED",
-                "source": "runbook.md",
-                "doc_title": "Runbook - Workflow Approval Failed",
-                "section": "Steps to Resolve",
-                "plm_module": "ENOVIA",
-                "priority": "P2",
                 "incident": "INC0012349",
-                "category": "Application"
+                "section": "Steps to Resolve",
+                "doc_title": "Runbook - Workflow Approval Failed",
+                "category": "Application",
+                "source": "runbook.md",
+                "doc_type": "runbook",
+                "priority": "P2",
+                "plm_module": "ENOVIA",
+                "error_signature": "WORKFLOW_APPROVAL_FAILED"
               },
               "validated": true,
               "validation_reason": "metadata matched; semantic=50%; lexical=5%"
@@ -354,15 +354,15 @@
               "resolved_solution": null,
               "incident": "INC0012349",
               "metadata": {
-                "source": "runbook.md",
-                "priority": "P2",
-                "plm_module": "ENOVIA",
-                "doc_title": "Runbook - Workflow Approval Failed",
-                "doc_type": "runbook",
-                "incident": "INC0012349",
-                "error_signature": "WORKFLOW_APPROVAL_FAILED",
                 "category": "Application",
-                "section": "Note"
+                "plm_module": "ENOVIA",
+                "source": "runbook.md",
+                "doc_title": "Runbook - Workflow Approval Failed",
+                "error_signature": "WORKFLOW_APPROVAL_FAILED",
+                "doc_type": "runbook",
+                "priority": "P2",
+                "section": "Note",
+                "incident": "INC0012349"
               },
               "validated": true,
               "validation_reason": "metadata matched; semantic=49%; lexical=16%"
@@ -496,7 +496,7 @@
           "selected_action": "Verify workflow routing configuration for the node",
           "engineer": "",
           "reason": "",
-          "timestamp": "2026-12-14T18:05:30.431767Z"
+          "timestamp": "2026-12-15T18:42:25.026619Z"
         },
         "remediation": null,
         "execution_history": [
@@ -508,7 +508,7 @@
             "error": "",
             "attempts": 1,
             "duration_ms": 0.0,
-            "timestamp": "2026-12-14T18:05:30.423004Z"
+            "timestamp": "2026-12-15T18:42:25.018932Z"
           },
           {
             "state": "analyzing",
@@ -518,7 +518,7 @@
             "error": "",
             "attempts": 1,
             "duration_ms": 0.0,
-            "timestamp": "2026-12-14T18:05:30.425962Z"
+            "timestamp": "2026-12-15T18:42:25.021402Z"
           },
           {
             "state": "retrieving",
@@ -528,7 +528,7 @@
             "error": "",
             "attempts": 1,
             "duration_ms": 0.0,
-            "timestamp": "2026-12-14T18:05:30.426425Z"
+            "timestamp": "2026-12-15T18:42:25.022211Z"
           },
           {
             "state": "root_cause",
@@ -538,7 +538,7 @@
             "error": "",
             "attempts": 1,
             "duration_ms": 0.0,
-            "timestamp": "2026-12-14T18:05:30.428494Z"
+            "timestamp": "2026-12-15T18:42:25.024174Z"
           },
           {
             "state": "resolution",
@@ -548,7 +548,7 @@
             "error": "",
             "attempts": 1,
             "duration_ms": 0.0,
-            "timestamp": "2026-12-14T18:05:30.430869Z"
+            "timestamp": "2026-12-15T18:42:25.025974Z"
           }
         ],
         "mcp_statuses": [
@@ -565,7 +565,8 @@
               "update_incident_state"
             ],
             "error": "",
-            "updated_at": "2026-12-14T18:05:19.573947Z"
+            "updated_at": "2026-12-15T18:42:20.535288Z",
+            "last_successful_connection": "2026-12-15T18:42:20.535275Z"
           },
           {
             "name": "knowledge",
@@ -578,7 +579,8 @@
               "search_sops"
             ],
             "error": "",
-            "updated_at": "2026-12-14T18:05:20.461289Z"
+            "updated_at": "2026-12-15T18:42:21.587737Z",
+            "last_successful_connection": "2026-12-15T18:42:21.587726Z"
           },
           {
             "name": "plm_operations",
@@ -592,7 +594,8 @@
               "send_mock_teams_notification"
             ],
             "error": "",
-            "updated_at": "2026-12-14T18:05:22.932075Z"
+            "updated_at": "2026-12-15T18:42:22.827168Z",
+            "last_successful_connection": "2026-12-15T18:42:22.827157Z"
           }
         ],
         "mcp_history": [
@@ -618,7 +621,7 @@
               "assigned_to": "Unassigned",
               "caller": "Thomas.Edison",
               "created_at": "2026-08-05T10:00:00Z",
-              "updated_at": "2026-12-12T18:20:10.470515Z",
+              "updated_at": "2026-12-15T18:35:55.214687Z",
               "resolved_at": null,
               "work_notes": [],
               "ai_analysis": null,
@@ -638,8 +641,8 @@
               "escalation_reason": "Approval routing configuration change requires a workflow administrator."
             },
             "error": "",
-            "duration_ms": 12.67,
-            "timestamp": "2026-12-14T18:05:22.945760Z"
+            "duration_ms": 4.6,
+            "timestamp": "2026-12-15T18:42:22.832733Z"
           },
           {
             "server": "plm_operations",
@@ -676,8 +679,8 @@
               "summary": "Parsed 7 log lines from 'WorkflowEngine'. Detected 4 error(s) across 1 signature(s); dominant signature 'WORKFLOW_APPROVAL_FAILED' with 4 occurrence(s)."
             },
             "error": "",
-            "duration_ms": 6.59,
-            "timestamp": "2026-12-14T18:05:22.953155Z"
+            "duration_ms": 6.52,
+            "timestamp": "2026-12-15T18:42:22.840071Z"
           },
           {
             "server": "knowledge",
@@ -704,122 +707,122 @@
               {
                 "text": "Historical incident INC4-2349-01: Workflow approval stalled at Reviewer node. Engineering change workflow failed to advance at the Reviewer approval node because the routing configuration for the node was missing. Root cause: Workflow routing configuration missing for the Reviewer approval node. Resolution: Verified the routing config, added the missing transition rule, restarted the workflow engine, and retried the task.",
                 "metadata": {
-                  "priority": "P2",
-                  "doc_title": "Workflow approval stalled at Reviewer node",
-                  "error_signature": "WORKFLOW_APPROVAL_FAILED",
-                  "source": "INC4-2349-01",
-                  "section": "Workflow approval stalled at Reviewer node",
-                  "resolved_solution": "Verified the routing config, added the missing transition rule, restarted the workflow engine, and retried the task.",
-                  "category": "Application",
                   "doc_type": "historical_ticket",
-                  "plm_module": "ENOVIA",
-                  "incident": "INC0012349"
+                  "section": "Workflow approval stalled at Reviewer node",
+                  "doc_title": "Workflow approval stalled at Reviewer node",
+                  "resolved_solution": "Verified the routing config, added the missing transition rule, restarted the workflow engine, and retried the task.",
+                  "incident": "INC0012349",
+                  "priority": "P2",
+                  "error_signature": "WORKFLOW_APPROVAL_FAILED",
+                  "category": "Application",
+                  "source": "INC4-2349-01",
+                  "plm_module": "ENOVIA"
                 },
                 "similarity": 0.773
               },
               {
                 "text": "1. Verify the approval routing configuration for the Reviewer node:\n   `mql set context ENOVIA ...` then `mql env` / inspect the route with `mql list route *`.\n2. Audit the node definition with `mql print state ...` to confirm the Reviewer node has a valid routing action and condition.\n3. Review node transitions in the workflow definition file for missing routing rules.\n4. Restart the workflow engine service:\n   `systemctl restart enovia-workflow-engine` (Linux) or `Restart-Service ENOVIAWorkflowEngine` (Wi",
                 "metadata": {
+                  "source": "runbook.md",
+                  "section": "Steps to Resolve",
                   "plm_module": "ENOVIA",
                   "incident": "INC0012349",
-                  "priority": "P2",
                   "doc_title": "Runbook - Workflow Approval Failed",
-                  "category": "Application",
                   "error_signature": "WORKFLOW_APPROVAL_FAILED",
-                  "doc_type": "runbook",
-                  "section": "Steps to Resolve",
-                  "source": "runbook.md"
+                  "category": "Application",
+                  "priority": "P2",
+                  "doc_type": "runbook"
                 },
                 "similarity": 0.751
               },
               {
                 "text": "- ENOVIA Workflow Engine Service\n- Approval node routing configuration\n- Reviewer approver role assignments\n- Engineering change record / change order object",
                 "metadata": {
-                  "priority": "P2",
                   "section": "Affected Components",
-                  "plm_module": "ENOVIA",
-                  "category": "Application",
                   "doc_type": "runbook",
                   "incident": "INC0012349",
                   "source": "runbook.md",
-                  "error_signature": "WORKFLOW_APPROVAL_FAILED",
-                  "doc_title": "Runbook - Workflow Approval Failed"
+                  "plm_module": "ENOVIA",
+                  "priority": "P2",
+                  "doc_title": "Runbook - Workflow Approval Failed",
+                  "category": "Application",
+                  "error_signature": "WORKFLOW_APPROVAL_FAILED"
                 },
                 "similarity": 0.689
               },
               {
                 "text": "1. Confirm the affected change order and capture the stuck task/transition in the log.\n2. Inspect the Reviewer node routing configuration; check for a missing or mis-mapped transition.\n3. Apply or correct the routing rule in workflow configuration.\n4. Restart the workflow engine service to reload routing definitions.\n5. Re-assign the approver and re-trigger the task.\n6. Verify the change order advances to the next state and log the outcome.",
                 "metadata": {
-                  "source": "sop.md",
+                  "category": "Application",
+                  "incident": "INC0012349",
                   "section": "Procedure",
                   "doc_title": "SOP - Workflow Approval Failed",
-                  "incident": "INC0012349",
                   "error_signature": "WORKFLOW_APPROVAL_FAILED",
+                  "priority": "P2",
+                  "source": "sop.md",
                   "doc_type": "sop",
-                  "category": "Application",
-                  "plm_module": "ENOVIA",
-                  "priority": "P2"
+                  "plm_module": "ENOVIA"
                 },
                 "similarity": 0.681
               },
               {
                 "text": "- If the node still will not route after config verification and service restart, escalate to the ENOVIA Workflow Platform team.\n- Provide the change order id, affected node name, and recent workflow engine logs.",
                 "metadata": {
-                  "category": "Application",
-                  "doc_type": "runbook",
-                  "plm_module": "ENOVIA",
-                  "priority": "P2",
-                  "source": "runbook.md",
-                  "section": "Escalation",
-                  "error_signature": "WORKFLOW_APPROVAL_FAILED",
                   "incident": "INC0012349",
-                  "doc_title": "Runbook - Workflow Approval Failed"
+                  "doc_type": "runbook",
+                  "section": "Escalation",
+                  "plm_module": "ENOVIA",
+                  "error_signature": "WORKFLOW_APPROVAL_FAILED",
+                  "source": "runbook.md",
+                  "doc_title": "Runbook - Workflow Approval Failed",
+                  "priority": "P2",
+                  "category": "Application"
                 },
                 "similarity": 0.681
               },
               {
                 "text": "**Hannah:** Rising. The Reviewer node on change order ECO-7741 won't advance. Anybody seen that this week?\n**Dmitri:** I'm on it. Checked the routing config for that node — the transition to the next state is missing, the rule is empty.\n**Chloe:** That matches. No routing action set means the engine can't pick the next approver. Recommend restart the workflow engine service after we patch the rule.\n**Hannah:** Dmitri, did you re-assign the approver? The current assignee is also on PTO.\n**Dmitri:** Done. Re-",
                 "metadata": {
-                  "source": "teams.md",
                   "section": "Incident Chat - Workflow Approval Failed (INC0012349)",
-                  "doc_title": "Incident Chat - Workflow Approval Failed (INC0012349)",
-                  "category": "Application",
-                  "error_signature": "WORKFLOW_APPROVAL_FAILED",
                   "doc_type": "teams_history",
+                  "source": "teams.md",
+                  "category": "Application",
+                  "incident": "INC0012349",
                   "priority": "P2",
                   "plm_module": "ENOVIA",
-                  "incident": "INC0012349"
+                  "error_signature": "WORKFLOW_APPROVAL_FAILED",
+                  "doc_title": "Incident Chat - Workflow Approval Failed (INC0012349)"
                 },
                 "similarity": 0.655
               },
               {
                 "text": "Historical incident INC4-2349-02: Stuck approval after approver reassignment. Approval task remained stuck after the original approver was unavailable; re-assignment and retry were handled after config correction. Root cause: Workflow routing configuration missing for the Reviewer approval node. Resolution: Re-assigned the approver via the task engine, restarted the workflow service, and verified transition to Released.",
                 "metadata": {
-                  "doc_type": "historical_ticket",
                   "incident": "INC0012349",
-                  "category": "Application",
-                  "source": "INC4-2349-02",
                   "doc_title": "Stuck approval after approver reassignment",
-                  "plm_module": "ENOVIA",
-                  "resolved_solution": "Re-assigned the approver via the task engine, restarted the workflow service, and verified transition to Released.",
                   "section": "Stuck approval after approver reassignment",
+                  "category": "Application",
+                  "error_signature": "WORKFLOW_APPROVAL_FAILED",
+                  "source": "INC4-2349-02",
+                  "resolved_solution": "Re-assigned the approver via the task engine, restarted the workflow service, and verified transition to Released.",
+                  "plm_module": "ENOVIA",
                   "priority": "P2",
-                  "error_signature": "WORKFLOW_APPROVAL_FAILED"
+                  "doc_type": "historical_ticket"
                 },
                 "similarity": 0.653
               },
               {
                 "text": "If approvals repeatedly stall at the same node, the routing config is likely incomplete. Add a permanent validation step to the workflow deployment checklist and notify the config team.",
                 "metadata": {
+                  "source": "sop.md",
+                  "priority": "P2",
                   "doc_title": "SOP - Workflow Approval Failed",
+                  "plm_module": "ENOVIA",
                   "doc_type": "sop",
                   "error_signature": "WORKFLOW_APPROVAL_FAILED",
-                  "priority": "P2",
-                  "section": "Recurring Problem",
-                  "category": "Application",
                   "incident": "INC0012349",
-                  "plm_module": "ENOVIA",
-                  "source": "sop.md"
+                  "category": "Application",
+                  "section": "Recurring Problem"
                 },
                 "similarity": 0.613
               },
@@ -827,66 +830,66 @@
                 "text": "- Engineering change workflow approval fails to advance past the Reviewer node.\n- Tasks remain stuck in \"Pending Approval\" and no transition occurs.\n- Users report the change order cannot progress to the next lifecycle state.",
                 "metadata": {
                   "section": "Symptom",
-                  "source": "runbook.md",
-                  "error_signature": "WORKFLOW_APPROVAL_FAILED",
-                  "category": "Application",
-                  "priority": "P2",
-                  "doc_title": "Runbook - Workflow Approval Failed",
-                  "plm_module": "ENOVIA",
                   "incident": "INC0012349",
-                  "doc_type": "runbook"
+                  "plm_module": "ENOVIA",
+                  "doc_type": "runbook",
+                  "error_signature": "WORKFLOW_APPROVAL_FAILED",
+                  "source": "runbook.md",
+                  "category": "Application",
+                  "doc_title": "Runbook - Workflow Approval Failed",
+                  "priority": "P2"
                 },
                 "similarity": 0.613
               },
               {
                 "text": "Restore normal advancement of engineering change workflow approvals that stall at the Reviewer approval node.",
                 "metadata": {
-                  "plm_module": "ENOVIA",
                   "incident": "INC0012349",
-                  "error_signature": "WORKFLOW_APPROVAL_FAILED",
-                  "section": "Purpose",
-                  "doc_type": "sop",
+                  "priority": "P2",
                   "doc_title": "SOP - Workflow Approval Failed",
                   "category": "Application",
                   "source": "sop.md",
-                  "priority": "P2"
+                  "plm_module": "ENOVIA",
+                  "error_signature": "WORKFLOW_APPROVAL_FAILED",
+                  "section": "Purpose",
+                  "doc_type": "sop"
                 },
                 "similarity": 0.578
               },
               {
                 "text": "ow-engine` (Linux) or `Restart-Service ENOVIAWorkflowEngine` (Windows).\n5. Re-assign the approver via `mql reassign task <taskid> --to <user>`.\n6. Retry the task immediately following re-assignment.",
                 "metadata": {
-                  "doc_type": "runbook",
-                  "error_signature": "WORKFLOW_APPROVAL_FAILED",
-                  "source": "runbook.md",
-                  "doc_title": "Runbook - Workflow Approval Failed",
-                  "section": "Steps to Resolve",
-                  "plm_module": "ENOVIA",
-                  "priority": "P2",
                   "incident": "INC0012349",
-                  "category": "Application"
+                  "section": "Steps to Resolve",
+                  "doc_title": "Runbook - Workflow Approval Failed",
+                  "category": "Application",
+                  "source": "runbook.md",
+                  "doc_type": "runbook",
+                  "priority": "P2",
+                  "plm_module": "ENOVIA",
+                  "error_signature": "WORKFLOW_APPROVAL_FAILED"
                 },
                 "similarity": 0.504
               },
               {
                 "text": "Do not force-advance the task manually; this hides the config gap and can corrupt the audit trail. Always fix the routing configuration before re-assigning.",
                 "metadata": {
-                  "source": "runbook.md",
-                  "priority": "P2",
-                  "plm_module": "ENOVIA",
-                  "doc_title": "Runbook - Workflow Approval Failed",
-                  "doc_type": "runbook",
-                  "incident": "INC0012349",
-                  "error_signature": "WORKFLOW_APPROVAL_FAILED",
                   "category": "Application",
-                  "section": "Note"
+                  "plm_module": "ENOVIA",
+                  "source": "runbook.md",
+                  "doc_title": "Runbook - Workflow Approval Failed",
+                  "error_signature": "WORKFLOW_APPROVAL_FAILED",
+                  "doc_type": "runbook",
+                  "priority": "P2",
+                  "section": "Note",
+                  "incident": "INC0012349"
                 },
                 "similarity": 0.494
               }
             ],
             "error": "",
-            "duration_ms": 6371.77,
-            "timestamp": "2026-12-14T18:05:29.329113Z"
+            "duration_ms": 1336.65,
+            "timestamp": "2026-12-15T18:42:24.181666Z"
           }
         ]
       }
@@ -896,7 +899,7 @@
       "selected_action": "Verify workflow routing configuration for the node",
       "engineer": "",
       "reason": "",
-      "timestamp": "2026-12-14T18:05:30.431767Z"
+      "timestamp": "2026-12-15T18:42:25.026619Z"
     },
     "remediation": null,
     "lifecycle_status": "awaiting_approval",
@@ -961,16 +964,16 @@
         "resolved_solution": "Verified the routing config, added the missing transition rule, restarted the workflow engine, and retried the task.",
         "incident": "INC0012349",
         "metadata": {
-          "priority": "P2",
-          "doc_title": "Workflow approval stalled at Reviewer node",
-          "error_signature": "WORKFLOW_APPROVAL_FAILED",
-          "source": "INC4-2349-01",
-          "section": "Workflow approval stalled at Reviewer node",
-          "resolved_solution": "Verified the routing config, added the missing transition rule, restarted the workflow engine, and retried the task.",
-          "category": "Application",
           "doc_type": "historical_ticket",
-          "plm_module": "ENOVIA",
-          "incident": "INC0012349"
+          "section": "Workflow approval stalled at Reviewer node",
+          "doc_title": "Workflow approval stalled at Reviewer node",
+          "resolved_solution": "Verified the routing config, added the missing transition rule, restarted the workflow engine, and retried the task.",
+          "incident": "INC0012349",
+          "priority": "P2",
+          "error_signature": "WORKFLOW_APPROVAL_FAILED",
+          "category": "Application",
+          "source": "INC4-2349-01",
+          "plm_module": "ENOVIA"
         },
         "validated": true,
         "validation_reason": "metadata matched; semantic=77%; lexical=58%"
@@ -984,15 +987,15 @@
         "resolved_solution": null,
         "incident": "INC0012349",
         "metadata": {
+          "source": "runbook.md",
+          "section": "Steps to Resolve",
           "plm_module": "ENOVIA",
           "incident": "INC0012349",
-          "priority": "P2",
           "doc_title": "Runbook - Workflow Approval Failed",
-          "category": "Application",
           "error_signature": "WORKFLOW_APPROVAL_FAILED",
-          "doc_type": "runbook",
-          "section": "Steps to Resolve",
-          "source": "runbook.md"
+          "category": "Application",
+          "priority": "P2",
+          "doc_type": "runbook"
         },
         "validated": true,
         "validation_reason": "metadata matched; semantic=75%; lexical=47%"
@@ -1006,15 +1009,15 @@
         "resolved_solution": null,
         "incident": "INC0012349",
         "metadata": {
-          "priority": "P2",
           "section": "Affected Components",
-          "plm_module": "ENOVIA",
-          "category": "Application",
           "doc_type": "runbook",
           "incident": "INC0012349",
           "source": "runbook.md",
-          "error_signature": "WORKFLOW_APPROVAL_FAILED",
-          "doc_title": "Runbook - Workflow Approval Failed"
+          "plm_module": "ENOVIA",
+          "priority": "P2",
+          "doc_title": "Runbook - Workflow Approval Failed",
+          "category": "Application",
+          "error_signature": "WORKFLOW_APPROVAL_FAILED"
         },
         "validated": true,
         "validation_reason": "metadata matched; semantic=69%; lexical=53%"
@@ -1028,15 +1031,15 @@
         "resolved_solution": null,
         "incident": "INC0012349",
         "metadata": {
-          "source": "sop.md",
+          "category": "Application",
+          "incident": "INC0012349",
           "section": "Procedure",
           "doc_title": "SOP - Workflow Approval Failed",
-          "incident": "INC0012349",
           "error_signature": "WORKFLOW_APPROVAL_FAILED",
+          "priority": "P2",
+          "source": "sop.md",
           "doc_type": "sop",
-          "category": "Application",
-          "plm_module": "ENOVIA",
-          "priority": "P2"
+          "plm_module": "ENOVIA"
         },
         "validated": true,
         "validation_reason": "metadata matched; semantic=68%; lexical=42%"
@@ -1050,15 +1053,15 @@
         "resolved_solution": null,
         "incident": "INC0012349",
         "metadata": {
-          "category": "Application",
-          "doc_type": "runbook",
-          "plm_module": "ENOVIA",
-          "priority": "P2",
-          "source": "runbook.md",
-          "section": "Escalation",
-          "error_signature": "WORKFLOW_APPROVAL_FAILED",
           "incident": "INC0012349",
-          "doc_title": "Runbook - Workflow Approval Failed"
+          "doc_type": "runbook",
+          "section": "Escalation",
+          "plm_module": "ENOVIA",
+          "error_signature": "WORKFLOW_APPROVAL_FAILED",
+          "source": "runbook.md",
+          "doc_title": "Runbook - Workflow Approval Failed",
+          "priority": "P2",
+          "category": "Application"
         },
         "validated": true,
         "validation_reason": "metadata matched; semantic=68%; lexical=21%"
@@ -1072,15 +1075,15 @@
         "resolved_solution": null,
         "incident": "INC0012349",
         "metadata": {
-          "source": "teams.md",
           "section": "Incident Chat - Workflow Approval Failed (INC0012349)",
-          "doc_title": "Incident Chat - Workflow Approval Failed (INC0012349)",
-          "category": "Application",
-          "error_signature": "WORKFLOW_APPROVAL_FAILED",
           "doc_type": "teams_history",
+          "source": "teams.md",
+          "category": "Application",
+          "incident": "INC0012349",
           "priority": "P2",
           "plm_module": "ENOVIA",
-          "incident": "INC0012349"
+          "error_signature": "WORKFLOW_APPROVAL_FAILED",
+          "doc_title": "Incident Chat - Workflow Approval Failed (INC0012349)"
         },
         "validated": true,
         "validation_reason": "metadata matched; semantic=66%; lexical=47%"
@@ -1094,16 +1097,16 @@
         "resolved_solution": "Re-assigned the approver via the task engine, restarted the workflow service, and verified transition to Released.",
         "incident": "INC0012349",
         "metadata": {
-          "doc_type": "historical_ticket",
           "incident": "INC0012349",
-          "category": "Application",
-          "source": "INC4-2349-02",
           "doc_title": "Stuck approval after approver reassignment",
-          "plm_module": "ENOVIA",
-          "resolved_solution": "Re-assigned the approver via the task engine, restarted the workflow service, and verified transition to Released.",
           "section": "Stuck approval after approver reassignment",
+          "category": "Application",
+          "error_signature": "WORKFLOW_APPROVAL_FAILED",
+          "source": "INC4-2349-02",
+          "resolved_solution": "Re-assigned the approver via the task engine, restarted the workflow service, and verified transition to Released.",
+          "plm_module": "ENOVIA",
           "priority": "P2",
-          "error_signature": "WORKFLOW_APPROVAL_FAILED"
+          "doc_type": "historical_ticket"
         },
         "validated": true,
         "validation_reason": "metadata matched; semantic=65%; lexical=42%"
@@ -1117,15 +1120,15 @@
         "resolved_solution": null,
         "incident": "INC0012349",
         "metadata": {
+          "source": "sop.md",
+          "priority": "P2",
           "doc_title": "SOP - Workflow Approval Failed",
+          "plm_module": "ENOVIA",
           "doc_type": "sop",
           "error_signature": "WORKFLOW_APPROVAL_FAILED",
-          "priority": "P2",
-          "section": "Recurring Problem",
-          "category": "Application",
           "incident": "INC0012349",
-          "plm_module": "ENOVIA",
-          "source": "sop.md"
+          "category": "Application",
+          "section": "Recurring Problem"
         },
         "validated": true,
         "validation_reason": "metadata matched; semantic=61%; lexical=16%"
@@ -1140,14 +1143,14 @@
         "incident": "INC0012349",
         "metadata": {
           "section": "Symptom",
-          "source": "runbook.md",
-          "error_signature": "WORKFLOW_APPROVAL_FAILED",
-          "category": "Application",
-          "priority": "P2",
-          "doc_title": "Runbook - Workflow Approval Failed",
-          "plm_module": "ENOVIA",
           "incident": "INC0012349",
-          "doc_type": "runbook"
+          "plm_module": "ENOVIA",
+          "doc_type": "runbook",
+          "error_signature": "WORKFLOW_APPROVAL_FAILED",
+          "source": "runbook.md",
+          "category": "Application",
+          "doc_title": "Runbook - Workflow Approval Failed",
+          "priority": "P2"
         },
         "validated": true,
         "validation_reason": "metadata matched; semantic=61%; lexical=42%"
@@ -1161,15 +1164,15 @@
         "resolved_solution": null,
         "incident": "INC0012349",
         "metadata": {
-          "plm_module": "ENOVIA",
           "incident": "INC0012349",
-          "error_signature": "WORKFLOW_APPROVAL_FAILED",
-          "section": "Purpose",
-          "doc_type": "sop",
+          "priority": "P2",
           "doc_title": "SOP - Workflow Approval Failed",
           "category": "Application",
           "source": "sop.md",
-          "priority": "P2"
+          "plm_module": "ENOVIA",
+          "error_signature": "WORKFLOW_APPROVAL_FAILED",
+          "section": "Purpose",
+          "doc_type": "sop"
         },
         "validated": true,
         "validation_reason": "metadata matched; semantic=58%; lexical=32%"
@@ -1183,15 +1186,15 @@
         "resolved_solution": null,
         "incident": "INC0012349",
         "metadata": {
-          "doc_type": "runbook",
-          "error_signature": "WORKFLOW_APPROVAL_FAILED",
-          "source": "runbook.md",
-          "doc_title": "Runbook - Workflow Approval Failed",
-          "section": "Steps to Resolve",
-          "plm_module": "ENOVIA",
-          "priority": "P2",
           "incident": "INC0012349",
-          "category": "Application"
+          "section": "Steps to Resolve",
+          "doc_title": "Runbook - Workflow Approval Failed",
+          "category": "Application",
+          "source": "runbook.md",
+          "doc_type": "runbook",
+          "priority": "P2",
+          "plm_module": "ENOVIA",
+          "error_signature": "WORKFLOW_APPROVAL_FAILED"
         },
         "validated": true,
         "validation_reason": "metadata matched; semantic=50%; lexical=5%"
@@ -1205,15 +1208,15 @@
         "resolved_solution": null,
         "incident": "INC0012349",
         "metadata": {
-          "source": "runbook.md",
-          "priority": "P2",
-          "plm_module": "ENOVIA",
-          "doc_title": "Runbook - Workflow Approval Failed",
-          "doc_type": "runbook",
-          "incident": "INC0012349",
-          "error_signature": "WORKFLOW_APPROVAL_FAILED",
           "category": "Application",
-          "section": "Note"
+          "plm_module": "ENOVIA",
+          "source": "runbook.md",
+          "doc_title": "Runbook - Workflow Approval Failed",
+          "error_signature": "WORKFLOW_APPROVAL_FAILED",
+          "doc_type": "runbook",
+          "priority": "P2",
+          "section": "Note",
+          "incident": "INC0012349"
         },
         "validated": true,
         "validation_reason": "metadata matched; semantic=49%; lexical=16%"
@@ -1361,8 +1364,8 @@
       "status": "started",
       "message": "Commander MCP workflow started",
       "detail": "INC0012349",
-      "index": 25,
-      "ts": "2026-12-14T18:05:18.506533+00:00",
+      "index": 43,
+      "ts": "2026-12-15T18:42:19.251642+00:00",
       "duration_ms": null
     },
     {
@@ -1370,8 +1373,8 @@
       "status": "running",
       "message": "Incident fetched through MCP",
       "detail": "INC0012349",
-      "index": 26,
-      "ts": "2026-12-14T18:05:30.423024+00:00",
+      "index": 44,
+      "ts": "2026-12-15T18:42:25.018944+00:00",
       "duration_ms": null
     },
     {
@@ -1379,8 +1382,8 @@
       "status": "completed",
       "message": "Incident fetched through MCP",
       "detail": "INC0012349",
-      "index": 27,
-      "ts": "2026-12-14T18:05:30.423520+00:00",
+      "index": 45,
+      "ts": "2026-12-15T18:42:25.019220+00:00",
       "duration_ms": null
     },
     {
@@ -1388,8 +1391,8 @@
       "status": "started",
       "message": "Incident Analysis started",
       "detail": "INC0012349",
-      "index": 28,
-      "ts": "2026-12-14T18:05:30.424032+00:00",
+      "index": 46,
+      "ts": "2026-12-15T18:42:25.019434+00:00",
       "duration_ms": null
     },
     {
@@ -1397,8 +1400,8 @@
       "status": "running",
       "message": "Classifying incident",
       "detail": "INC0012349",
-      "index": 29,
-      "ts": "2026-12-14T18:05:30.424399+00:00",
+      "index": 47,
+      "ts": "2026-12-15T18:42:25.019590+00:00",
       "duration_ms": null
     },
     {
@@ -1406,26 +1409,26 @@
       "status": "completed",
       "message": "Classification complete",
       "detail": "P2 incident affecting ENOVIA (unknown). User-reported engineering change workflow approval fails to advance.. High impact - requires immediate investigation.",
-      "index": 30,
-      "ts": "2026-12-14T18:05:30.425011+00:00",
+      "index": 48,
+      "ts": "2026-12-15T18:42:25.020668+00:00",
       "duration_ms": null
     },
     {
       "agent": "Incident Analysis",
       "status": "completed",
       "message": "Incident Analysis completed",
-      "detail": "0.99 ms",
-      "index": 31,
-      "ts": "2026-12-14T18:05:30.425396+00:00",
-      "duration_ms": 0.99
+      "detail": "1.34 ms",
+      "index": 49,
+      "ts": "2026-12-15T18:42:25.020937+00:00",
+      "duration_ms": 1.34
     },
     {
       "agent": "Incident Analysis",
       "status": "running",
       "message": "Incident classified",
       "detail": "INC0012349",
-      "index": 32,
-      "ts": "2026-12-14T18:05:30.425976+00:00",
+      "index": 50,
+      "ts": "2026-12-15T18:42:25.021411+00:00",
       "duration_ms": null
     },
     {
@@ -1433,8 +1436,8 @@
       "status": "completed",
       "message": "Incident classified",
       "detail": "INC0012349",
-      "index": 33,
-      "ts": "2026-12-14T18:05:30.426208+00:00",
+      "index": 51,
+      "ts": "2026-12-15T18:42:25.021766+00:00",
       "duration_ms": null
     },
     {
@@ -1442,8 +1445,8 @@
       "status": "running",
       "message": "Agentic RAG completed in 1 attempt(s)",
       "detail": "INC0012349",
-      "index": 34,
-      "ts": "2026-12-14T18:05:30.426436+00:00",
+      "index": 52,
+      "ts": "2026-12-15T18:42:25.022224+00:00",
       "duration_ms": null
     },
     {
@@ -1451,8 +1454,8 @@
       "status": "completed",
       "message": "Agentic RAG completed in 1 attempt(s)",
       "detail": "INC0012349",
-      "index": 35,
-      "ts": "2026-12-14T18:05:30.426662+00:00",
+      "index": 53,
+      "ts": "2026-12-15T18:42:25.022515+00:00",
       "duration_ms": null
     },
     {
@@ -1460,8 +1463,8 @@
       "status": "started",
       "message": "Root Cause Analysis started",
       "detail": "INC0012349",
-      "index": 36,
-      "ts": "2026-12-14T18:05:30.426929+00:00",
+      "index": 54,
+      "ts": "2026-12-15T18:42:25.022813+00:00",
       "duration_ms": null
     },
     {
@@ -1469,8 +1472,8 @@
       "status": "running",
       "message": "Correlating log + knowledge evidence",
       "detail": "INC0012349",
-      "index": 37,
-      "ts": "2026-12-14T18:05:30.427204+00:00",
+      "index": 55,
+      "ts": "2026-12-15T18:42:25.023071+00:00",
       "duration_ms": null
     },
     {
@@ -1478,26 +1481,26 @@
       "status": "completed",
       "message": "Confidence 94%",
       "detail": "Workflow routing configuration missing for the approval node managed by WorkflowEngine.",
-      "index": 38,
-      "ts": "2026-12-14T18:05:30.427544+00:00",
+      "index": 56,
+      "ts": "2026-12-15T18:42:25.023476+00:00",
       "duration_ms": null
     },
     {
       "agent": "Root Cause Analysis",
       "status": "completed",
       "message": "Root Cause Analysis completed",
-      "detail": "0.98 ms",
-      "index": 39,
-      "ts": "2026-12-14T18:05:30.428189+00:00",
-      "duration_ms": 0.98
+      "detail": "0.8 ms",
+      "index": 57,
+      "ts": "2026-12-15T18:42:25.023876+00:00",
+      "duration_ms": 0.8
     },
     {
       "agent": "Root Cause Analysis",
       "status": "running",
       "message": "Workflow routing configuration missing for the approval node managed by WorkflowEngine.",
       "detail": "INC0012349",
-      "index": 40,
-      "ts": "2026-12-14T18:05:30.428504+00:00",
+      "index": 58,
+      "ts": "2026-12-15T18:42:25.024183+00:00",
       "duration_ms": null
     },
     {
@@ -1505,8 +1508,8 @@
       "status": "completed",
       "message": "Workflow routing configuration missing for the approval node managed by WorkflowEngine.",
       "detail": "INC0012349",
-      "index": 41,
-      "ts": "2026-12-14T18:05:30.428830+00:00",
+      "index": 59,
+      "ts": "2026-12-15T18:42:25.024565+00:00",
       "duration_ms": null
     },
     {
@@ -1514,8 +1517,8 @@
       "status": "started",
       "message": "Resolution Recommendation started",
       "detail": "INC0012349",
-      "index": 42,
-      "ts": "2026-12-14T18:05:30.429130+00:00",
+      "index": 60,
+      "ts": "2026-12-15T18:42:25.024811+00:00",
       "duration_ms": null
     },
     {
@@ -1523,8 +1526,8 @@
       "status": "running",
       "message": "Ranking remediation options",
       "detail": "INC0012349",
-      "index": 43,
-      "ts": "2026-12-14T18:05:30.429415+00:00",
+      "index": 61,
+      "ts": "2026-12-15T18:42:25.025049+00:00",
       "duration_ms": null
     },
     {
@@ -1532,26 +1535,26 @@
       "status": "completed",
       "message": "top: Verify workflow routing configuration for the node @95%",
       "detail": "Ranked fix list generated",
-      "index": 44,
-      "ts": "2026-12-14T18:05:30.429985+00:00",
+      "index": 62,
+      "ts": "2026-12-15T18:42:25.025383+00:00",
       "duration_ms": null
     },
     {
       "agent": "Resolution Recommendation",
       "status": "completed",
       "message": "Resolution Recommendation completed",
-      "detail": "1.01 ms",
-      "index": 45,
-      "ts": "2026-12-14T18:05:30.430423+00:00",
-      "duration_ms": 1.01
+      "detail": "0.67 ms",
+      "index": 63,
+      "ts": "2026-12-15T18:42:25.025719+00:00",
+      "duration_ms": 0.67
     },
     {
       "agent": "Resolution Recommendation",
       "status": "running",
       "message": "Ranked recommendations generated",
       "detail": "INC0012349",
-      "index": 46,
-      "ts": "2026-12-14T18:05:30.430882+00:00",
+      "index": 64,
+      "ts": "2026-12-15T18:42:25.025987+00:00",
       "duration_ms": null
     },
     {
@@ -1559,8 +1562,8 @@
       "status": "completed",
       "message": "Ranked recommendations generated",
       "detail": "INC0012349",
-      "index": 47,
-      "ts": "2026-12-14T18:05:30.431401+00:00",
+      "index": 65,
+      "ts": "2026-12-15T18:42:25.026371+00:00",
       "duration_ms": null
     },
     {
@@ -1568,8 +1571,8 @@
       "status": "running",
       "message": "Engineer approval required before mock remediation",
       "detail": "INC0012349",
-      "index": 48,
-      "ts": "2026-12-14T18:05:30.432125+00:00",
+      "index": 66,
+      "ts": "2026-12-15T18:42:25.026989+00:00",
       "duration_ms": null
     },
     {
@@ -1577,12 +1580,12 @@
       "status": "completed",
       "message": "Engineer approval required before mock remediation",
       "detail": "INC0012349",
-      "index": 49,
-      "ts": "2026-12-14T18:05:30.432618+00:00",
+      "index": 67,
+      "ts": "2026-12-15T18:42:25.027258+00:00",
       "duration_ms": null
     }
   ],
-  "duration_seconds": 17.528,
+  "duration_seconds": 9.935,
   "agent_state": "awaiting_approval",
   "approval_status": "awaiting_engineer_approval",
   "approval_decision": "",
@@ -1591,7 +1594,7 @@
     "selected_action": "Verify workflow routing configuration for the node",
     "engineer": "",
     "reason": "",
-    "timestamp": "2026-12-14T18:05:30.431767Z"
+    "timestamp": "2026-12-15T18:42:25.026619Z"
   },
   "remediation": null,
   "execution_history": [
@@ -1603,7 +1606,7 @@
       "error": "",
       "attempts": 1,
       "duration_ms": 0.0,
-      "timestamp": "2026-12-14T18:05:30.423004Z"
+      "timestamp": "2026-12-15T18:42:25.018932Z"
     },
     {
       "state": "analyzing",
@@ -1613,7 +1616,7 @@
       "error": "",
       "attempts": 1,
       "duration_ms": 0.0,
-      "timestamp": "2026-12-14T18:05:30.425962Z"
+      "timestamp": "2026-12-15T18:42:25.021402Z"
     },
     {
       "state": "retrieving",
@@ -1623,7 +1626,7 @@
       "error": "",
       "attempts": 1,
       "duration_ms": 0.0,
-      "timestamp": "2026-12-14T18:05:30.426425Z"
+      "timestamp": "2026-12-15T18:42:25.022211Z"
     },
     {
       "state": "root_cause",
@@ -1633,7 +1636,7 @@
       "error": "",
       "attempts": 1,
       "duration_ms": 0.0,
-      "timestamp": "2026-12-14T18:05:30.428494Z"
+      "timestamp": "2026-12-15T18:42:25.024174Z"
     },
     {
       "state": "resolution",
@@ -1643,7 +1646,7 @@
       "error": "",
       "attempts": 1,
       "duration_ms": 0.0,
-      "timestamp": "2026-12-14T18:05:30.430869Z"
+      "timestamp": "2026-12-15T18:42:25.025974Z"
     },
     {
       "state": "awaiting_approval",
@@ -1653,7 +1656,7 @@
       "error": "",
       "attempts": 1,
       "duration_ms": 0.0,
-      "timestamp": "2026-12-14T18:05:30.432115Z"
+      "timestamp": "2026-12-15T18:42:25.026978Z"
     }
   ],
   "mcp_statuses": [
@@ -1670,7 +1673,8 @@
         "update_incident_state"
       ],
       "error": "",
-      "updated_at": "2026-12-14T18:05:31.678633Z"
+      "updated_at": "2026-12-15T18:42:26.126599Z",
+      "last_successful_connection": "2026-12-15T18:42:26.126584Z"
     },
     {
       "name": "knowledge",
@@ -1683,7 +1687,8 @@
         "search_sops"
       ],
       "error": "",
-      "updated_at": "2026-12-14T18:05:32.739659Z"
+      "updated_at": "2026-12-15T18:42:27.236917Z",
+      "last_successful_connection": "2026-12-15T18:42:27.236901Z"
     },
     {
       "name": "plm_operations",
@@ -1697,7 +1702,8 @@
         "send_mock_teams_notification"
       ],
       "error": "",
-      "updated_at": "2026-12-14T18:05:35.284282Z"
+      "updated_at": "2026-12-15T18:42:28.442153Z",
+      "last_successful_connection": "2026-12-15T18:42:28.442143Z"
     }
   ],
   "mcp_history": [
@@ -1723,7 +1729,7 @@
         "assigned_to": "Unassigned",
         "caller": "Thomas.Edison",
         "created_at": "2026-08-05T10:00:00Z",
-        "updated_at": "2026-12-12T18:20:10.470515Z",
+        "updated_at": "2026-12-15T18:35:55.214687Z",
         "resolved_at": null,
         "work_notes": [],
         "ai_analysis": null,
@@ -1743,8 +1749,8 @@
         "escalation_reason": "Approval routing configuration change requires a workflow administrator."
       },
       "error": "",
-      "duration_ms": 12.67,
-      "timestamp": "2026-12-14T18:05:22.945760Z"
+      "duration_ms": 4.6,
+      "timestamp": "2026-12-15T18:42:22.832733Z"
     },
     {
       "server": "plm_operations",
@@ -1781,8 +1787,8 @@
         "summary": "Parsed 7 log lines from 'WorkflowEngine'. Detected 4 error(s) across 1 signature(s); dominant signature 'WORKFLOW_APPROVAL_FAILED' with 4 occurrence(s)."
       },
       "error": "",
-      "duration_ms": 6.59,
-      "timestamp": "2026-12-14T18:05:22.953155Z"
+      "duration_ms": 6.52,
+      "timestamp": "2026-12-15T18:42:22.840071Z"
     },
     {
       "server": "knowledge",
@@ -1809,122 +1815,122 @@
         {
           "text": "Historical incident INC4-2349-01: Workflow approval stalled at Reviewer node. Engineering change workflow failed to advance at the Reviewer approval node because the routing configuration for the node was missing. Root cause: Workflow routing configuration missing for the Reviewer approval node. Resolution: Verified the routing config, added the missing transition rule, restarted the workflow engine, and retried the task.",
           "metadata": {
-            "priority": "P2",
-            "doc_title": "Workflow approval stalled at Reviewer node",
-            "error_signature": "WORKFLOW_APPROVAL_FAILED",
-            "source": "INC4-2349-01",
-            "section": "Workflow approval stalled at Reviewer node",
-            "resolved_solution": "Verified the routing config, added the missing transition rule, restarted the workflow engine, and retried the task.",
-            "category": "Application",
             "doc_type": "historical_ticket",
-            "plm_module": "ENOVIA",
-            "incident": "INC0012349"
+            "section": "Workflow approval stalled at Reviewer node",
+            "doc_title": "Workflow approval stalled at Reviewer node",
+            "resolved_solution": "Verified the routing config, added the missing transition rule, restarted the workflow engine, and retried the task.",
+            "incident": "INC0012349",
+            "priority": "P2",
+            "error_signature": "WORKFLOW_APPROVAL_FAILED",
+            "category": "Application",
+            "source": "INC4-2349-01",
+            "plm_module": "ENOVIA"
           },
           "similarity": 0.773
         },
         {
           "text": "1. Verify the approval routing configuration for the Reviewer node:\n   `mql set context ENOVIA ...` then `mql env` / inspect the route with `mql list route *`.\n2. Audit the node definition with `mql print state ...` to confirm the Reviewer node has a valid routing action and condition.\n3. Review node transitions in the workflow definition file for missing routing rules.\n4. Restart the workflow engine service:\n   `systemctl restart enovia-workflow-engine` (Linux) or `Restart-Service ENOVIAWorkflowEngine` (Wi",
           "metadata": {
+            "source": "runbook.md",
+            "section": "Steps to Resolve",
             "plm_module": "ENOVIA",
             "incident": "INC0012349",
-            "priority": "P2",
             "doc_title": "Runbook - Workflow Approval Failed",
-            "category": "Application",
             "error_signature": "WORKFLOW_APPROVAL_FAILED",
-            "doc_type": "runbook",
-            "section": "Steps to Resolve",
-            "source": "runbook.md"
+            "category": "Application",
+            "priority": "P2",
+            "doc_type": "runbook"
           },
           "similarity": 0.751
         },
         {
           "text": "- ENOVIA Workflow Engine Service\n- Approval node routing configuration\n- Reviewer approver role assignments\n- Engineering change record / change order object",
           "metadata": {
-            "priority": "P2",
             "section": "Affected Components",
-            "plm_module": "ENOVIA",
-            "category": "Application",
             "doc_type": "runbook",
             "incident": "INC0012349",
             "source": "runbook.md",
-            "error_signature": "WORKFLOW_APPROVAL_FAILED",
-            "doc_title": "Runbook - Workflow Approval Failed"
+            "plm_module": "ENOVIA",
+            "priority": "P2",
+            "doc_title": "Runbook - Workflow Approval Failed",
+            "category": "Application",
+            "error_signature": "WORKFLOW_APPROVAL_FAILED"
           },
           "similarity": 0.689
         },
         {
           "text": "1. Confirm the affected change order and capture the stuck task/transition in the log.\n2. Inspect the Reviewer node routing configuration; check for a missing or mis-mapped transition.\n3. Apply or correct the routing rule in workflow configuration.\n4. Restart the workflow engine service to reload routing definitions.\n5. Re-assign the approver and re-trigger the task.\n6. Verify the change order advances to the next state and log the outcome.",
           "metadata": {
-            "source": "sop.md",
+            "category": "Application",
+            "incident": "INC0012349",
             "section": "Procedure",
             "doc_title": "SOP - Workflow Approval Failed",
-            "incident": "INC0012349",
             "error_signature": "WORKFLOW_APPROVAL_FAILED",
+            "priority": "P2",
+            "source": "sop.md",
             "doc_type": "sop",
-            "category": "Application",
-            "plm_module": "ENOVIA",
-            "priority": "P2"
+            "plm_module": "ENOVIA"
           },
           "similarity": 0.681
         },
         {
           "text": "- If the node still will not route after config verification and service restart, escalate to the ENOVIA Workflow Platform team.\n- Provide the change order id, affected node name, and recent workflow engine logs.",
           "metadata": {
-            "category": "Application",
-            "doc_type": "runbook",
-            "plm_module": "ENOVIA",
-            "priority": "P2",
-            "source": "runbook.md",
-            "section": "Escalation",
-            "error_signature": "WORKFLOW_APPROVAL_FAILED",
             "incident": "INC0012349",
-            "doc_title": "Runbook - Workflow Approval Failed"
+            "doc_type": "runbook",
+            "section": "Escalation",
+            "plm_module": "ENOVIA",
+            "error_signature": "WORKFLOW_APPROVAL_FAILED",
+            "source": "runbook.md",
+            "doc_title": "Runbook - Workflow Approval Failed",
+            "priority": "P2",
+            "category": "Application"
           },
           "similarity": 0.681
         },
         {
           "text": "**Hannah:** Rising. The Reviewer node on change order ECO-7741 won't advance. Anybody seen that this week?\n**Dmitri:** I'm on it. Checked the routing config for that node — the transition to the next state is missing, the rule is empty.\n**Chloe:** That matches. No routing action set means the engine can't pick the next approver. Recommend restart the workflow engine service after we patch the rule.\n**Hannah:** Dmitri, did you re-assign the approver? The current assignee is also on PTO.\n**Dmitri:** Done. Re-",
           "metadata": {
-            "source": "teams.md",
             "section": "Incident Chat - Workflow Approval Failed (INC0012349)",
-            "doc_title": "Incident Chat - Workflow Approval Failed (INC0012349)",
-            "category": "Application",
-            "error_signature": "WORKFLOW_APPROVAL_FAILED",
             "doc_type": "teams_history",
+            "source": "teams.md",
+            "category": "Application",
+            "incident": "INC0012349",
             "priority": "P2",
             "plm_module": "ENOVIA",
-            "incident": "INC0012349"
+            "error_signature": "WORKFLOW_APPROVAL_FAILED",
+            "doc_title": "Incident Chat - Workflow Approval Failed (INC0012349)"
           },
           "similarity": 0.655
         },
         {
           "text": "Historical incident INC4-2349-02: Stuck approval after approver reassignment. Approval task remained stuck after the original approver was unavailable; re-assignment and retry were handled after config correction. Root cause: Workflow routing configuration missing for the Reviewer approval node. Resolution: Re-assigned the approver via the task engine, restarted the workflow service, and verified transition to Released.",
           "metadata": {
-            "doc_type": "historical_ticket",
             "incident": "INC0012349",
-            "category": "Application",
-            "source": "INC4-2349-02",
             "doc_title": "Stuck approval after approver reassignment",
-            "plm_module": "ENOVIA",
-            "resolved_solution": "Re-assigned the approver via the task engine, restarted the workflow service, and verified transition to Released.",
             "section": "Stuck approval after approver reassignment",
+            "category": "Application",
+            "error_signature": "WORKFLOW_APPROVAL_FAILED",
+            "source": "INC4-2349-02",
+            "resolved_solution": "Re-assigned the approver via the task engine, restarted the workflow service, and verified transition to Released.",
+            "plm_module": "ENOVIA",
             "priority": "P2",
-            "error_signature": "WORKFLOW_APPROVAL_FAILED"
+            "doc_type": "historical_ticket"
           },
           "similarity": 0.653
         },
         {
           "text": "If approvals repeatedly stall at the same node, the routing config is likely incomplete. Add a permanent validation step to the workflow deployment checklist and notify the config team.",
           "metadata": {
+            "source": "sop.md",
+            "priority": "P2",
             "doc_title": "SOP - Workflow Approval Failed",
+            "plm_module": "ENOVIA",
             "doc_type": "sop",
             "error_signature": "WORKFLOW_APPROVAL_FAILED",
-            "priority": "P2",
-            "section": "Recurring Problem",
-            "category": "Application",
             "incident": "INC0012349",
-            "plm_module": "ENOVIA",
-            "source": "sop.md"
+            "category": "Application",
+            "section": "Recurring Problem"
           },
           "similarity": 0.613
         },
@@ -1932,66 +1938,66 @@
           "text": "- Engineering change workflow approval fails to advance past the Reviewer node.\n- Tasks remain stuck in \"Pending Approval\" and no transition occurs.\n- Users report the change order cannot progress to the next lifecycle state.",
           "metadata": {
             "section": "Symptom",
-            "source": "runbook.md",
-            "error_signature": "WORKFLOW_APPROVAL_FAILED",
-            "category": "Application",
-            "priority": "P2",
-            "doc_title": "Runbook - Workflow Approval Failed",
-            "plm_module": "ENOVIA",
             "incident": "INC0012349",
-            "doc_type": "runbook"
+            "plm_module": "ENOVIA",
+            "doc_type": "runbook",
+            "error_signature": "WORKFLOW_APPROVAL_FAILED",
+            "source": "runbook.md",
+            "category": "Application",
+            "doc_title": "Runbook - Workflow Approval Failed",
+            "priority": "P2"
           },
           "similarity": 0.613
         },
         {
           "text": "Restore normal advancement of engineering change workflow approvals that stall at the Reviewer approval node.",
           "metadata": {
-            "plm_module": "ENOVIA",
             "incident": "INC0012349",
-            "error_signature": "WORKFLOW_APPROVAL_FAILED",
-            "section": "Purpose",
-            "doc_type": "sop",
+            "priority": "P2",
             "doc_title": "SOP - Workflow Approval Failed",
             "category": "Application",
             "source": "sop.md",
-            "priority": "P2"
+            "plm_module": "ENOVIA",
+            "error_signature": "WORKFLOW_APPROVAL_FAILED",
+            "section": "Purpose",
+            "doc_type": "sop"
           },
           "similarity": 0.578
         },
         {
           "text": "ow-engine` (Linux) or `Restart-Service ENOVIAWorkflowEngine` (Windows).\n5. Re-assign the approver via `mql reassign task <taskid> --to <user>`.\n6. Retry the task immediately following re-assignment.",
           "metadata": {
-            "doc_type": "runbook",
-            "error_signature": "WORKFLOW_APPROVAL_FAILED",
-            "source": "runbook.md",
-            "doc_title": "Runbook - Workflow Approval Failed",
-            "section": "Steps to Resolve",
-            "plm_module": "ENOVIA",
-            "priority": "P2",
             "incident": "INC0012349",
-            "category": "Application"
+            "section": "Steps to Resolve",
+            "doc_title": "Runbook - Workflow Approval Failed",
+            "category": "Application",
+            "source": "runbook.md",
+            "doc_type": "runbook",
+            "priority": "P2",
+            "plm_module": "ENOVIA",
+            "error_signature": "WORKFLOW_APPROVAL_FAILED"
           },
           "similarity": 0.504
         },
         {
           "text": "Do not force-advance the task manually; this hides the config gap and can corrupt the audit trail. Always fix the routing configuration before re-assigning.",
           "metadata": {
-            "source": "runbook.md",
-            "priority": "P2",
-            "plm_module": "ENOVIA",
-            "doc_title": "Runbook - Workflow Approval Failed",
-            "doc_type": "runbook",
-            "incident": "INC0012349",
-            "error_signature": "WORKFLOW_APPROVAL_FAILED",
             "category": "Application",
-            "section": "Note"
+            "plm_module": "ENOVIA",
+            "source": "runbook.md",
+            "doc_title": "Runbook - Workflow Approval Failed",
+            "error_signature": "WORKFLOW_APPROVAL_FAILED",
+            "doc_type": "runbook",
+            "priority": "P2",
+            "section": "Note",
+            "incident": "INC0012349"
           },
           "similarity": 0.494
         }
       ],
       "error": "",
-      "duration_ms": 6371.77,
-      "timestamp": "2026-12-14T18:05:29.329113Z"
+      "duration_ms": 1336.65,
+      "timestamp": "2026-12-15T18:42:24.181666Z"
     },
     {
       "server": "servicenow",
@@ -2012,7 +2018,7 @@
           "assigned_to": "Unassigned",
           "caller": "Thomas.Edison",
           "created_at": "2026-08-05T10:00:00Z",
-          "updated_at": "2026-12-12T18:20:10.470515Z",
+          "updated_at": "2026-12-15T18:35:55.214687Z",
           "resolved_at": null,
           "work_notes": [],
           "ai_analysis": null,
@@ -2033,7 +2039,7 @@
                 "assigned_to": "Unassigned",
                 "caller": "Thomas.Edison",
                 "created_at": "2026-08-05T10:00:00Z",
-                "updated_at": "2026-12-12T18:20:10.470515Z",
+                "updated_at": "2026-12-15T18:35:55.214687Z",
                 "resolved_at": null,
                 "work_notes": [],
                 "ai_analysis": null,
@@ -2043,7 +2049,7 @@
                   "selected_action": "Verify workflow routing configuration for the node",
                   "engineer": "",
                   "reason": "",
-                  "timestamp": "2026-12-14T18:05:30.431767Z"
+                  "timestamp": "2026-12-15T18:42:25.026619Z"
                 },
                 "remediation": null,
                 "lifecycle_status": "awaiting_approval",
@@ -2108,16 +2114,16 @@
                     "resolved_solution": "Verified the routing config, added the missing transition rule, restarted the workflow engine, and retried the task.",
                     "incident": "INC0012349",
                     "metadata": {
-                      "priority": "P2",
-                      "doc_title": "Workflow approval stalled at Reviewer node",
-                      "error_signature": "WORKFLOW_APPROVAL_FAILED",
-                      "source": "INC4-2349-01",
-                      "section": "Workflow approval stalled at Reviewer node",
-                      "resolved_solution": "Verified the routing config, added the missing transition rule, restarted the workflow engine, and retried the task.",
-                      "category": "Application",
                       "doc_type": "historical_ticket",
-                      "plm_module": "ENOVIA",
-                      "incident": "INC0012349"
+                      "section": "Workflow approval stalled at Reviewer node",
+                      "doc_title": "Workflow approval stalled at Reviewer node",
+                      "resolved_solution": "Verified the routing config, added the missing transition rule, restarted the workflow engine, and retried the task.",
+                      "incident": "INC0012349",
+                      "priority": "P2",
+                      "error_signature": "WORKFLOW_APPROVAL_FAILED",
+                      "category": "Application",
+                      "source": "INC4-2349-01",
+                      "plm_module": "ENOVIA"
                     },
                     "validated": true,
                     "validation_reason": "metadata matched; semantic=77%; lexical=58%"
@@ -2131,15 +2137,15 @@
                     "resolved_solution": null,
                     "incident": "INC0012349",
                     "metadata": {
+                      "source": "runbook.md",
+                      "section": "Steps to Resolve",
                       "plm_module": "ENOVIA",
                       "incident": "INC0012349",
-                      "priority": "P2",
                       "doc_title": "Runbook - Workflow Approval Failed",
-                      "category": "Application",
                       "error_signature": "WORKFLOW_APPROVAL_FAILED",
-                      "doc_type": "runbook",
-                      "section": "Steps to Resolve",
-                      "source": "runbook.md"
+                      "category": "Application",
+                      "priority": "P2",
+                      "doc_type": "runbook"
                     },
                     "validated": true,
                     "validation_reason": "metadata matched; semantic=75%; lexical=47%"
@@ -2153,15 +2159,15 @@
                     "resolved_solution": null,
                     "incident": "INC0012349",
                     "metadata": {
-                      "priority": "P2",
                       "section": "Affected Components",
-                      "plm_module": "ENOVIA",
-                      "category": "Application",
                       "doc_type": "runbook",
                       "incident": "INC0012349",
                       "source": "runbook.md",
-                      "error_signature": "WORKFLOW_APPROVAL_FAILED",
-                      "doc_title": "Runbook - Workflow Approval Failed"
+                      "plm_module": "ENOVIA",
+                      "priority": "P2",
+                      "doc_title": "Runbook - Workflow Approval Failed",
+                      "category": "Application",
+                      "error_signature": "WORKFLOW_APPROVAL_FAILED"
                     },
                     "validated": true,
                     "validation_reason": "metadata matched; semantic=69%; lexical=53%"
@@ -2175,15 +2181,15 @@
                     "resolved_solution": null,
                     "incident": "INC0012349",
                     "metadata": {
-                      "source": "sop.md",
+                      "category": "Application",
+                      "incident": "INC0012349",
                       "section": "Procedure",
                       "doc_title": "SOP - Workflow Approval Failed",
-                      "incident": "INC0012349",
                       "error_signature": "WORKFLOW_APPROVAL_FAILED",
+                      "priority": "P2",
+                      "source": "sop.md",
                       "doc_type": "sop",
-                      "category": "Application",
-                      "plm_module": "ENOVIA",
-                      "priority": "P2"
+                      "plm_module": "ENOVIA"
                     },
                     "validated": true,
                     "validation_reason": "metadata matched; semantic=68%; lexical=42%"
@@ -2197,15 +2203,15 @@
                     "resolved_solution": null,
                     "incident": "INC0012349",
                     "metadata": {
-                      "category": "Application",
-                      "doc_type": "runbook",
-                      "plm_module": "ENOVIA",
-                      "priority": "P2",
-                      "source": "runbook.md",
-                      "section": "Escalation",
-                      "error_signature": "WORKFLOW_APPROVAL_FAILED",
                       "incident": "INC0012349",
-                      "doc_title": "Runbook - Workflow Approval Failed"
+                      "doc_type": "runbook",
+                      "section": "Escalation",
+                      "plm_module": "ENOVIA",
+                      "error_signature": "WORKFLOW_APPROVAL_FAILED",
+                      "source": "runbook.md",
+                      "doc_title": "Runbook - Workflow Approval Failed",
+                      "priority": "P2",
+                      "category": "Application"
                     },
                     "validated": true,
                     "validation_reason": "metadata matched; semantic=68%; lexical=21%"
@@ -2219,15 +2225,15 @@
                     "resolved_solution": null,
                     "incident": "INC0012349",
                     "metadata": {
-                      "source": "teams.md",
                       "section": "Incident Chat - Workflow Approval Failed (INC0012349)",
-                      "doc_title": "Incident Chat - Workflow Approval Failed (INC0012349)",
-                      "category": "Application",
-                      "error_signature": "WORKFLOW_APPROVAL_FAILED",
                       "doc_type": "teams_history",
+                      "source": "teams.md",
+                      "category": "Application",
+                      "incident": "INC0012349",
                       "priority": "P2",
                       "plm_module": "ENOVIA",
-                      "incident": "INC0012349"
+                      "error_signature": "WORKFLOW_APPROVAL_FAILED",
+                      "doc_title": "Incident Chat - Workflow Approval Failed (INC0012349)"
                     },
                     "validated": true,
                     "validation_reason": "metadata matched; semantic=66%; lexical=47%"
@@ -2241,16 +2247,16 @@
                     "resolved_solution": "Re-assigned the approver via the task engine, restarted the workflow service, and verified transition to Released.",
                     "incident": "INC0012349",
                     "metadata": {
-                      "doc_type": "historical_ticket",
                       "incident": "INC0012349",
-                      "category": "Application",
-                      "source": "INC4-2349-02",
                       "doc_title": "Stuck approval after approver reassignment",
-                      "plm_module": "ENOVIA",
-                      "resolved_solution": "Re-assigned the approver via the task engine, restarted the workflow service, and verified transition to Released.",
                       "section": "Stuck approval after approver reassignment",
+                      "category": "Application",
+                      "error_signature": "WORKFLOW_APPROVAL_FAILED",
+                      "source": "INC4-2349-02",
+                      "resolved_solution": "Re-assigned the approver via the task engine, restarted the workflow service, and verified transition to Released.",
+                      "plm_module": "ENOVIA",
                       "priority": "P2",
-                      "error_signature": "WORKFLOW_APPROVAL_FAILED"
+                      "doc_type": "historical_ticket"
                     },
                     "validated": true,
                     "validation_reason": "metadata matched; semantic=65%; lexical=42%"
@@ -2264,15 +2270,15 @@
                     "resolved_solution": null,
                     "incident": "INC0012349",
                     "metadata": {
+                      "source": "sop.md",
+                      "priority": "P2",
                       "doc_title": "SOP - Workflow Approval Failed",
+                      "plm_module": "ENOVIA",
                       "doc_type": "sop",
                       "error_signature": "WORKFLOW_APPROVAL_FAILED",
-                      "priority": "P2",
-                      "section": "Recurring Problem",
-                      "category": "Application",
                       "incident": "INC0012349",
-                      "plm_module": "ENOVIA",
-                      "source": "sop.md"
+                      "category": "Application",
+                      "section": "Recurring Problem"
                     },
                     "validated": true,
                     "validation_reason": "metadata matched; semantic=61%; lexical=16%"
@@ -2287,14 +2293,14 @@
                     "incident": "INC0012349",
                     "metadata": {
                       "section": "Symptom",
-                      "source": "runbook.md",
-                      "error_signature": "WORKFLOW_APPROVAL_FAILED",
-                      "category": "Application",
-                      "priority": "P2",
-                      "doc_title": "Runbook - Workflow Approval Failed",
-                      "plm_module": "ENOVIA",
                       "incident": "INC0012349",
-                      "doc_type": "runbook"
+                      "plm_module": "ENOVIA",
+                      "doc_type": "runbook",
+                      "error_signature": "WORKFLOW_APPROVAL_FAILED",
+                      "source": "runbook.md",
+                      "category": "Application",
+                      "doc_title": "Runbook - Workflow Approval Failed",
+                      "priority": "P2"
                     },
                     "validated": true,
                     "validation_reason": "metadata matched; semantic=61%; lexical=42%"
@@ -2308,15 +2314,15 @@
                     "resolved_solution": null,
                     "incident": "INC0012349",
                     "metadata": {
-                      "plm_module": "ENOVIA",
                       "incident": "INC0012349",
-                      "error_signature": "WORKFLOW_APPROVAL_FAILED",
-                      "section": "Purpose",
-                      "doc_type": "sop",
+                      "priority": "P2",
                       "doc_title": "SOP - Workflow Approval Failed",
                       "category": "Application",
                       "source": "sop.md",
-                      "priority": "P2"
+                      "plm_module": "ENOVIA",
+                      "error_signature": "WORKFLOW_APPROVAL_FAILED",
+                      "section": "Purpose",
+                      "doc_type": "sop"
                     },
                     "validated": true,
                     "validation_reason": "metadata matched; semantic=58%; lexical=32%"
@@ -2330,15 +2336,15 @@
                     "resolved_solution": null,
                     "incident": "INC0012349",
                     "metadata": {
-                      "doc_type": "runbook",
-                      "error_signature": "WORKFLOW_APPROVAL_FAILED",
-                      "source": "runbook.md",
-                      "doc_title": "Runbook - Workflow Approval Failed",
-                      "section": "Steps to Resolve",
-                      "plm_module": "ENOVIA",
-                      "priority": "P2",
                       "incident": "INC0012349",
-                      "category": "Application"
+                      "section": "Steps to Resolve",
+                      "doc_title": "Runbook - Workflow Approval Failed",
+                      "category": "Application",
+                      "source": "runbook.md",
+                      "doc_type": "runbook",
+                      "priority": "P2",
+                      "plm_module": "ENOVIA",
+                      "error_signature": "WORKFLOW_APPROVAL_FAILED"
                     },
                     "validated": true,
                     "validation_reason": "metadata matched; semantic=50%; lexical=5%"
@@ -2352,15 +2358,15 @@
                     "resolved_solution": null,
                     "incident": "INC0012349",
                     "metadata": {
-                      "source": "runbook.md",
-                      "priority": "P2",
-                      "plm_module": "ENOVIA",
-                      "doc_title": "Runbook - Workflow Approval Failed",
-                      "doc_type": "runbook",
-                      "incident": "INC0012349",
-                      "error_signature": "WORKFLOW_APPROVAL_FAILED",
                       "category": "Application",
-                      "section": "Note"
+                      "plm_module": "ENOVIA",
+                      "source": "runbook.md",
+                      "doc_title": "Runbook - Workflow Approval Failed",
+                      "error_signature": "WORKFLOW_APPROVAL_FAILED",
+                      "doc_type": "runbook",
+                      "priority": "P2",
+                      "section": "Note",
+                      "incident": "INC0012349"
                     },
                     "validated": true,
                     "validation_reason": "metadata matched; semantic=49%; lexical=16%"
@@ -2494,7 +2500,7 @@
                 "selected_action": "Verify workflow routing configuration for the node",
                 "engineer": "",
                 "reason": "",
-                "timestamp": "2026-12-14T18:05:30.431767Z"
+                "timestamp": "2026-12-15T18:42:25.026619Z"
               },
               "remediation": null,
               "execution_history": [
@@ -2506,7 +2512,7 @@
                   "error": "",
                   "attempts": 1,
                   "duration_ms": 0.0,
-                  "timestamp": "2026-12-14T18:05:30.423004Z"
+                  "timestamp": "2026-12-15T18:42:25.018932Z"
                 },
                 {
                   "state": "analyzing",
@@ -2516,7 +2522,7 @@
                   "error": "",
                   "attempts": 1,
                   "duration_ms": 0.0,
-                  "timestamp": "2026-12-14T18:05:30.425962Z"
+                  "timestamp": "2026-12-15T18:42:25.021402Z"
                 },
                 {
                   "state": "retrieving",
@@ -2526,7 +2532,7 @@
                   "error": "",
                   "attempts": 1,
                   "duration_ms": 0.0,
-                  "timestamp": "2026-12-14T18:05:30.426425Z"
+                  "timestamp": "2026-12-15T18:42:25.022211Z"
                 },
                 {
                   "state": "root_cause",
@@ -2536,7 +2542,7 @@
                   "error": "",
                   "attempts": 1,
                   "duration_ms": 0.0,
-                  "timestamp": "2026-12-14T18:05:30.428494Z"
+                  "timestamp": "2026-12-15T18:42:25.024174Z"
                 },
                 {
                   "state": "resolution",
@@ -2546,7 +2552,7 @@
                   "error": "",
                   "attempts": 1,
                   "duration_ms": 0.0,
-                  "timestamp": "2026-12-14T18:05:30.430869Z"
+                  "timestamp": "2026-12-15T18:42:25.025974Z"
                 }
               ],
               "mcp_statuses": [
@@ -2563,7 +2569,8 @@
                     "update_incident_state"
                   ],
                   "error": "",
-                  "updated_at": "2026-12-14T18:05:19.573947Z"
+                  "updated_at": "2026-12-15T18:42:20.535288Z",
+                  "last_successful_connection": "2026-12-15T18:42:20.535275Z"
                 },
                 {
                   "name": "knowledge",
@@ -2576,7 +2583,8 @@
                     "search_sops"
                   ],
                   "error": "",
-                  "updated_at": "2026-12-14T18:05:20.461289Z"
+                  "updated_at": "2026-12-15T18:42:21.587737Z",
+                  "last_successful_connection": "2026-12-15T18:42:21.587726Z"
                 },
                 {
                   "name": "plm_operations",
@@ -2590,7 +2598,8 @@
                     "send_mock_teams_notification"
                   ],
                   "error": "",
-                  "updated_at": "2026-12-14T18:05:22.932075Z"
+                  "updated_at": "2026-12-15T18:42:22.827168Z",
+                  "last_successful_connection": "2026-12-15T18:42:22.827157Z"
                 }
               ],
               "mcp_history": [
@@ -2616,7 +2625,7 @@
                     "assigned_to": "Unassigned",
                     "caller": "Thomas.Edison",
                     "created_at": "2026-08-05T10:00:00Z",
-                    "updated_at": "2026-12-12T18:20:10.470515Z",
+                    "updated_at": "2026-12-15T18:35:55.214687Z",
                     "resolved_at": null,
                     "work_notes": [],
                     "ai_analysis": null,
@@ -2636,8 +2645,8 @@
                     "escalation_reason": "Approval routing configuration change requires a workflow administrator."
                   },
                   "error": "",
-                  "duration_ms": 12.67,
-                  "timestamp": "2026-12-14T18:05:22.945760Z"
+                  "duration_ms": 4.6,
+                  "timestamp": "2026-12-15T18:42:22.832733Z"
                 },
                 {
                   "server": "plm_operations",
@@ -2674,8 +2683,8 @@
                     "summary": "Parsed 7 log lines from 'WorkflowEngine'. Detected 4 error(s) across 1 signature(s); dominant signature 'WORKFLOW_APPROVAL_FAILED' with 4 occurrence(s)."
                   },
                   "error": "",
-                  "duration_ms": 6.59,
-                  "timestamp": "2026-12-14T18:05:22.953155Z"
+                  "duration_ms": 6.52,
+                  "timestamp": "2026-12-15T18:42:22.840071Z"
                 },
                 {
                   "server": "knowledge",
@@ -2702,122 +2711,122 @@
                     {
                       "text": "Historical incident INC4-2349-01: Workflow approval stalled at Reviewer node. Engineering change workflow failed to advance at the Reviewer approval node because the routing configuration for the node was missing. Root cause: Workflow routing configuration missing for the Reviewer approval node. Resolution: Verified the routing config, added the missing transition rule, restarted the workflow engine, and retried the task.",
                       "metadata": {
-                        "priority": "P2",
-                        "doc_title": "Workflow approval stalled at Reviewer node",
-                        "error_signature": "WORKFLOW_APPROVAL_FAILED",
-                        "source": "INC4-2349-01",
-                        "section": "Workflow approval stalled at Reviewer node",
-                        "resolved_solution": "Verified the routing config, added the missing transition rule, restarted the workflow engine, and retried the task.",
-                        "category": "Application",
                         "doc_type": "historical_ticket",
-                        "plm_module": "ENOVIA",
-                        "incident": "INC0012349"
+                        "section": "Workflow approval stalled at Reviewer node",
+                        "doc_title": "Workflow approval stalled at Reviewer node",
+                        "resolved_solution": "Verified the routing config, added the missing transition rule, restarted the workflow engine, and retried the task.",
+                        "incident": "INC0012349",
+                        "priority": "P2",
+                        "error_signature": "WORKFLOW_APPROVAL_FAILED",
+                        "category": "Application",
+                        "source": "INC4-2349-01",
+                        "plm_module": "ENOVIA"
                       },
                       "similarity": 0.773
                     },
                     {
                       "text": "1. Verify the approval routing configuration for the Reviewer node:\n   `mql set context ENOVIA ...` then `mql env` / inspect the route with `mql list route *`.\n2. Audit the node definition with `mql print state ...` to confirm the Reviewer node has a valid routing action and condition.\n3. Review node transitions in the workflow definition file for missing routing rules.\n4. Restart the workflow engine service:\n   `systemctl restart enovia-workflow-engine` (Linux) or `Restart-Service ENOVIAWorkflowEngine` (Wi",
                       "metadata": {
+                        "source": "runbook.md",
+                        "section": "Steps to Resolve",
                         "plm_module": "ENOVIA",
                         "incident": "INC0012349",
-                        "priority": "P2",
                         "doc_title": "Runbook - Workflow Approval Failed",
-                        "category": "Application",
                         "error_signature": "WORKFLOW_APPROVAL_FAILED",
-                        "doc_type": "runbook",
-                        "section": "Steps to Resolve",
-                        "source": "runbook.md"
+                        "category": "Application",
+                        "priority": "P2",
+                        "doc_type": "runbook"
                       },
                       "similarity": 0.751
                     },
                     {
                       "text": "- ENOVIA Workflow Engine Service\n- Approval node routing configuration\n- Reviewer approver role assignments\n- Engineering change record / change order object",
                       "metadata": {
-                        "priority": "P2",
                         "section": "Affected Components",
-                        "plm_module": "ENOVIA",
-                        "category": "Application",
                         "doc_type": "runbook",
                         "incident": "INC0012349",
                         "source": "runbook.md",
-                        "error_signature": "WORKFLOW_APPROVAL_FAILED",
-                        "doc_title": "Runbook - Workflow Approval Failed"
+                        "plm_module": "ENOVIA",
+                        "priority": "P2",
+                        "doc_title": "Runbook - Workflow Approval Failed",
+                        "category": "Application",
+                        "error_signature": "WORKFLOW_APPROVAL_FAILED"
                       },
                       "similarity": 0.689
                     },
                     {
                       "text": "1. Confirm the affected change order and capture the stuck task/transition in the log.\n2. Inspect the Reviewer node routing configuration; check for a missing or mis-mapped transition.\n3. Apply or correct the routing rule in workflow configuration.\n4. Restart the workflow engine service to reload routing definitions.\n5. Re-assign the approver and re-trigger the task.\n6. Verify the change order advances to the next state and log the outcome.",
                       "metadata": {
-                        "source": "sop.md",
+                        "category": "Application",
+                        "incident": "INC0012349",
                         "section": "Procedure",
                         "doc_title": "SOP - Workflow Approval Failed",
-                        "incident": "INC0012349",
                         "error_signature": "WORKFLOW_APPROVAL_FAILED",
+                        "priority": "P2",
+                        "source": "sop.md",
                         "doc_type": "sop",
-                        "category": "Application",
-                        "plm_module": "ENOVIA",
-                        "priority": "P2"
+                        "plm_module": "ENOVIA"
                       },
                       "similarity": 0.681
                     },
                     {
                       "text": "- If the node still will not route after config verification and service restart, escalate to the ENOVIA Workflow Platform team.\n- Provide the change order id, affected node name, and recent workflow engine logs.",
                       "metadata": {
-                        "category": "Application",
-                        "doc_type": "runbook",
-                        "plm_module": "ENOVIA",
-                        "priority": "P2",
-                        "source": "runbook.md",
-                        "section": "Escalation",
-                        "error_signature": "WORKFLOW_APPROVAL_FAILED",
                         "incident": "INC0012349",
-                        "doc_title": "Runbook - Workflow Approval Failed"
+                        "doc_type": "runbook",
+                        "section": "Escalation",
+                        "plm_module": "ENOVIA",
+                        "error_signature": "WORKFLOW_APPROVAL_FAILED",
+                        "source": "runbook.md",
+                        "doc_title": "Runbook - Workflow Approval Failed",
+                        "priority": "P2",
+                        "category": "Application"
                       },
                       "similarity": 0.681
                     },
                     {
                       "text": "**Hannah:** Rising. The Reviewer node on change order ECO-7741 won't advance. Anybody seen that this week?\n**Dmitri:** I'm on it. Checked the routing config for that node — the transition to the next state is missing, the rule is empty.\n**Chloe:** That matches. No routing action set means the engine can't pick the next approver. Recommend restart the workflow engine service after we patch the rule.\n**Hannah:** Dmitri, did you re-assign the approver? The current assignee is also on PTO.\n**Dmitri:** Done. Re-",
                       "metadata": {
-                        "source": "teams.md",
                         "section": "Incident Chat - Workflow Approval Failed (INC0012349)",
-                        "doc_title": "Incident Chat - Workflow Approval Failed (INC0012349)",
-                        "category": "Application",
-                        "error_signature": "WORKFLOW_APPROVAL_FAILED",
                         "doc_type": "teams_history",
+                        "source": "teams.md",
+                        "category": "Application",
+                        "incident": "INC0012349",
                         "priority": "P2",
                         "plm_module": "ENOVIA",
-                        "incident": "INC0012349"
+                        "error_signature": "WORKFLOW_APPROVAL_FAILED",
+                        "doc_title": "Incident Chat - Workflow Approval Failed (INC0012349)"
                       },
                       "similarity": 0.655
                     },
                     {
                       "text": "Historical incident INC4-2349-02: Stuck approval after approver reassignment. Approval task remained stuck after the original approver was unavailable; re-assignment and retry were handled after config correction. Root cause: Workflow routing configuration missing for the Reviewer approval node. Resolution: Re-assigned the approver via the task engine, restarted the workflow service, and verified transition to Released.",
                       "metadata": {
-                        "doc_type": "historical_ticket",
                         "incident": "INC0012349",
-                        "category": "Application",
-                        "source": "INC4-2349-02",
                         "doc_title": "Stuck approval after approver reassignment",
-                        "plm_module": "ENOVIA",
-                        "resolved_solution": "Re-assigned the approver via the task engine, restarted the workflow service, and verified transition to Released.",
                         "section": "Stuck approval after approver reassignment",
+                        "category": "Application",
+                        "error_signature": "WORKFLOW_APPROVAL_FAILED",
+                        "source": "INC4-2349-02",
+                        "resolved_solution": "Re-assigned the approver via the task engine, restarted the workflow service, and verified transition to Released.",
+                        "plm_module": "ENOVIA",
                         "priority": "P2",
-                        "error_signature": "WORKFLOW_APPROVAL_FAILED"
+                        "doc_type": "historical_ticket"
                       },
                       "similarity": 0.653
                     },
                     {
                       "text": "If approvals repeatedly stall at the same node, the routing config is likely incomplete. Add a permanent validation step to the workflow deployment checklist and notify the config team.",
                       "metadata": {
+                        "source": "sop.md",
+                        "priority": "P2",
                         "doc_title": "SOP - Workflow Approval Failed",
+                        "plm_module": "ENOVIA",
                         "doc_type": "sop",
                         "error_signature": "WORKFLOW_APPROVAL_FAILED",
-                        "priority": "P2",
-                        "section": "Recurring Problem",
-                        "category": "Application",
                         "incident": "INC0012349",
-                        "plm_module": "ENOVIA",
-                        "source": "sop.md"
+                        "category": "Application",
+                        "section": "Recurring Problem"
                       },
                       "similarity": 0.613
                     },
@@ -2825,66 +2834,66 @@
                       "text": "- Engineering change workflow approval fails to advance past the Reviewer node.\n- Tasks remain stuck in \"Pending Approval\" and no transition occurs.\n- Users report the change order cannot progress to the next lifecycle state.",
                       "metadata": {
                         "section": "Symptom",
-                        "source": "runbook.md",
-                        "error_signature": "WORKFLOW_APPROVAL_FAILED",
-                        "category": "Application",
-                        "priority": "P2",
-                        "doc_title": "Runbook - Workflow Approval Failed",
-                        "plm_module": "ENOVIA",
                         "incident": "INC0012349",
-                        "doc_type": "runbook"
+                        "plm_module": "ENOVIA",
+                        "doc_type": "runbook",
+                        "error_signature": "WORKFLOW_APPROVAL_FAILED",
+                        "source": "runbook.md",
+                        "category": "Application",
+                        "doc_title": "Runbook - Workflow Approval Failed",
+                        "priority": "P2"
                       },
                       "similarity": 0.613
                     },
                     {
                       "text": "Restore normal advancement of engineering change workflow approvals that stall at the Reviewer approval node.",
                       "metadata": {
-                        "plm_module": "ENOVIA",
                         "incident": "INC0012349",
-                        "error_signature": "WORKFLOW_APPROVAL_FAILED",
-                        "section": "Purpose",
-                        "doc_type": "sop",
+                        "priority": "P2",
                         "doc_title": "SOP - Workflow Approval Failed",
                         "category": "Application",
                         "source": "sop.md",
-                        "priority": "P2"
+                        "plm_module": "ENOVIA",
+                        "error_signature": "WORKFLOW_APPROVAL_FAILED",
+                        "section": "Purpose",
+                        "doc_type": "sop"
                       },
                       "similarity": 0.578
                     },
                     {
                       "text": "ow-engine` (Linux) or `Restart-Service ENOVIAWorkflowEngine` (Windows).\n5. Re-assign the approver via `mql reassign task <taskid> --to <user>`.\n6. Retry the task immediately following re-assignment.",
                       "metadata": {
-                        "doc_type": "runbook",
-                        "error_signature": "WORKFLOW_APPROVAL_FAILED",
-                        "source": "runbook.md",
-                        "doc_title": "Runbook - Workflow Approval Failed",
-                        "section": "Steps to Resolve",
-                        "plm_module": "ENOVIA",
-                        "priority": "P2",
                         "incident": "INC0012349",
-                        "category": "Application"
+                        "section": "Steps to Resolve",
+                        "doc_title": "Runbook - Workflow Approval Failed",
+                        "category": "Application",
+                        "source": "runbook.md",
+                        "doc_type": "runbook",
+                        "priority": "P2",
+                        "plm_module": "ENOVIA",
+                        "error_signature": "WORKFLOW_APPROVAL_FAILED"
                       },
                       "similarity": 0.504
                     },
                     {
                       "text": "Do not force-advance the task manually; this hides the config gap and can corrupt the audit trail. Always fix the routing configuration before re-assigning.",
                       "metadata": {
-                        "source": "runbook.md",
-                        "priority": "P2",
-                        "plm_module": "ENOVIA",
-                        "doc_title": "Runbook - Workflow Approval Failed",
-                        "doc_type": "runbook",
-                        "incident": "INC0012349",
-                        "error_signature": "WORKFLOW_APPROVAL_FAILED",
                         "category": "Application",
-                        "section": "Note"
+                        "plm_module": "ENOVIA",
+                        "source": "runbook.md",
+                        "doc_title": "Runbook - Workflow Approval Failed",
+                        "error_signature": "WORKFLOW_APPROVAL_FAILED",
+                        "doc_type": "runbook",
+                        "priority": "P2",
+                        "section": "Note",
+                        "incident": "INC0012349"
                       },
                       "similarity": 0.494
                     }
                   ],
                   "error": "",
-                  "duration_ms": 6371.77,
-                  "timestamp": "2026-12-14T18:05:29.329113Z"
+                  "duration_ms": 1336.65,
+                  "timestamp": "2026-12-15T18:42:24.181666Z"
                 }
               ]
             }
@@ -2894,7 +2903,7 @@
             "selected_action": "Verify workflow routing configuration for the node",
             "engineer": "",
             "reason": "",
-            "timestamp": "2026-12-14T18:05:30.431767Z"
+            "timestamp": "2026-12-15T18:42:25.026619Z"
           },
           "remediation": null,
           "lifecycle_status": "awaiting_approval",
@@ -2926,7 +2935,7 @@
         "assigned_to": "Unassigned",
         "caller": "Thomas.Edison",
         "created_at": "2026-08-05T10:00:00Z",
-        "updated_at": "2026-12-14T18:05:35.289377Z",
+        "updated_at": "2026-12-15T18:42:28.456107Z",
         "resolved_at": null,
         "work_notes": [],
         "ai_analysis": null,
@@ -2947,7 +2956,7 @@
               "assigned_to": "Unassigned",
               "caller": "Thomas.Edison",
               "created_at": "2026-08-05T10:00:00Z",
-              "updated_at": "2026-12-12T18:20:10.470515Z",
+              "updated_at": "2026-12-15T18:35:55.214687Z",
               "resolved_at": null,
               "work_notes": [],
               "ai_analysis": null,
@@ -2957,7 +2966,7 @@
                 "selected_action": "Verify workflow routing configuration for the node",
                 "engineer": "",
                 "reason": "",
-                "timestamp": "2026-12-14T18:05:30.431767Z"
+                "timestamp": "2026-12-15T18:42:25.026619Z"
               },
               "remediation": null,
               "lifecycle_status": "awaiting_approval",
@@ -3022,16 +3031,16 @@
                   "resolved_solution": "Verified the routing config, added the missing transition rule, restarted the workflow engine, and retried the task.",
                   "incident": "INC0012349",
                   "metadata": {
-                    "priority": "P2",
-                    "doc_title": "Workflow approval stalled at Reviewer node",
-                    "error_signature": "WORKFLOW_APPROVAL_FAILED",
-                    "source": "INC4-2349-01",
-                    "section": "Workflow approval stalled at Reviewer node",
-                    "resolved_solution": "Verified the routing config, added the missing transition rule, restarted the workflow engine, and retried the task.",
-                    "category": "Application",
                     "doc_type": "historical_ticket",
-                    "plm_module": "ENOVIA",
-                    "incident": "INC0012349"
+                    "section": "Workflow approval stalled at Reviewer node",
+                    "doc_title": "Workflow approval stalled at Reviewer node",
+                    "resolved_solution": "Verified the routing config, added the missing transition rule, restarted the workflow engine, and retried the task.",
+                    "incident": "INC0012349",
+                    "priority": "P2",
+                    "error_signature": "WORKFLOW_APPROVAL_FAILED",
+                    "category": "Application",
+                    "source": "INC4-2349-01",
+                    "plm_module": "ENOVIA"
                   },
                   "validated": true,
                   "validation_reason": "metadata matched; semantic=77%; lexical=58%"
@@ -3045,15 +3054,15 @@
                   "resolved_solution": null,
                   "incident": "INC0012349",
                   "metadata": {
+                    "source": "runbook.md",
+                    "section": "Steps to Resolve",
                     "plm_module": "ENOVIA",
                     "incident": "INC0012349",
-                    "priority": "P2",
                     "doc_title": "Runbook - Workflow Approval Failed",
-                    "category": "Application",
                     "error_signature": "WORKFLOW_APPROVAL_FAILED",
-                    "doc_type": "runbook",
-                    "section": "Steps to Resolve",
-                    "source": "runbook.md"
+                    "category": "Application",
+                    "priority": "P2",
+                    "doc_type": "runbook"
                   },
                   "validated": true,
                   "validation_reason": "metadata matched; semantic=75%; lexical=47%"
@@ -3067,15 +3076,15 @@
                   "resolved_solution": null,
                   "incident": "INC0012349",
                   "metadata": {
-                    "priority": "P2",
                     "section": "Affected Components",
-                    "plm_module": "ENOVIA",
-                    "category": "Application",
                     "doc_type": "runbook",
                     "incident": "INC0012349",
                     "source": "runbook.md",
-                    "error_signature": "WORKFLOW_APPROVAL_FAILED",
-                    "doc_title": "Runbook - Workflow Approval Failed"
+                    "plm_module": "ENOVIA",
+                    "priority": "P2",
+                    "doc_title": "Runbook - Workflow Approval Failed",
+                    "category": "Application",
+                    "error_signature": "WORKFLOW_APPROVAL_FAILED"
                   },
                   "validated": true,
                   "validation_reason": "metadata matched; semantic=69%; lexical=53%"
@@ -3089,15 +3098,15 @@
                   "resolved_solution": null,
                   "incident": "INC0012349",
                   "metadata": {
-                    "source": "sop.md",
+                    "category": "Application",
+                    "incident": "INC0012349",
                     "section": "Procedure",
                     "doc_title": "SOP - Workflow Approval Failed",
-                    "incident": "INC0012349",
                     "error_signature": "WORKFLOW_APPROVAL_FAILED",
+                    "priority": "P2",
+                    "source": "sop.md",
                     "doc_type": "sop",
-                    "category": "Application",
-                    "plm_module": "ENOVIA",
-                    "priority": "P2"
+                    "plm_module": "ENOVIA"
                   },
                   "validated": true,
                   "validation_reason": "metadata matched; semantic=68%; lexical=42%"
@@ -3111,15 +3120,15 @@
                   "resolved_solution": null,
                   "incident": "INC0012349",
                   "metadata": {
-                    "category": "Application",
-                    "doc_type": "runbook",
-                    "plm_module": "ENOVIA",
-                    "priority": "P2",
-                    "source": "runbook.md",
-                    "section": "Escalation",
-                    "error_signature": "WORKFLOW_APPROVAL_FAILED",
                     "incident": "INC0012349",
-                    "doc_title": "Runbook - Workflow Approval Failed"
+                    "doc_type": "runbook",
+                    "section": "Escalation",
+                    "plm_module": "ENOVIA",
+                    "error_signature": "WORKFLOW_APPROVAL_FAILED",
+                    "source": "runbook.md",
+                    "doc_title": "Runbook - Workflow Approval Failed",
+                    "priority": "P2",
+                    "category": "Application"
                   },
                   "validated": true,
                   "validation_reason": "metadata matched; semantic=68%; lexical=21%"
@@ -3133,15 +3142,15 @@
                   "resolved_solution": null,
                   "incident": "INC0012349",
                   "metadata": {
-                    "source": "teams.md",
                     "section": "Incident Chat - Workflow Approval Failed (INC0012349)",
-                    "doc_title": "Incident Chat - Workflow Approval Failed (INC0012349)",
-                    "category": "Application",
-                    "error_signature": "WORKFLOW_APPROVAL_FAILED",
                     "doc_type": "teams_history",
+                    "source": "teams.md",
+                    "category": "Application",
+                    "incident": "INC0012349",
                     "priority": "P2",
                     "plm_module": "ENOVIA",
-                    "incident": "INC0012349"
+                    "error_signature": "WORKFLOW_APPROVAL_FAILED",
+                    "doc_title": "Incident Chat - Workflow Approval Failed (INC0012349)"
                   },
                   "validated": true,
                   "validation_reason": "metadata matched; semantic=66%; lexical=47%"
@@ -3155,16 +3164,16 @@
                   "resolved_solution": "Re-assigned the approver via the task engine, restarted the workflow service, and verified transition to Released.",
                   "incident": "INC0012349",
                   "metadata": {
-                    "doc_type": "historical_ticket",
                     "incident": "INC0012349",
-                    "category": "Application",
-                    "source": "INC4-2349-02",
                     "doc_title": "Stuck approval after approver reassignment",
-                    "plm_module": "ENOVIA",
-                    "resolved_solution": "Re-assigned the approver via the task engine, restarted the workflow service, and verified transition to Released.",
                     "section": "Stuck approval after approver reassignment",
+                    "category": "Application",
+                    "error_signature": "WORKFLOW_APPROVAL_FAILED",
+                    "source": "INC4-2349-02",
+                    "resolved_solution": "Re-assigned the approver via the task engine, restarted the workflow service, and verified transition to Released.",
+                    "plm_module": "ENOVIA",
                     "priority": "P2",
-                    "error_signature": "WORKFLOW_APPROVAL_FAILED"
+                    "doc_type": "historical_ticket"
                   },
                   "validated": true,
                   "validation_reason": "metadata matched; semantic=65%; lexical=42%"
@@ -3178,15 +3187,15 @@
                   "resolved_solution": null,
                   "incident": "INC0012349",
                   "metadata": {
+                    "source": "sop.md",
+                    "priority": "P2",
                     "doc_title": "SOP - Workflow Approval Failed",
+                    "plm_module": "ENOVIA",
                     "doc_type": "sop",
                     "error_signature": "WORKFLOW_APPROVAL_FAILED",
-                    "priority": "P2",
-                    "section": "Recurring Problem",
-                    "category": "Application",
                     "incident": "INC0012349",
-                    "plm_module": "ENOVIA",
-                    "source": "sop.md"
+                    "category": "Application",
+                    "section": "Recurring Problem"
                   },
                   "validated": true,
                   "validation_reason": "metadata matched; semantic=61%; lexical=16%"
@@ -3201,14 +3210,14 @@
                   "incident": "INC0012349",
                   "metadata": {
                     "section": "Symptom",
-                    "source": "runbook.md",
-                    "error_signature": "WORKFLOW_APPROVAL_FAILED",
-                    "category": "Application",
-                    "priority": "P2",
-                    "doc_title": "Runbook - Workflow Approval Failed",
-                    "plm_module": "ENOVIA",
                     "incident": "INC0012349",
-                    "doc_type": "runbook"
+                    "plm_module": "ENOVIA",
+                    "doc_type": "runbook",
+                    "error_signature": "WORKFLOW_APPROVAL_FAILED",
+                    "source": "runbook.md",
+                    "category": "Application",
+                    "doc_title": "Runbook - Workflow Approval Failed",
+                    "priority": "P2"
                   },
                   "validated": true,
                   "validation_reason": "metadata matched; semantic=61%; lexical=42%"
@@ -3222,15 +3231,15 @@
                   "resolved_solution": null,
                   "incident": "INC0012349",
                   "metadata": {
-                    "plm_module": "ENOVIA",
                     "incident": "INC0012349",
-                    "error_signature": "WORKFLOW_APPROVAL_FAILED",
-                    "section": "Purpose",
-                    "doc_type": "sop",
+                    "priority": "P2",
                     "doc_title": "SOP - Workflow Approval Failed",
                     "category": "Application",
                     "source": "sop.md",
-                    "priority": "P2"
+                    "plm_module": "ENOVIA",
+                    "error_signature": "WORKFLOW_APPROVAL_FAILED",
+                    "section": "Purpose",
+                    "doc_type": "sop"
                   },
                   "validated": true,
                   "validation_reason": "metadata matched; semantic=58%; lexical=32%"
@@ -3244,15 +3253,15 @@
                   "resolved_solution": null,
                   "incident": "INC0012349",
                   "metadata": {
-                    "doc_type": "runbook",
-                    "error_signature": "WORKFLOW_APPROVAL_FAILED",
-                    "source": "runbook.md",
-                    "doc_title": "Runbook - Workflow Approval Failed",
-                    "section": "Steps to Resolve",
-                    "plm_module": "ENOVIA",
-                    "priority": "P2",
                     "incident": "INC0012349",
-                    "category": "Application"
+                    "section": "Steps to Resolve",
+                    "doc_title": "Runbook - Workflow Approval Failed",
+                    "category": "Application",
+                    "source": "runbook.md",
+                    "doc_type": "runbook",
+                    "priority": "P2",
+                    "plm_module": "ENOVIA",
+                    "error_signature": "WORKFLOW_APPROVAL_FAILED"
                   },
                   "validated": true,
                   "validation_reason": "metadata matched; semantic=50%; lexical=5%"
@@ -3266,15 +3275,15 @@
                   "resolved_solution": null,
                   "incident": "INC0012349",
                   "metadata": {
-                    "source": "runbook.md",
-                    "priority": "P2",
-                    "plm_module": "ENOVIA",
-                    "doc_title": "Runbook - Workflow Approval Failed",
-                    "doc_type": "runbook",
-                    "incident": "INC0012349",
-                    "error_signature": "WORKFLOW_APPROVAL_FAILED",
                     "category": "Application",
-                    "section": "Note"
+                    "plm_module": "ENOVIA",
+                    "source": "runbook.md",
+                    "doc_title": "Runbook - Workflow Approval Failed",
+                    "error_signature": "WORKFLOW_APPROVAL_FAILED",
+                    "doc_type": "runbook",
+                    "priority": "P2",
+                    "section": "Note",
+                    "incident": "INC0012349"
                   },
                   "validated": true,
                   "validation_reason": "metadata matched; semantic=49%; lexical=16%"
@@ -3408,7 +3417,7 @@
               "selected_action": "Verify workflow routing configuration for the node",
               "engineer": "",
               "reason": "",
-              "timestamp": "2026-12-14T18:05:30.431767Z"
+              "timestamp": "2026-12-15T18:42:25.026619Z"
             },
             "remediation": null,
             "execution_history": [
@@ -3420,7 +3429,7 @@
                 "error": "",
                 "attempts": 1,
                 "duration_ms": 0.0,
-                "timestamp": "2026-12-14T18:05:30.423004Z"
+                "timestamp": "2026-12-15T18:42:25.018932Z"
               },
               {
                 "state": "analyzing",
@@ -3430,7 +3439,7 @@
                 "error": "",
                 "attempts": 1,
                 "duration_ms": 0.0,
-                "timestamp": "2026-12-14T18:05:30.425962Z"
+                "timestamp": "2026-12-15T18:42:25.021402Z"
               },
               {
                 "state": "retrieving",
@@ -3440,7 +3449,7 @@
                 "error": "",
                 "attempts": 1,
                 "duration_ms": 0.0,
-                "timestamp": "2026-12-14T18:05:30.426425Z"
+                "timestamp": "2026-12-15T18:42:25.022211Z"
               },
               {
                 "state": "root_cause",
@@ -3450,7 +3459,7 @@
                 "error": "",
                 "attempts": 1,
                 "duration_ms": 0.0,
-                "timestamp": "2026-12-14T18:05:30.428494Z"
+                "timestamp": "2026-12-15T18:42:25.024174Z"
               },
               {
                 "state": "resolution",
@@ -3460,7 +3469,7 @@
                 "error": "",
                 "attempts": 1,
                 "duration_ms": 0.0,
-                "timestamp": "2026-12-14T18:05:30.430869Z"
+                "timestamp": "2026-12-15T18:42:25.025974Z"
               }
             ],
             "mcp_statuses": [
@@ -3477,7 +3486,8 @@
                   "update_incident_state"
                 ],
                 "error": "",
-                "updated_at": "2026-12-14T18:05:19.573947Z"
+                "updated_at": "2026-12-15T18:42:20.535288Z",
+                "last_successful_connection": "2026-12-15T18:42:20.535275Z"
               },
               {
                 "name": "knowledge",
@@ -3490,7 +3500,8 @@
                   "search_sops"
                 ],
                 "error": "",
-                "updated_at": "2026-12-14T18:05:20.461289Z"
+                "updated_at": "2026-12-15T18:42:21.587737Z",
+                "last_successful_connection": "2026-12-15T18:42:21.587726Z"
               },
               {
                 "name": "plm_operations",
@@ -3504,7 +3515,8 @@
                   "send_mock_teams_notification"
                 ],
                 "error": "",
-                "updated_at": "2026-12-14T18:05:22.932075Z"
+                "updated_at": "2026-12-15T18:42:22.827168Z",
+                "last_successful_connection": "2026-12-15T18:42:22.827157Z"
               }
             ],
             "mcp_history": [
@@ -3530,7 +3542,7 @@
                   "assigned_to": "Unassigned",
                   "caller": "Thomas.Edison",
                   "created_at": "2026-08-05T10:00:00Z",
-                  "updated_at": "2026-12-12T18:20:10.470515Z",
+                  "updated_at": "2026-12-15T18:35:55.214687Z",
                   "resolved_at": null,
                   "work_notes": [],
                   "ai_analysis": null,
@@ -3550,8 +3562,8 @@
                   "escalation_reason": "Approval routing configuration change requires a workflow administrator."
                 },
                 "error": "",
-                "duration_ms": 12.67,
-                "timestamp": "2026-12-14T18:05:22.945760Z"
+                "duration_ms": 4.6,
+                "timestamp": "2026-12-15T18:42:22.832733Z"
               },
               {
                 "server": "plm_operations",
@@ -3588,8 +3600,8 @@
                   "summary": "Parsed 7 log lines from 'WorkflowEngine'. Detected 4 error(s) across 1 signature(s); dominant signature 'WORKFLOW_APPROVAL_FAILED' with 4 occurrence(s)."
                 },
                 "error": "",
-                "duration_ms": 6.59,
-                "timestamp": "2026-12-14T18:05:22.953155Z"
+                "duration_ms": 6.52,
+                "timestamp": "2026-12-15T18:42:22.840071Z"
               },
               {
                 "server": "knowledge",
@@ -3616,122 +3628,122 @@
                   {
                     "text": "Historical incident INC4-2349-01: Workflow approval stalled at Reviewer node. Engineering change workflow failed to advance at the Reviewer approval node because the routing configuration for the node was missing. Root cause: Workflow routing configuration missing for the Reviewer approval node. Resolution: Verified the routing config, added the missing transition rule, restarted the workflow engine, and retried the task.",
                     "metadata": {
-                      "priority": "P2",
-                      "doc_title": "Workflow approval stalled at Reviewer node",
-                      "error_signature": "WORKFLOW_APPROVAL_FAILED",
-                      "source": "INC4-2349-01",
-                      "section": "Workflow approval stalled at Reviewer node",
-                      "resolved_solution": "Verified the routing config, added the missing transition rule, restarted the workflow engine, and retried the task.",
-                      "category": "Application",
                       "doc_type": "historical_ticket",
-                      "plm_module": "ENOVIA",
-                      "incident": "INC0012349"
+                      "section": "Workflow approval stalled at Reviewer node",
+                      "doc_title": "Workflow approval stalled at Reviewer node",
+                      "resolved_solution": "Verified the routing config, added the missing transition rule, restarted the workflow engine, and retried the task.",
+                      "incident": "INC0012349",
+                      "priority": "P2",
+                      "error_signature": "WORKFLOW_APPROVAL_FAILED",
+                      "category": "Application",
+                      "source": "INC4-2349-01",
+                      "plm_module": "ENOVIA"
                     },
                     "similarity": 0.773
                   },
                   {
                     "text": "1. Verify the approval routing configuration for the Reviewer node:\n   `mql set context ENOVIA ...` then `mql env` / inspect the route with `mql list route *`.\n2. Audit the node definition with `mql print state ...` to confirm the Reviewer node has a valid routing action and condition.\n3. Review node transitions in the workflow definition file for missing routing rules.\n4. Restart the workflow engine service:\n   `systemctl restart enovia-workflow-engine` (Linux) or `Restart-Service ENOVIAWorkflowEngine` (Wi",
                     "metadata": {
+                      "source": "runbook.md",
+                      "section": "Steps to Resolve",
                       "plm_module": "ENOVIA",
                       "incident": "INC0012349",
-                      "priority": "P2",
                       "doc_title": "Runbook - Workflow Approval Failed",
-                      "category": "Application",
                       "error_signature": "WORKFLOW_APPROVAL_FAILED",
-                      "doc_type": "runbook",
-                      "section": "Steps to Resolve",
-                      "source": "runbook.md"
+                      "category": "Application",
+                      "priority": "P2",
+                      "doc_type": "runbook"
                     },
                     "similarity": 0.751
                   },
                   {
                     "text": "- ENOVIA Workflow Engine Service\n- Approval node routing configuration\n- Reviewer approver role assignments\n- Engineering change record / change order object",
                     "metadata": {
-                      "priority": "P2",
                       "section": "Affected Components",
-                      "plm_module": "ENOVIA",
-                      "category": "Application",
                       "doc_type": "runbook",
                       "incident": "INC0012349",
                       "source": "runbook.md",
-                      "error_signature": "WORKFLOW_APPROVAL_FAILED",
-                      "doc_title": "Runbook - Workflow Approval Failed"
+                      "plm_module": "ENOVIA",
+                      "priority": "P2",
+                      "doc_title": "Runbook - Workflow Approval Failed",
+                      "category": "Application",
+                      "error_signature": "WORKFLOW_APPROVAL_FAILED"
                     },
                     "similarity": 0.689
                   },
                   {
                     "text": "1. Confirm the affected change order and capture the stuck task/transition in the log.\n2. Inspect the Reviewer node routing configuration; check for a missing or mis-mapped transition.\n3. Apply or correct the routing rule in workflow configuration.\n4. Restart the workflow engine service to reload routing definitions.\n5. Re-assign the approver and re-trigger the task.\n6. Verify the change order advances to the next state and log the outcome.",
                     "metadata": {
-                      "source": "sop.md",
+                      "category": "Application",
+                      "incident": "INC0012349",
                       "section": "Procedure",
                       "doc_title": "SOP - Workflow Approval Failed",
-                      "incident": "INC0012349",
                       "error_signature": "WORKFLOW_APPROVAL_FAILED",
+                      "priority": "P2",
+                      "source": "sop.md",
                       "doc_type": "sop",
-                      "category": "Application",
-                      "plm_module": "ENOVIA",
-                      "priority": "P2"
+                      "plm_module": "ENOVIA"
                     },
                     "similarity": 0.681
                   },
                   {
                     "text": "- If the node still will not route after config verification and service restart, escalate to the ENOVIA Workflow Platform team.\n- Provide the change order id, affected node name, and recent workflow engine logs.",
                     "metadata": {
-                      "category": "Application",
-                      "doc_type": "runbook",
-                      "plm_module": "ENOVIA",
-                      "priority": "P2",
-                      "source": "runbook.md",
-                      "section": "Escalation",
-                      "error_signature": "WORKFLOW_APPROVAL_FAILED",
                       "incident": "INC0012349",
-                      "doc_title": "Runbook - Workflow Approval Failed"
+                      "doc_type": "runbook",
+                      "section": "Escalation",
+                      "plm_module": "ENOVIA",
+                      "error_signature": "WORKFLOW_APPROVAL_FAILED",
+                      "source": "runbook.md",
+                      "doc_title": "Runbook - Workflow Approval Failed",
+                      "priority": "P2",
+                      "category": "Application"
                     },
                     "similarity": 0.681
                   },
                   {
                     "text": "**Hannah:** Rising. The Reviewer node on change order ECO-7741 won't advance. Anybody seen that this week?\n**Dmitri:** I'm on it. Checked the routing config for that node — the transition to the next state is missing, the rule is empty.\n**Chloe:** That matches. No routing action set means the engine can't pick the next approver. Recommend restart the workflow engine service after we patch the rule.\n**Hannah:** Dmitri, did you re-assign the approver? The current assignee is also on PTO.\n**Dmitri:** Done. Re-",
                     "metadata": {
-                      "source": "teams.md",
                       "section": "Incident Chat - Workflow Approval Failed (INC0012349)",
-                      "doc_title": "Incident Chat - Workflow Approval Failed (INC0012349)",
-                      "category": "Application",
-                      "error_signature": "WORKFLOW_APPROVAL_FAILED",
                       "doc_type": "teams_history",
+                      "source": "teams.md",
+                      "category": "Application",
+                      "incident": "INC0012349",
                       "priority": "P2",
                       "plm_module": "ENOVIA",
-                      "incident": "INC0012349"
+                      "error_signature": "WORKFLOW_APPROVAL_FAILED",
+                      "doc_title": "Incident Chat - Workflow Approval Failed (INC0012349)"
                     },
                     "similarity": 0.655
                   },
                   {
                     "text": "Historical incident INC4-2349-02: Stuck approval after approver reassignment. Approval task remained stuck after the original approver was unavailable; re-assignment and retry were handled after config correction. Root cause: Workflow routing configuration missing for the Reviewer approval node. Resolution: Re-assigned the approver via the task engine, restarted the workflow service, and verified transition to Released.",
                     "metadata": {
-                      "doc_type": "historical_ticket",
                       "incident": "INC0012349",
-                      "category": "Application",
-                      "source": "INC4-2349-02",
                       "doc_title": "Stuck approval after approver reassignment",
-                      "plm_module": "ENOVIA",
-                      "resolved_solution": "Re-assigned the approver via the task engine, restarted the workflow service, and verified transition to Released.",
                       "section": "Stuck approval after approver reassignment",
+                      "category": "Application",
+                      "error_signature": "WORKFLOW_APPROVAL_FAILED",
+                      "source": "INC4-2349-02",
+                      "resolved_solution": "Re-assigned the approver via the task engine, restarted the workflow service, and verified transition to Released.",
+                      "plm_module": "ENOVIA",
                       "priority": "P2",
-                      "error_signature": "WORKFLOW_APPROVAL_FAILED"
+                      "doc_type": "historical_ticket"
                     },
                     "similarity": 0.653
                   },
                   {
                     "text": "If approvals repeatedly stall at the same node, the routing config is likely incomplete. Add a permanent validation step to the workflow deployment checklist and notify the config team.",
                     "metadata": {
+                      "source": "sop.md",
+                      "priority": "P2",
                       "doc_title": "SOP - Workflow Approval Failed",
+                      "plm_module": "ENOVIA",
                       "doc_type": "sop",
                       "error_signature": "WORKFLOW_APPROVAL_FAILED",
-                      "priority": "P2",
-                      "section": "Recurring Problem",
-                      "category": "Application",
                       "incident": "INC0012349",
-                      "plm_module": "ENOVIA",
-                      "source": "sop.md"
+                      "category": "Application",
+                      "section": "Recurring Problem"
                     },
                     "similarity": 0.613
                   },
@@ -3739,66 +3751,66 @@
                     "text": "- Engineering change workflow approval fails to advance past the Reviewer node.\n- Tasks remain stuck in \"Pending Approval\" and no transition occurs.\n- Users report the change order cannot progress to the next lifecycle state.",
                     "metadata": {
                       "section": "Symptom",
-                      "source": "runbook.md",
-                      "error_signature": "WORKFLOW_APPROVAL_FAILED",
-                      "category": "Application",
-                      "priority": "P2",
-                      "doc_title": "Runbook - Workflow Approval Failed",
-                      "plm_module": "ENOVIA",
                       "incident": "INC0012349",
-                      "doc_type": "runbook"
+                      "plm_module": "ENOVIA",
+                      "doc_type": "runbook",
+                      "error_signature": "WORKFLOW_APPROVAL_FAILED",
+                      "source": "runbook.md",
+                      "category": "Application",
+                      "doc_title": "Runbook - Workflow Approval Failed",
+                      "priority": "P2"
                     },
                     "similarity": 0.613
                   },
                   {
                     "text": "Restore normal advancement of engineering change workflow approvals that stall at the Reviewer approval node.",
                     "metadata": {
-                      "plm_module": "ENOVIA",
                       "incident": "INC0012349",
-                      "error_signature": "WORKFLOW_APPROVAL_FAILED",
-                      "section": "Purpose",
-                      "doc_type": "sop",
+                      "priority": "P2",
                       "doc_title": "SOP - Workflow Approval Failed",
                       "category": "Application",
                       "source": "sop.md",
-                      "priority": "P2"
+                      "plm_module": "ENOVIA",
+                      "error_signature": "WORKFLOW_APPROVAL_FAILED",
+                      "section": "Purpose",
+                      "doc_type": "sop"
                     },
                     "similarity": 0.578
                   },
                   {
                     "text": "ow-engine` (Linux) or `Restart-Service ENOVIAWorkflowEngine` (Windows).\n5. Re-assign the approver via `mql reassign task <taskid> --to <user>`.\n6. Retry the task immediately following re-assignment.",
                     "metadata": {
-                      "doc_type": "runbook",
-                      "error_signature": "WORKFLOW_APPROVAL_FAILED",
-                      "source": "runbook.md",
-                      "doc_title": "Runbook - Workflow Approval Failed",
-                      "section": "Steps to Resolve",
-                      "plm_module": "ENOVIA",
-                      "priority": "P2",
                       "incident": "INC0012349",
-                      "category": "Application"
+                      "section": "Steps to Resolve",
+                      "doc_title": "Runbook - Workflow Approval Failed",
+                      "category": "Application",
+                      "source": "runbook.md",
+                      "doc_type": "runbook",
+                      "priority": "P2",
+                      "plm_module": "ENOVIA",
+                      "error_signature": "WORKFLOW_APPROVAL_FAILED"
                     },
                     "similarity": 0.504
                   },
                   {
                     "text": "Do not force-advance the task manually; this hides the config gap and can corrupt the audit trail. Always fix the routing configuration before re-assigning.",
                     "metadata": {
-                      "source": "runbook.md",
-                      "priority": "P2",
-                      "plm_module": "ENOVIA",
-                      "doc_title": "Runbook - Workflow Approval Failed",
-                      "doc_type": "runbook",
-                      "incident": "INC0012349",
-                      "error_signature": "WORKFLOW_APPROVAL_FAILED",
                       "category": "Application",
-                      "section": "Note"
+                      "plm_module": "ENOVIA",
+                      "source": "runbook.md",
+                      "doc_title": "Runbook - Workflow Approval Failed",
+                      "error_signature": "WORKFLOW_APPROVAL_FAILED",
+                      "doc_type": "runbook",
+                      "priority": "P2",
+                      "section": "Note",
+                      "incident": "INC0012349"
                     },
                     "similarity": 0.494
                   }
                 ],
                 "error": "",
-                "duration_ms": 6371.77,
-                "timestamp": "2026-12-14T18:05:29.329113Z"
+                "duration_ms": 1336.65,
+                "timestamp": "2026-12-15T18:42:24.181666Z"
               }
             ]
           }
@@ -3808,7 +3820,7 @@
           "selected_action": "Verify workflow routing configuration for the node",
           "engineer": "",
           "reason": "",
-          "timestamp": "2026-12-14T18:05:30.431767Z"
+          "timestamp": "2026-12-15T18:42:25.026619Z"
         },
         "remediation": null,
         "lifecycle_status": "awaiting_approval",
@@ -3824,8 +3836,8 @@
         "escalation_reason": "Approval routing configuration change requires a workflow administrator."
       },
       "error": "",
-      "duration_ms": 11.83,
-      "timestamp": "2026-12-14T18:05:35.297950Z"
+      "duration_ms": 19.55,
+      "timestamp": "2026-12-15T18:42:28.463728Z"
     },
     {
       "server": "servicenow",
@@ -3850,11 +3862,11 @@
         "assigned_to": "Unassigned",
         "caller": "Thomas.Edison",
         "created_at": "2026-08-05T10:00:00Z",
-        "updated_at": "2026-12-14T18:05:35.300198Z",
+        "updated_at": "2026-12-15T18:42:28.466074Z",
         "resolved_at": null,
         "work_notes": [
           {
-            "ts": "2026-12-14T18:05:35.300188+00:00",
+            "ts": "2026-12-15T18:42:28.466064+00:00",
             "source": "PLM Commander",
             "text": "Recommendation generated; awaiting engineer approval before mock remediation."
           }
@@ -3877,7 +3889,7 @@
               "assigned_to": "Unassigned",
               "caller": "Thomas.Edison",
               "created_at": "2026-08-05T10:00:00Z",
-              "updated_at": "2026-12-12T18:20:10.470515Z",
+              "updated_at": "2026-12-15T18:35:55.214687Z",
               "resolved_at": null,
               "work_notes": [],
               "ai_analysis": null,
@@ -3887,7 +3899,7 @@
                 "selected_action": "Verify workflow routing configuration for the node",
                 "engineer": "",
                 "reason": "",
-                "timestamp": "2026-12-14T18:05:30.431767Z"
+                "timestamp": "2026-12-15T18:42:25.026619Z"
               },
               "remediation": null,
               "lifecycle_status": "awaiting_approval",
@@ -3952,16 +3964,16 @@
                   "resolved_solution": "Verified the routing config, added the missing transition rule, restarted the workflow engine, and retried the task.",
                   "incident": "INC0012349",
                   "metadata": {
-                    "priority": "P2",
-                    "doc_title": "Workflow approval stalled at Reviewer node",
-                    "error_signature": "WORKFLOW_APPROVAL_FAILED",
-                    "source": "INC4-2349-01",
-                    "section": "Workflow approval stalled at Reviewer node",
-                    "resolved_solution": "Verified the routing config, added the missing transition rule, restarted the workflow engine, and retried the task.",
-                    "category": "Application",
                     "doc_type": "historical_ticket",
-                    "plm_module": "ENOVIA",
-                    "incident": "INC0012349"
+                    "section": "Workflow approval stalled at Reviewer node",
+                    "doc_title": "Workflow approval stalled at Reviewer node",
+                    "resolved_solution": "Verified the routing config, added the missing transition rule, restarted the workflow engine, and retried the task.",
+                    "incident": "INC0012349",
+                    "priority": "P2",
+                    "error_signature": "WORKFLOW_APPROVAL_FAILED",
+                    "category": "Application",
+                    "source": "INC4-2349-01",
+                    "plm_module": "ENOVIA"
                   },
                   "validated": true,
                   "validation_reason": "metadata matched; semantic=77%; lexical=58%"
@@ -3975,15 +3987,15 @@
                   "resolved_solution": null,
                   "incident": "INC0012349",
                   "metadata": {
+                    "source": "runbook.md",
+                    "section": "Steps to Resolve",
                     "plm_module": "ENOVIA",
                     "incident": "INC0012349",
-                    "priority": "P2",
                     "doc_title": "Runbook - Workflow Approval Failed",
-                    "category": "Application",
                     "error_signature": "WORKFLOW_APPROVAL_FAILED",
-                    "doc_type": "runbook",
-                    "section": "Steps to Resolve",
-                    "source": "runbook.md"
+                    "category": "Application",
+                    "priority": "P2",
+                    "doc_type": "runbook"
                   },
                   "validated": true,
                   "validation_reason": "metadata matched; semantic=75%; lexical=47%"
@@ -3997,15 +4009,15 @@
                   "resolved_solution": null,
                   "incident": "INC0012349",
                   "metadata": {
-                    "priority": "P2",
                     "section": "Affected Components",
-                    "plm_module": "ENOVIA",
-                    "category": "Application",
                     "doc_type": "runbook",
                     "incident": "INC0012349",
                     "source": "runbook.md",
-                    "error_signature": "WORKFLOW_APPROVAL_FAILED",
-                    "doc_title": "Runbook - Workflow Approval Failed"
+                    "plm_module": "ENOVIA",
+                    "priority": "P2",
+                    "doc_title": "Runbook - Workflow Approval Failed",
+                    "category": "Application",
+                    "error_signature": "WORKFLOW_APPROVAL_FAILED"
                   },
                   "validated": true,
                   "validation_reason": "metadata matched; semantic=69%; lexical=53%"
@@ -4019,15 +4031,15 @@
                   "resolved_solution": null,
                   "incident": "INC0012349",
                   "metadata": {
-                    "source": "sop.md",
+                    "category": "Application",
+                    "incident": "INC0012349",
                     "section": "Procedure",
                     "doc_title": "SOP - Workflow Approval Failed",
-                    "incident": "INC0012349",
                     "error_signature": "WORKFLOW_APPROVAL_FAILED",
+                    "priority": "P2",
+                    "source": "sop.md",
                     "doc_type": "sop",
-                    "category": "Application",
-                    "plm_module": "ENOVIA",
-                    "priority": "P2"
+                    "plm_module": "ENOVIA"
                   },
                   "validated": true,
                   "validation_reason": "metadata matched; semantic=68%; lexical=42%"
@@ -4041,15 +4053,15 @@
                   "resolved_solution": null,
                   "incident": "INC0012349",
                   "metadata": {
-                    "category": "Application",
-                    "doc_type": "runbook",
-                    "plm_module": "ENOVIA",
-                    "priority": "P2",
-                    "source": "runbook.md",
-                    "section": "Escalation",
-                    "error_signature": "WORKFLOW_APPROVAL_FAILED",
                     "incident": "INC0012349",
-                    "doc_title": "Runbook - Workflow Approval Failed"
+                    "doc_type": "runbook",
+                    "section": "Escalation",
+                    "plm_module": "ENOVIA",
+                    "error_signature": "WORKFLOW_APPROVAL_FAILED",
+                    "source": "runbook.md",
+                    "doc_title": "Runbook - Workflow Approval Failed",
+                    "priority": "P2",
+                    "category": "Application"
                   },
                   "validated": true,
                   "validation_reason": "metadata matched; semantic=68%; lexical=21%"
@@ -4063,15 +4075,15 @@
                   "resolved_solution": null,
                   "incident": "INC0012349",
                   "metadata": {
-                    "source": "teams.md",
                     "section": "Incident Chat - Workflow Approval Failed (INC0012349)",
-                    "doc_title": "Incident Chat - Workflow Approval Failed (INC0012349)",
-                    "category": "Application",
-                    "error_signature": "WORKFLOW_APPROVAL_FAILED",
                     "doc_type": "teams_history",
+                    "source": "teams.md",
+                    "category": "Application",
+                    "incident": "INC0012349",
                     "priority": "P2",
                     "plm_module": "ENOVIA",
-                    "incident": "INC0012349"
+                    "error_signature": "WORKFLOW_APPROVAL_FAILED",
+                    "doc_title": "Incident Chat - Workflow Approval Failed (INC0012349)"
                   },
                   "validated": true,
                   "validation_reason": "metadata matched; semantic=66%; lexical=47%"
@@ -4085,16 +4097,16 @@
                   "resolved_solution": "Re-assigned the approver via the task engine, restarted the workflow service, and verified transition to Released.",
                   "incident": "INC0012349",
                   "metadata": {
-                    "doc_type": "historical_ticket",
                     "incident": "INC0012349",
-                    "category": "Application",
-                    "source": "INC4-2349-02",
                     "doc_title": "Stuck approval after approver reassignment",
-                    "plm_module": "ENOVIA",
-                    "resolved_solution": "Re-assigned the approver via the task engine, restarted the workflow service, and verified transition to Released.",
                     "section": "Stuck approval after approver reassignment",
+                    "category": "Application",
+                    "error_signature": "WORKFLOW_APPROVAL_FAILED",
+                    "source": "INC4-2349-02",
+                    "resolved_solution": "Re-assigned the approver via the task engine, restarted the workflow service, and verified transition to Released.",
+                    "plm_module": "ENOVIA",
                     "priority": "P2",
-                    "error_signature": "WORKFLOW_APPROVAL_FAILED"
+                    "doc_type": "historical_ticket"
                   },
                   "validated": true,
                   "validation_reason": "metadata matched; semantic=65%; lexical=42%"
@@ -4108,15 +4120,15 @@
                   "resolved_solution": null,
                   "incident": "INC0012349",
                   "metadata": {
+                    "source": "sop.md",
+                    "priority": "P2",
                     "doc_title": "SOP - Workflow Approval Failed",
+                    "plm_module": "ENOVIA",
                     "doc_type": "sop",
                     "error_signature": "WORKFLOW_APPROVAL_FAILED",
-                    "priority": "P2",
-                    "section": "Recurring Problem",
-                    "category": "Application",
                     "incident": "INC0012349",
-                    "plm_module": "ENOVIA",
-                    "source": "sop.md"
+                    "category": "Application",
+                    "section": "Recurring Problem"
                   },
                   "validated": true,
                   "validation_reason": "metadata matched; semantic=61%; lexical=16%"
@@ -4131,14 +4143,14 @@
                   "incident": "INC0012349",
                   "metadata": {
                     "section": "Symptom",
-                    "source": "runbook.md",
-                    "error_signature": "WORKFLOW_APPROVAL_FAILED",
-                    "category": "Application",
-                    "priority": "P2",
-                    "doc_title": "Runbook - Workflow Approval Failed",
-                    "plm_module": "ENOVIA",
                     "incident": "INC0012349",
-                    "doc_type": "runbook"
+                    "plm_module": "ENOVIA",
+                    "doc_type": "runbook",
+                    "error_signature": "WORKFLOW_APPROVAL_FAILED",
+                    "source": "runbook.md",
+                    "category": "Application",
+                    "doc_title": "Runbook - Workflow Approval Failed",
+                    "priority": "P2"
                   },
                   "validated": true,
                   "validation_reason": "metadata matched; semantic=61%; lexical=42%"
@@ -4152,15 +4164,15 @@
                   "resolved_solution": null,
                   "incident": "INC0012349",
                   "metadata": {
-                    "plm_module": "ENOVIA",
                     "incident": "INC0012349",
-                    "error_signature": "WORKFLOW_APPROVAL_FAILED",
-                    "section": "Purpose",
-                    "doc_type": "sop",
+                    "priority": "P2",
                     "doc_title": "SOP - Workflow Approval Failed",
                     "category": "Application",
                     "source": "sop.md",
-                    "priority": "P2"
+                    "plm_module": "ENOVIA",
+                    "error_signature": "WORKFLOW_APPROVAL_FAILED",
+                    "section": "Purpose",
+                    "doc_type": "sop"
                   },
                   "validated": true,
                   "validation_reason": "metadata matched; semantic=58%; lexical=32%"
@@ -4174,15 +4186,15 @@
                   "resolved_solution": null,
                   "incident": "INC0012349",
                   "metadata": {
-                    "doc_type": "runbook",
-                    "error_signature": "WORKFLOW_APPROVAL_FAILED",
-                    "source": "runbook.md",
-                    "doc_title": "Runbook - Workflow Approval Failed",
-                    "section": "Steps to Resolve",
-                    "plm_module": "ENOVIA",
-                    "priority": "P2",
                     "incident": "INC0012349",
-                    "category": "Application"
+                    "section": "Steps to Resolve",
+                    "doc_title": "Runbook - Workflow Approval Failed",
+                    "category": "Application",
+                    "source": "runbook.md",
+                    "doc_type": "runbook",
+                    "priority": "P2",
+                    "plm_module": "ENOVIA",
+                    "error_signature": "WORKFLOW_APPROVAL_FAILED"
                   },
                   "validated": true,
                   "validation_reason": "metadata matched; semantic=50%; lexical=5%"
@@ -4196,15 +4208,15 @@
                   "resolved_solution": null,
                   "incident": "INC0012349",
                   "metadata": {
-                    "source": "runbook.md",
-                    "priority": "P2",
-                    "plm_module": "ENOVIA",
-                    "doc_title": "Runbook - Workflow Approval Failed",
-                    "doc_type": "runbook",
-                    "incident": "INC0012349",
-                    "error_signature": "WORKFLOW_APPROVAL_FAILED",
                     "category": "Application",
-                    "section": "Note"
+                    "plm_module": "ENOVIA",
+                    "source": "runbook.md",
+                    "doc_title": "Runbook - Workflow Approval Failed",
+                    "error_signature": "WORKFLOW_APPROVAL_FAILED",
+                    "doc_type": "runbook",
+                    "priority": "P2",
+                    "section": "Note",
+                    "incident": "INC0012349"
                   },
                   "validated": true,
                   "validation_reason": "metadata matched; semantic=49%; lexical=16%"
@@ -4338,7 +4350,7 @@
               "selected_action": "Verify workflow routing configuration for the node",
               "engineer": "",
               "reason": "",
-              "timestamp": "2026-12-14T18:05:30.431767Z"
+              "timestamp": "2026-12-15T18:42:25.026619Z"
             },
             "remediation": null,
             "execution_history": [
@@ -4350,7 +4362,7 @@
                 "error": "",
                 "attempts": 1,
                 "duration_ms": 0.0,
-                "timestamp": "2026-12-14T18:05:30.423004Z"
+                "timestamp": "2026-12-15T18:42:25.018932Z"
               },
               {
                 "state": "analyzing",
@@ -4360,7 +4372,7 @@
                 "error": "",
                 "attempts": 1,
                 "duration_ms": 0.0,
-                "timestamp": "2026-12-14T18:05:30.425962Z"
+                "timestamp": "2026-12-15T18:42:25.021402Z"
               },
               {
                 "state": "retrieving",
@@ -4370,7 +4382,7 @@
                 "error": "",
                 "attempts": 1,
                 "duration_ms": 0.0,
-                "timestamp": "2026-12-14T18:05:30.426425Z"
+                "timestamp": "2026-12-15T18:42:25.022211Z"
               },
               {
                 "state": "root_cause",
@@ -4380,7 +4392,7 @@
                 "error": "",
                 "attempts": 1,
                 "duration_ms": 0.0,
-                "timestamp": "2026-12-14T18:05:30.428494Z"
+                "timestamp": "2026-12-15T18:42:25.024174Z"
               },
               {
                 "state": "resolution",
@@ -4390,7 +4402,7 @@
                 "error": "",
                 "attempts": 1,
                 "duration_ms": 0.0,
-                "timestamp": "2026-12-14T18:05:30.430869Z"
+                "timestamp": "2026-12-15T18:42:25.025974Z"
               }
             ],
             "mcp_statuses": [
@@ -4407,7 +4419,8 @@
                   "update_incident_state"
                 ],
                 "error": "",
-                "updated_at": "2026-12-14T18:05:19.573947Z"
+                "updated_at": "2026-12-15T18:42:20.535288Z",
+                "last_successful_connection": "2026-12-15T18:42:20.535275Z"
               },
               {
                 "name": "knowledge",
@@ -4420,7 +4433,8 @@
                   "search_sops"
                 ],
                 "error": "",
-                "updated_at": "2026-12-14T18:05:20.461289Z"
+                "updated_at": "2026-12-15T18:42:21.587737Z",
+                "last_successful_connection": "2026-12-15T18:42:21.587726Z"
               },
               {
                 "name": "plm_operations",
@@ -4434,7 +4448,8 @@
                   "send_mock_teams_notification"
                 ],
                 "error": "",
-                "updated_at": "2026-12-14T18:05:22.932075Z"
+                "updated_at": "2026-12-15T18:42:22.827168Z",
+                "last_successful_connection": "2026-12-15T18:42:22.827157Z"
               }
             ],
             "mcp_history": [
@@ -4460,7 +4475,7 @@
                   "assigned_to": "Unassigned",
                   "caller": "Thomas.Edison",
                   "created_at": "2026-08-05T10:00:00Z",
-                  "updated_at": "2026-12-12T18:20:10.470515Z",
+                  "updated_at": "2026-12-15T18:35:55.214687Z",
                   "resolved_at": null,
                   "work_notes": [],
                   "ai_analysis": null,
@@ -4480,8 +4495,8 @@
                   "escalation_reason": "Approval routing configuration change requires a workflow administrator."
                 },
                 "error": "",
-                "duration_ms": 12.67,
-                "timestamp": "2026-12-14T18:05:22.945760Z"
+                "duration_ms": 4.6,
+                "timestamp": "2026-12-15T18:42:22.832733Z"
               },
               {
                 "server": "plm_operations",
@@ -4518,8 +4533,8 @@
                   "summary": "Parsed 7 log lines from 'WorkflowEngine'. Detected 4 error(s) across 1 signature(s); dominant signature 'WORKFLOW_APPROVAL_FAILED' with 4 occurrence(s)."
                 },
                 "error": "",
-                "duration_ms": 6.59,
-                "timestamp": "2026-12-14T18:05:22.953155Z"
+                "duration_ms": 6.52,
+                "timestamp": "2026-12-15T18:42:22.840071Z"
               },
               {
                 "server": "knowledge",
@@ -4546,122 +4561,122 @@
                   {
                     "text": "Historical incident INC4-2349-01: Workflow approval stalled at Reviewer node. Engineering change workflow failed to advance at the Reviewer approval node because the routing configuration for the node was missing. Root cause: Workflow routing configuration missing for the Reviewer approval node. Resolution: Verified the routing config, added the missing transition rule, restarted the workflow engine, and retried the task.",
                     "metadata": {
-                      "priority": "P2",
-                      "doc_title": "Workflow approval stalled at Reviewer node",
-                      "error_signature": "WORKFLOW_APPROVAL_FAILED",
-                      "source": "INC4-2349-01",
-                      "section": "Workflow approval stalled at Reviewer node",
-                      "resolved_solution": "Verified the routing config, added the missing transition rule, restarted the workflow engine, and retried the task.",
-                      "category": "Application",
                       "doc_type": "historical_ticket",
-                      "plm_module": "ENOVIA",
-                      "incident": "INC0012349"
+                      "section": "Workflow approval stalled at Reviewer node",
+                      "doc_title": "Workflow approval stalled at Reviewer node",
+                      "resolved_solution": "Verified the routing config, added the missing transition rule, restarted the workflow engine, and retried the task.",
+                      "incident": "INC0012349",
+                      "priority": "P2",
+                      "error_signature": "WORKFLOW_APPROVAL_FAILED",
+                      "category": "Application",
+                      "source": "INC4-2349-01",
+                      "plm_module": "ENOVIA"
                     },
                     "similarity": 0.773
                   },
                   {
                     "text": "1. Verify the approval routing configuration for the Reviewer node:\n   `mql set context ENOVIA ...` then `mql env` / inspect the route with `mql list route *`.\n2. Audit the node definition with `mql print state ...` to confirm the Reviewer node has a valid routing action and condition.\n3. Review node transitions in the workflow definition file for missing routing rules.\n4. Restart the workflow engine service:\n   `systemctl restart enovia-workflow-engine` (Linux) or `Restart-Service ENOVIAWorkflowEngine` (Wi",
                     "metadata": {
+                      "source": "runbook.md",
+                      "section": "Steps to Resolve",
                       "plm_module": "ENOVIA",
                       "incident": "INC0012349",
-                      "priority": "P2",
                       "doc_title": "Runbook - Workflow Approval Failed",
-                      "category": "Application",
                       "error_signature": "WORKFLOW_APPROVAL_FAILED",
-                      "doc_type": "runbook",
-                      "section": "Steps to Resolve",
-                      "source": "runbook.md"
+                      "category": "Application",
+                      "priority": "P2",
+                      "doc_type": "runbook"
                     },
                     "similarity": 0.751
                   },
                   {
                     "text": "- ENOVIA Workflow Engine Service\n- Approval node routing configuration\n- Reviewer approver role assignments\n- Engineering change record / change order object",
                     "metadata": {
-                      "priority": "P2",
                       "section": "Affected Components",
-                      "plm_module": "ENOVIA",
-                      "category": "Application",
                       "doc_type": "runbook",
                       "incident": "INC0012349",
                       "source": "runbook.md",
-                      "error_signature": "WORKFLOW_APPROVAL_FAILED",
-                      "doc_title": "Runbook - Workflow Approval Failed"
+                      "plm_module": "ENOVIA",
+                      "priority": "P2",
+                      "doc_title": "Runbook - Workflow Approval Failed",
+                      "category": "Application",
+                      "error_signature": "WORKFLOW_APPROVAL_FAILED"
                     },
                     "similarity": 0.689
                   },
                   {
                     "text": "1. Confirm the affected change order and capture the stuck task/transition in the log.\n2. Inspect the Reviewer node routing configuration; check for a missing or mis-mapped transition.\n3. Apply or correct the routing rule in workflow configuration.\n4. Restart the workflow engine service to reload routing definitions.\n5. Re-assign the approver and re-trigger the task.\n6. Verify the change order advances to the next state and log the outcome.",
                     "metadata": {
-                      "source": "sop.md",
+                      "category": "Application",
+                      "incident": "INC0012349",
                       "section": "Procedure",
                       "doc_title": "SOP - Workflow Approval Failed",
-                      "incident": "INC0012349",
                       "error_signature": "WORKFLOW_APPROVAL_FAILED",
+                      "priority": "P2",
+                      "source": "sop.md",
                       "doc_type": "sop",
-                      "category": "Application",
-                      "plm_module": "ENOVIA",
-                      "priority": "P2"
+                      "plm_module": "ENOVIA"
                     },
                     "similarity": 0.681
                   },
                   {
                     "text": "- If the node still will not route after config verification and service restart, escalate to the ENOVIA Workflow Platform team.\n- Provide the change order id, affected node name, and recent workflow engine logs.",
                     "metadata": {
-                      "category": "Application",
-                      "doc_type": "runbook",
-                      "plm_module": "ENOVIA",
-                      "priority": "P2",
-                      "source": "runbook.md",
-                      "section": "Escalation",
-                      "error_signature": "WORKFLOW_APPROVAL_FAILED",
                       "incident": "INC0012349",
-                      "doc_title": "Runbook - Workflow Approval Failed"
+                      "doc_type": "runbook",
+                      "section": "Escalation",
+                      "plm_module": "ENOVIA",
+                      "error_signature": "WORKFLOW_APPROVAL_FAILED",
+                      "source": "runbook.md",
+                      "doc_title": "Runbook - Workflow Approval Failed",
+                      "priority": "P2",
+                      "category": "Application"
                     },
                     "similarity": 0.681
                   },
                   {
                     "text": "**Hannah:** Rising. The Reviewer node on change order ECO-7741 won't advance. Anybody seen that this week?\n**Dmitri:** I'm on it. Checked the routing config for that node — the transition to the next state is missing, the rule is empty.\n**Chloe:** That matches. No routing action set means the engine can't pick the next approver. Recommend restart the workflow engine service after we patch the rule.\n**Hannah:** Dmitri, did you re-assign the approver? The current assignee is also on PTO.\n**Dmitri:** Done. Re-",
                     "metadata": {
-                      "source": "teams.md",
                       "section": "Incident Chat - Workflow Approval Failed (INC0012349)",
-                      "doc_title": "Incident Chat - Workflow Approval Failed (INC0012349)",
-                      "category": "Application",
-                      "error_signature": "WORKFLOW_APPROVAL_FAILED",
                       "doc_type": "teams_history",
+                      "source": "teams.md",
+                      "category": "Application",
+                      "incident": "INC0012349",
                       "priority": "P2",
                       "plm_module": "ENOVIA",
-                      "incident": "INC0012349"
+                      "error_signature": "WORKFLOW_APPROVAL_FAILED",
+                      "doc_title": "Incident Chat - Workflow Approval Failed (INC0012349)"
                     },
                     "similarity": 0.655
                   },
                   {
                     "text": "Historical incident INC4-2349-02: Stuck approval after approver reassignment. Approval task remained stuck after the original approver was unavailable; re-assignment and retry were handled after config correction. Root cause: Workflow routing configuration missing for the Reviewer approval node. Resolution: Re-assigned the approver via the task engine, restarted the workflow service, and verified transition to Released.",
                     "metadata": {
-                      "doc_type": "historical_ticket",
                       "incident": "INC0012349",
-                      "category": "Application",
-                      "source": "INC4-2349-02",
                       "doc_title": "Stuck approval after approver reassignment",
-                      "plm_module": "ENOVIA",
-                      "resolved_solution": "Re-assigned the approver via the task engine, restarted the workflow service, and verified transition to Released.",
                       "section": "Stuck approval after approver reassignment",
+                      "category": "Application",
+                      "error_signature": "WORKFLOW_APPROVAL_FAILED",
+                      "source": "INC4-2349-02",
+                      "resolved_solution": "Re-assigned the approver via the task engine, restarted the workflow service, and verified transition to Released.",
+                      "plm_module": "ENOVIA",
                       "priority": "P2",
-                      "error_signature": "WORKFLOW_APPROVAL_FAILED"
+                      "doc_type": "historical_ticket"
                     },
                     "similarity": 0.653
                   },
                   {
                     "text": "If approvals repeatedly stall at the same node, the routing config is likely incomplete. Add a permanent validation step to the workflow deployment checklist and notify the config team.",
                     "metadata": {
+                      "source": "sop.md",
+                      "priority": "P2",
                       "doc_title": "SOP - Workflow Approval Failed",
+                      "plm_module": "ENOVIA",
                       "doc_type": "sop",
                       "error_signature": "WORKFLOW_APPROVAL_FAILED",
-                      "priority": "P2",
-                      "section": "Recurring Problem",
-                      "category": "Application",
                       "incident": "INC0012349",
-                      "plm_module": "ENOVIA",
-                      "source": "sop.md"
+                      "category": "Application",
+                      "section": "Recurring Problem"
                     },
                     "similarity": 0.613
                   },
@@ -4669,66 +4684,66 @@
                     "text": "- Engineering change workflow approval fails to advance past the Reviewer node.\n- Tasks remain stuck in \"Pending Approval\" and no transition occurs.\n- Users report the change order cannot progress to the next lifecycle state.",
                     "metadata": {
                       "section": "Symptom",
-                      "source": "runbook.md",
-                      "error_signature": "WORKFLOW_APPROVAL_FAILED",
-                      "category": "Application",
-                      "priority": "P2",
-                      "doc_title": "Runbook - Workflow Approval Failed",
-                      "plm_module": "ENOVIA",
                       "incident": "INC0012349",
-                      "doc_type": "runbook"
+                      "plm_module": "ENOVIA",
+                      "doc_type": "runbook",
+                      "error_signature": "WORKFLOW_APPROVAL_FAILED",
+                      "source": "runbook.md",
+                      "category": "Application",
+                      "doc_title": "Runbook - Workflow Approval Failed",
+                      "priority": "P2"
                     },
                     "similarity": 0.613
                   },
                   {
                     "text": "Restore normal advancement of engineering change workflow approvals that stall at the Reviewer approval node.",
                     "metadata": {
-                      "plm_module": "ENOVIA",
                       "incident": "INC0012349",
-                      "error_signature": "WORKFLOW_APPROVAL_FAILED",
-                      "section": "Purpose",
-                      "doc_type": "sop",
+                      "priority": "P2",
                       "doc_title": "SOP - Workflow Approval Failed",
                       "category": "Application",
                       "source": "sop.md",
-                      "priority": "P2"
+                      "plm_module": "ENOVIA",
+                      "error_signature": "WORKFLOW_APPROVAL_FAILED",
+                      "section": "Purpose",
+                      "doc_type": "sop"
                     },
                     "similarity": 0.578
                   },
                   {
                     "text": "ow-engine` (Linux) or `Restart-Service ENOVIAWorkflowEngine` (Windows).\n5. Re-assign the approver via `mql reassign task <taskid> --to <user>`.\n6. Retry the task immediately following re-assignment.",
                     "metadata": {
-                      "doc_type": "runbook",
-                      "error_signature": "WORKFLOW_APPROVAL_FAILED",
-                      "source": "runbook.md",
-                      "doc_title": "Runbook - Workflow Approval Failed",
-                      "section": "Steps to Resolve",
-                      "plm_module": "ENOVIA",
-                      "priority": "P2",
                       "incident": "INC0012349",
-                      "category": "Application"
+                      "section": "Steps to Resolve",
+                      "doc_title": "Runbook - Workflow Approval Failed",
+                      "category": "Application",
+                      "source": "runbook.md",
+                      "doc_type": "runbook",
+                      "priority": "P2",
+                      "plm_module": "ENOVIA",
+                      "error_signature": "WORKFLOW_APPROVAL_FAILED"
                     },
                     "similarity": 0.504
                   },
                   {
                     "text": "Do not force-advance the task manually; this hides the config gap and can corrupt the audit trail. Always fix the routing configuration before re-assigning.",
                     "metadata": {
-                      "source": "runbook.md",
-                      "priority": "P2",
-                      "plm_module": "ENOVIA",
-                      "doc_title": "Runbook - Workflow Approval Failed",
-                      "doc_type": "runbook",
-                      "incident": "INC0012349",
-                      "error_signature": "WORKFLOW_APPROVAL_FAILED",
                       "category": "Application",
-                      "section": "Note"
+                      "plm_module": "ENOVIA",
+                      "source": "runbook.md",
+                      "doc_title": "Runbook - Workflow Approval Failed",
+                      "error_signature": "WORKFLOW_APPROVAL_FAILED",
+                      "doc_type": "runbook",
+                      "priority": "P2",
+                      "section": "Note",
+                      "incident": "INC0012349"
                     },
                     "similarity": 0.494
                   }
                 ],
                 "error": "",
-                "duration_ms": 6371.77,
-                "timestamp": "2026-12-14T18:05:29.329113Z"
+                "duration_ms": 1336.65,
+                "timestamp": "2026-12-15T18:42:24.181666Z"
               }
             ]
           }
@@ -4738,7 +4753,7 @@
           "selected_action": "Verify workflow routing configuration for the node",
           "engineer": "",
           "reason": "",
-          "timestamp": "2026-12-14T18:05:30.431767Z"
+          "timestamp": "2026-12-15T18:42:25.026619Z"
         },
         "remediation": null,
         "lifecycle_status": "awaiting_approval",
@@ -4754,8 +4769,8 @@
         "escalation_reason": "Approval routing configuration change requires a workflow administrator."
       },
       "error": "",
-      "duration_ms": 6.46,
-      "timestamp": "2026-12-14T18:05:35.305564Z"
+      "duration_ms": 6.58,
+      "timestamp": "2026-12-15T18:42:28.471509Z"
     }
   ]
 }

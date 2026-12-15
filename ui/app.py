@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import os
 import sys
+from collections.abc import Mapping
 
 # Streamlit only prepends the script's own folder to sys.path, so the repo
 # root (which holds the `ui` and `plm_commander` packages) would not be
@@ -14,6 +15,37 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import streamlit as st
+from streamlit.errors import StreamlitSecretNotFoundError
+
+_MCP_ENV_KEYS = {
+    "PLM_MCP_ENABLED",
+    "PLM_MCP_SERVER_COMMAND",
+    "PLM_MCP_APPROVAL_REQUIRED",
+    "PLM_MCP_TIMEOUT_SECONDS",
+    "PLM_MCP_RETRY_ATTEMPTS",
+    "PLM_MCP_RETRY_DELAY_SECONDS",
+}
+
+
+def _apply_streamlit_secrets() -> None:
+    """Map supported Streamlit secrets to settings environment variables."""
+    try:
+        secrets = st.secrets
+        for key in _MCP_ENV_KEYS:
+            if key not in os.environ and key in secrets:
+                os.environ[key] = str(secrets[key])
+
+        plm_secrets = secrets.get("PLM", {})
+        if isinstance(plm_secrets, Mapping):
+            for key, value in plm_secrets.items():
+                env_key = f"PLM_{key.upper()}"
+                if env_key in _MCP_ENV_KEYS and env_key not in os.environ:
+                    os.environ[env_key] = str(value)
+    except StreamlitSecretNotFoundError:
+        return
+
+
+_apply_streamlit_secrets()
 
 from ui import common
 from ui.views import SECTION_SUBVIEWS, VIEWS

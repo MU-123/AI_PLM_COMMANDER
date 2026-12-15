@@ -14,7 +14,7 @@
     "assigned_to": "Unassigned",
     "caller": "Ada.Lovelace",
     "created_at": "2026-08-05T09:30:00Z",
-    "updated_at": "2026-12-14T18:35:02.257663Z",
+    "updated_at": "2026-12-15T18:35:55.186760Z",
     "resolved_at": null,
     "work_notes": [],
     "ai_analysis": null,
@@ -35,7 +35,7 @@
           "assigned_to": "Unassigned",
           "caller": "Ada.Lovelace",
           "created_at": "2026-08-05T09:30:00Z",
-          "updated_at": "2026-12-14T18:35:02.257663Z",
+          "updated_at": "2026-12-15T18:35:55.186760Z",
           "resolved_at": null,
           "work_notes": [],
           "ai_analysis": null,
@@ -45,7 +45,7 @@
             "selected_action": "Check and free storage / temp disk space",
             "engineer": "",
             "reason": "",
-            "timestamp": "2026-12-14T18:41:34.267138Z"
+            "timestamp": "2026-12-15T18:38:52.621409Z"
           },
           "remediation": null,
           "lifecycle_status": "awaiting_approval",
@@ -110,15 +110,15 @@
               "resolved_solution": null,
               "incident": "INC0012347",
               "metadata": {
-                "section": "Purpose",
-                "doc_type": "sop",
                 "source": "sop.md",
-                "doc_title": "SOP: Large CATPart Upload Recovery",
-                "category": "Application",
                 "incident": "INC0012347",
-                "priority": "P2",
+                "category": "Application",
                 "error_signature": "UPLOAD_FAILED",
-                "plm_module": "3DEXPERIENCE"
+                "doc_title": "SOP: Large CATPart Upload Recovery",
+                "plm_module": "3DEXPERIENCE",
+                "priority": "P2",
+                "doc_type": "sop",
+                "section": "Purpose"
               },
               "validated": true,
               "validation_reason": "metadata matched; semantic=81%; lexical=26%"
@@ -132,15 +132,15 @@
               "resolved_solution": null,
               "incident": "INC0012347",
               "metadata": {
-                "source": "runbook.md",
+                "category": "Application",
+                "incident": "INC0012347",
                 "priority": "P2",
                 "section": "Symptom",
                 "doc_title": "Runbook: CAD File Upload Failed",
+                "source": "runbook.md",
+                "plm_module": "3DEXPERIENCE",
                 "doc_type": "runbook",
-                "category": "Application",
-                "error_signature": "UPLOAD_FAILED",
-                "incident": "INC0012347",
-                "plm_module": "3DEXPERIENCE"
+                "error_signature": "UPLOAD_FAILED"
               },
               "validated": true,
               "validation_reason": "metadata matched; semantic=78%; lexical=35%"
@@ -154,16 +154,16 @@
               "resolved_solution": "Freed the temp spill partition by deleting stale fragments and restarted the upload worker service.",
               "incident": "INC0012347",
               "metadata": {
-                "doc_title": "3DSpace upload stalls for large CATPart files",
-                "category": "Application",
-                "incident": "INC0012347",
-                "source": "INC4-2347-01",
-                "resolved_solution": "Freed the temp spill partition by deleting stale fragments and restarted the upload worker service.",
                 "plm_module": "3DEXPERIENCE",
-                "error_signature": "UPLOAD_FAILED",
                 "section": "3DSpace upload stalls for large CATPart files",
+                "incident": "INC0012347",
+                "category": "Application",
+                "doc_type": "historical_ticket",
                 "priority": "P2",
-                "doc_type": "historical_ticket"
+                "source": "INC4-2347-01",
+                "error_signature": "UPLOAD_FAILED",
+                "resolved_solution": "Freed the temp spill partition by deleting stale fragments and restarted the upload worker service.",
+                "doc_title": "3DSpace upload stalls for large CATPart files"
               },
               "validated": true,
               "validation_reason": "metadata matched; semantic=74%; lexical=35%"
@@ -177,15 +177,15 @@
               "resolved_solution": null,
               "incident": "INC0012347",
               "metadata": {
-                "category": "Application",
-                "plm_module": "3DEXPERIENCE",
+                "incident": "INC0012347",
                 "doc_type": "teams_history",
                 "section": "Teams: INC0012347",
-                "error_signature": "UPLOAD_FAILED",
-                "incident": "INC0012347",
+                "plm_module": "3DEXPERIENCE",
                 "priority": "P2",
-                "source": "teams.md",
-                "doc_title": "Teams: INC0012347"
+                "error_signature": "UPLOAD_FAILED",
+                "doc_title": "Teams: INC0012347",
+                "category": "Application",
+                "source": "teams.md"
               },
               "validated": true,
               "validation_reason": "metadata matched; semantic=62%; lexical=26%"
@@ -199,15 +199,15 @@
               "resolved_solution": null,
               "incident": "INC0012347",
               "metadata": {
-                "priority": "P2",
                 "doc_type": "sop",
-                "plm_module": "3DEXPERIENCE",
-                "incident": "INC0012347",
-                "doc_title": "SOP: Large CATPart Upload Recovery",
                 "section": "Procedure",
-                "category": "Application",
+                "incident": "INC0012347",
+                "priority": "P2",
+                "doc_title": "SOP: Large CATPart Upload Recovery",
                 "source": "sop.md",
-                "error_signature": "UPLOAD_FAILED"
+                "error_signature": "UPLOAD_FAILED",
+                "category": "Application",
+                "plm_module": "3DEXPERIENCE"
               },
               "validated": true,
               "validation_reason": "metadata matched; semantic=56%; lexical=9%"
@@ -222,14 +222,14 @@
               "incident": "INC0012347",
               "metadata": {
                 "doc_title": "Runbook: CAD File Upload Failed",
-                "category": "Application",
-                "incident": "INC0012347",
                 "plm_module": "3DEXPERIENCE",
-                "doc_type": "runbook",
-                "section": "Steps to Resolve",
+                "error_signature": "UPLOAD_FAILED",
+                "incident": "INC0012347",
                 "priority": "P2",
+                "section": "Steps to Resolve",
                 "source": "runbook.md",
-                "error_signature": "UPLOAD_FAILED"
+                "category": "Application",
+                "doc_type": "runbook"
               },
               "validated": true,
               "validation_reason": "metadata matched; semantic=54%; lexical=9%"
@@ -243,15 +243,15 @@
               "resolved_solution": null,
               "incident": "INC0012347",
               "metadata": {
-                "plm_module": "3DEXPERIENCE",
-                "doc_type": "runbook",
-                "source": "runbook.md",
-                "error_signature": "UPLOAD_FAILED",
                 "section": "Senior escalation state",
-                "incident": "INC0012347",
-                "priority": "P2",
+                "category": "Application",
+                "source": "runbook.md",
+                "doc_type": "runbook",
                 "doc_title": "Runbook: CAD File Upload Failed",
-                "category": "Application"
+                "plm_module": "3DEXPERIENCE",
+                "error_signature": "UPLOAD_FAILED",
+                "incident": "INC0012347",
+                "priority": "P2"
               },
               "validated": true,
               "validation_reason": "metadata matched; semantic=53%; lexical=22%"
@@ -265,16 +265,16 @@
               "resolved_solution": "Cleared the upload cache and retried the transfer; a purge job prevented a recurrence.",
               "incident": "INC0012347",
               "metadata": {
-                "doc_title": "Intermittent upload aborts tied to full upload cache",
                 "priority": "P2",
-                "error_signature": "UPLOAD_FAILED",
-                "resolved_solution": "Cleared the upload cache and retried the transfer; a purge job prevented a recurrence.",
-                "doc_type": "historical_ticket",
                 "category": "Application",
-                "plm_module": "3DEXPERIENCE",
+                "section": "Intermittent upload aborts tied to full upload cache",
                 "source": "INC4-2347-02",
                 "incident": "INC0012347",
-                "section": "Intermittent upload aborts tied to full upload cache"
+                "plm_module": "3DEXPERIENCE",
+                "error_signature": "UPLOAD_FAILED",
+                "resolved_solution": "Cleared the upload cache and retried the transfer; a purge job prevented a recurrence.",
+                "doc_title": "Intermittent upload aborts tied to full upload cache",
+                "doc_type": "historical_ticket"
               },
               "validated": true,
               "validation_reason": "metadata matched; semantic=53%; lexical=26%"
@@ -291,11 +291,11 @@
                 "error_signature": "UPLOAD_FAILED",
                 "priority": "P2",
                 "doc_type": "runbook",
-                "incident": "INC0012347",
                 "source": "runbook.md",
+                "doc_title": "Runbook: CAD File Upload Failed",
                 "section": "Affected Components",
                 "category": "Application",
-                "doc_title": "Runbook: CAD File Upload Failed",
+                "incident": "INC0012347",
                 "plm_module": "3DEXPERIENCE"
               },
               "validated": true,
@@ -310,15 +310,15 @@
               "resolved_solution": null,
               "incident": "INC0012347",
               "metadata": {
+                "source": "teams.md",
                 "plm_module": "3DEXPERIENCE",
                 "section": "Teams: INC0012347",
                 "category": "Application",
-                "source": "teams.md",
-                "priority": "P2",
                 "error_signature": "UPLOAD_FAILED",
-                "incident": "INC0012347",
                 "doc_type": "teams_history",
-                "doc_title": "Teams: INC0012347"
+                "incident": "INC0012347",
+                "doc_title": "Teams: INC0012347",
+                "priority": "P2"
               },
               "validated": true,
               "validation_reason": "metadata matched; semantic=43%; lexical=9%"
@@ -332,15 +332,15 @@
               "resolved_solution": null,
               "incident": "INC0012347",
               "metadata": {
-                "section": "Escalation",
-                "category": "Application",
-                "doc_title": "Runbook: CAD File Upload Failed",
-                "doc_type": "runbook",
-                "source": "runbook.md",
                 "priority": "P2",
-                "incident": "INC0012347",
+                "source": "runbook.md",
+                "doc_title": "Runbook: CAD File Upload Failed",
+                "section": "Escalation",
                 "plm_module": "3DEXPERIENCE",
-                "error_signature": "UPLOAD_FAILED"
+                "error_signature": "UPLOAD_FAILED",
+                "incident": "INC0012347",
+                "doc_type": "runbook",
+                "category": "Application"
               },
               "validated": true,
               "validation_reason": "metadata matched; semantic=39%; lexical=4%"
@@ -354,15 +354,15 @@
               "resolved_solution": null,
               "incident": "INC0012347",
               "metadata": {
+                "section": "Recurring Problem",
+                "plm_module": "3DEXPERIENCE",
                 "priority": "P2",
+                "error_signature": "UPLOAD_FAILED",
                 "category": "Application",
                 "source": "sop.md",
-                "plm_module": "3DEXPERIENCE",
-                "doc_type": "sop",
                 "doc_title": "SOP: Large CATPart Upload Recovery",
                 "incident": "INC0012347",
-                "error_signature": "UPLOAD_FAILED",
-                "section": "Recurring Problem"
+                "doc_type": "sop"
               },
               "validated": true,
               "validation_reason": "metadata matched; semantic=35%; lexical=4%"
@@ -496,7 +496,7 @@
           "selected_action": "Check and free storage / temp disk space",
           "engineer": "",
           "reason": "",
-          "timestamp": "2026-12-14T18:41:34.267138Z"
+          "timestamp": "2026-12-15T18:38:52.621409Z"
         },
         "remediation": null,
         "execution_history": [
@@ -508,7 +508,7 @@
             "error": "",
             "attempts": 1,
             "duration_ms": 0.0,
-            "timestamp": "2026-12-14T18:41:34.253913Z"
+            "timestamp": "2026-12-15T18:38:52.611658Z"
           },
           {
             "state": "analyzing",
@@ -518,7 +518,7 @@
             "error": "",
             "attempts": 1,
             "duration_ms": 0.0,
-            "timestamp": "2026-12-14T18:41:34.260683Z"
+            "timestamp": "2026-12-15T18:38:52.614558Z"
           },
           {
             "state": "retrieving",
@@ -528,7 +528,7 @@
             "error": "",
             "attempts": 1,
             "duration_ms": 0.0,
-            "timestamp": "2026-12-14T18:41:34.262416Z"
+            "timestamp": "2026-12-15T18:38:52.615384Z"
           },
           {
             "state": "root_cause",
@@ -538,7 +538,7 @@
             "error": "",
             "attempts": 1,
             "duration_ms": 0.0,
-            "timestamp": "2026-12-14T18:41:34.264364Z"
+            "timestamp": "2026-12-15T18:38:52.617793Z"
           },
           {
             "state": "resolution",
@@ -548,7 +548,7 @@
             "error": "",
             "attempts": 1,
             "duration_ms": 0.0,
-            "timestamp": "2026-12-14T18:41:34.266549Z"
+            "timestamp": "2026-12-15T18:38:52.620645Z"
           }
         ],
         "mcp_statuses": [
@@ -565,7 +565,8 @@
               "update_incident_state"
             ],
             "error": "",
-            "updated_at": "2026-12-14T18:41:22.470333Z"
+            "updated_at": "2026-12-15T18:38:48.216354Z",
+            "last_successful_connection": "2026-12-15T18:38:48.216342Z"
           },
           {
             "name": "knowledge",
@@ -578,7 +579,8 @@
               "search_sops"
             ],
             "error": "",
-            "updated_at": "2026-12-14T18:41:23.605603Z"
+            "updated_at": "2026-12-15T18:38:49.191600Z",
+            "last_successful_connection": "2026-12-15T18:38:49.191588Z"
           },
           {
             "name": "plm_operations",
@@ -592,7 +594,8 @@
               "send_mock_teams_notification"
             ],
             "error": "",
-            "updated_at": "2026-12-14T18:41:26.559299Z"
+            "updated_at": "2026-12-15T18:38:50.286098Z",
+            "last_successful_connection": "2026-12-15T18:38:50.286087Z"
           }
         ],
         "mcp_history": [
@@ -618,7 +621,7 @@
               "assigned_to": "Unassigned",
               "caller": "Ada.Lovelace",
               "created_at": "2026-08-05T09:30:00Z",
-              "updated_at": "2026-12-14T18:35:02.257663Z",
+              "updated_at": "2026-12-15T18:35:55.186760Z",
               "resolved_at": null,
               "work_notes": [],
               "ai_analysis": null,
@@ -638,8 +641,8 @@
               "escalation_reason": ""
             },
             "error": "",
-            "duration_ms": 4.22,
-            "timestamp": "2026-12-14T18:41:26.564530Z"
+            "duration_ms": 4.95,
+            "timestamp": "2026-12-15T18:38:50.292197Z"
           },
           {
             "server": "plm_operations",
@@ -676,8 +679,8 @@
               "summary": "Parsed 9 log lines from 'UploadWorker'. Detected 4 error(s) across 1 signature(s); dominant signature 'UPLOAD_FAILED' with 4 occurrence(s)."
             },
             "error": "",
-            "duration_ms": 4.91,
-            "timestamp": "2026-12-14T18:41:26.570359Z"
+            "duration_ms": 5.95,
+            "timestamp": "2026-12-15T18:38:50.298967Z"
           },
           {
             "server": "knowledge",
@@ -704,76 +707,76 @@
               {
                 "text": "Restore reliable CAD file uploads into 3DSpace when transfer aborts due to exhausted upload temp quota on the file store.",
                 "metadata": {
-                  "section": "Purpose",
-                  "doc_type": "sop",
                   "source": "sop.md",
-                  "doc_title": "SOP: Large CATPart Upload Recovery",
-                  "category": "Application",
                   "incident": "INC0012347",
-                  "priority": "P2",
+                  "category": "Application",
                   "error_signature": "UPLOAD_FAILED",
-                  "plm_module": "3DEXPERIENCE"
+                  "doc_title": "SOP: Large CATPart Upload Recovery",
+                  "plm_module": "3DEXPERIENCE",
+                  "priority": "P2",
+                  "doc_type": "sop",
+                  "section": "Purpose"
                 },
                 "similarity": 0.809
               },
               {
                 "text": "Uploading large CATPart files to 3DSpace fails mid-transfer. The transfer starts normally then stalls or aborts before completion, often at a consistent percentage.",
                 "metadata": {
-                  "source": "runbook.md",
+                  "category": "Application",
+                  "incident": "INC0012347",
                   "priority": "P2",
                   "section": "Symptom",
                   "doc_title": "Runbook: CAD File Upload Failed",
+                  "source": "runbook.md",
+                  "plm_module": "3DEXPERIENCE",
                   "doc_type": "runbook",
-                  "category": "Application",
-                  "error_signature": "UPLOAD_FAILED",
-                  "incident": "INC0012347",
-                  "plm_module": "3DEXPERIENCE"
+                  "error_signature": "UPLOAD_FAILED"
                 },
                 "similarity": 0.776
               },
               {
                 "text": "Historical incident INC4-2347-01: 3DSpace upload stalls for large CATPart files. User reports a 1.8 GB CATPart stalls at 62% during upload and never completes. Root cause: Upload storage and temp quota exhausted on the file store.. Resolution: Freed the temp spill partition by deleting stale fragments and restarted the upload worker service.",
                 "metadata": {
-                  "doc_title": "3DSpace upload stalls for large CATPart files",
-                  "category": "Application",
-                  "incident": "INC0012347",
-                  "source": "INC4-2347-01",
-                  "resolved_solution": "Freed the temp spill partition by deleting stale fragments and restarted the upload worker service.",
                   "plm_module": "3DEXPERIENCE",
-                  "error_signature": "UPLOAD_FAILED",
                   "section": "3DSpace upload stalls for large CATPart files",
+                  "incident": "INC0012347",
+                  "category": "Application",
+                  "doc_type": "historical_ticket",
                   "priority": "P2",
-                  "doc_type": "historical_ticket"
+                  "source": "INC4-2347-01",
+                  "error_signature": "UPLOAD_FAILED",
+                  "resolved_solution": "Freed the temp spill partition by deleting stale fragments and restarted the upload worker service.",
+                  "doc_title": "3DSpace upload stalls for large CATPart files"
                 },
                 "similarity": 0.736
               },
               {
                 "text": "**Sofia:** Anyone else seeing big CATPart uploads to 3DSpace die partway through?\n\n**Kenji:** Yes, the temp partition hosting the file store is pegged at 100%. Old fragments never got cleaned up.\n\n**Lucia:** I purged files older than two days and restarted the upload worker service.\n\n**Kenji:** Why did it tank even with the worker alive? It should be splitting the stream.\n\n**Sofia:** The worker can't buffer a stalled transfer once spill disk is full — it just aborts.\n\n**Lucia:** Cache cleared and a fresh tr",
                 "metadata": {
-                  "category": "Application",
-                  "plm_module": "3DEXPERIENCE",
+                  "incident": "INC0012347",
                   "doc_type": "teams_history",
                   "section": "Teams: INC0012347",
-                  "error_signature": "UPLOAD_FAILED",
-                  "incident": "INC0012347",
+                  "plm_module": "3DEXPERIENCE",
                   "priority": "P2",
-                  "source": "teams.md",
-                  "doc_title": "Teams: INC0012347"
+                  "error_signature": "UPLOAD_FAILED",
+                  "doc_title": "Teams: INC0012347",
+                  "category": "Application",
+                  "source": "teams.md"
                 },
                 "similarity": 0.617
               },
               {
                 "text": "1. Open a remote session to the StorageNode host.\n2. Inspect upload temp usage and reclaim disk space by purging stale fragments.\n3. Restart the upload worker service and clear the upload cache.\n4. Trigger a fresh CATPart upload and confirm it completes end to end.\n5. Record final disk headroom in the ticket before closing.",
                 "metadata": {
-                  "priority": "P2",
                   "doc_type": "sop",
-                  "plm_module": "3DEXPERIENCE",
-                  "incident": "INC0012347",
-                  "doc_title": "SOP: Large CATPart Upload Recovery",
                   "section": "Procedure",
-                  "category": "Application",
+                  "incident": "INC0012347",
+                  "priority": "P2",
+                  "doc_title": "SOP: Large CATPart Upload Recovery",
                   "source": "sop.md",
-                  "error_signature": "UPLOAD_FAILED"
+                  "error_signature": "UPLOAD_FAILED",
+                  "category": "Application",
+                  "plm_module": "3DEXPERIENCE"
                 },
                 "similarity": 0.561
               },
@@ -781,45 +784,45 @@
                 "text": "1. `df -h /dsp/data/upload_tmp` — confirm the upload temp mount is at 100%.\n2. `find /dsp/data/upload_tmp -type f -mtime +2 -delete` to purge stale transfer fragments.\n3. `systemctl status dsuploadworker` to verify the worker process is alive.\n4. `systemctl restart dsuploadworker` to clear tranched in-flight upload handles.\n5. `rm -rf /dsp/cache/* && du -sh /dsp/cache` to wipe and confirm the upload cache is empty.\n6. Repeat the CATPart transfer from 3DSpace and monitor `/var/log/3ds/upload.log`.",
                 "metadata": {
                   "doc_title": "Runbook: CAD File Upload Failed",
-                  "category": "Application",
-                  "incident": "INC0012347",
                   "plm_module": "3DEXPERIENCE",
-                  "doc_type": "runbook",
-                  "section": "Steps to Resolve",
+                  "error_signature": "UPLOAD_FAILED",
+                  "incident": "INC0012347",
                   "priority": "P2",
+                  "section": "Steps to Resolve",
                   "source": "runbook.md",
-                  "error_signature": "UPLOAD_FAILED"
+                  "category": "Application",
+                  "doc_type": "runbook"
                 },
                 "similarity": 0.537
               },
               {
                 "text": "If the transfer still fails after cache clear, escalate to Senior Storage Engineer and disable upload throttling on the dynamic page quota.",
                 "metadata": {
-                  "plm_module": "3DEXPERIENCE",
-                  "doc_type": "runbook",
-                  "source": "runbook.md",
-                  "error_signature": "UPLOAD_FAILED",
                   "section": "Senior escalation state",
-                  "incident": "INC0012347",
-                  "priority": "P2",
+                  "category": "Application",
+                  "source": "runbook.md",
+                  "doc_type": "runbook",
                   "doc_title": "Runbook: CAD File Upload Failed",
-                  "category": "Application"
+                  "plm_module": "3DEXPERIENCE",
+                  "error_signature": "UPLOAD_FAILED",
+                  "incident": "INC0012347",
+                  "priority": "P2"
                 },
                 "similarity": 0.526
               },
               {
                 "text": "Historical incident INC4-2347-02: Intermittent upload aborts tied to full upload cache. Multiple small uploads began aborting mid-transfer after the shared cache directory filled with orphan chunks. Root cause: Upload storage/temp quota exhausted on the file store, inflating the dedicated upload cache.. Resolution: Cleared the upload cache and retried the transfer; a purge job prevented a recurrence.",
                 "metadata": {
-                  "doc_title": "Intermittent upload aborts tied to full upload cache",
                   "priority": "P2",
-                  "error_signature": "UPLOAD_FAILED",
-                  "resolved_solution": "Cleared the upload cache and retried the transfer; a purge job prevented a recurrence.",
-                  "doc_type": "historical_ticket",
                   "category": "Application",
-                  "plm_module": "3DEXPERIENCE",
+                  "section": "Intermittent upload aborts tied to full upload cache",
                   "source": "INC4-2347-02",
                   "incident": "INC0012347",
-                  "section": "Intermittent upload aborts tied to full upload cache"
+                  "plm_module": "3DEXPERIENCE",
+                  "error_signature": "UPLOAD_FAILED",
+                  "resolved_solution": "Cleared the upload cache and retried the transfer; a purge job prevented a recurrence.",
+                  "doc_title": "Intermittent upload aborts tied to full upload cache",
+                  "doc_type": "historical_ticket"
                 },
                 "similarity": 0.526
               },
@@ -829,11 +832,11 @@
                   "error_signature": "UPLOAD_FAILED",
                   "priority": "P2",
                   "doc_type": "runbook",
-                  "incident": "INC0012347",
                   "source": "runbook.md",
+                  "doc_title": "Runbook: CAD File Upload Failed",
                   "section": "Affected Components",
                   "category": "Application",
-                  "doc_title": "Runbook: CAD File Upload Failed",
+                  "incident": "INC0012347",
                   "plm_module": "3DEXPERIENCE"
                 },
                 "similarity": 0.461
@@ -841,52 +844,52 @@
               {
                 "text": "full — it just aborts.\n\n**Lucia:** Cache cleared and a fresh transfer finished. Verification on my side is clean.\n\n**Kenji:** Great, uploading is stable again. Closing this ticket.",
                 "metadata": {
+                  "source": "teams.md",
                   "plm_module": "3DEXPERIENCE",
                   "section": "Teams: INC0012347",
                   "category": "Application",
-                  "source": "teams.md",
-                  "priority": "P2",
                   "error_signature": "UPLOAD_FAILED",
-                  "incident": "INC0012347",
                   "doc_type": "teams_history",
-                  "doc_title": "Teams: INC0012347"
+                  "incident": "INC0012347",
+                  "doc_title": "Teams: INC0012347",
+                  "priority": "P2"
                 },
                 "similarity": 0.427
               },
               {
                 "text": "Contact the Storage Ops team if the temp partition cannot be freed below 85% utilization.",
                 "metadata": {
-                  "section": "Escalation",
-                  "category": "Application",
-                  "doc_title": "Runbook: CAD File Upload Failed",
-                  "doc_type": "runbook",
-                  "source": "runbook.md",
                   "priority": "P2",
-                  "incident": "INC0012347",
+                  "source": "runbook.md",
+                  "doc_title": "Runbook: CAD File Upload Failed",
+                  "section": "Escalation",
                   "plm_module": "3DEXPERIENCE",
-                  "error_signature": "UPLOAD_FAILED"
+                  "error_signature": "UPLOAD_FAILED",
+                  "incident": "INC0012347",
+                  "doc_type": "runbook",
+                  "category": "Application"
                 },
                 "similarity": 0.388
               },
               {
                 "text": "Recurs when oversized CATPart batches exceed the temp partition. Recommend raising the temp spill size and adding an automated fragment purge job.",
                 "metadata": {
+                  "section": "Recurring Problem",
+                  "plm_module": "3DEXPERIENCE",
                   "priority": "P2",
+                  "error_signature": "UPLOAD_FAILED",
                   "category": "Application",
                   "source": "sop.md",
-                  "plm_module": "3DEXPERIENCE",
-                  "doc_type": "sop",
                   "doc_title": "SOP: Large CATPart Upload Recovery",
                   "incident": "INC0012347",
-                  "error_signature": "UPLOAD_FAILED",
-                  "section": "Recurring Problem"
+                  "doc_type": "sop"
                 },
                 "similarity": 0.351
               }
             ],
             "error": "",
-            "duration_ms": 6446.18,
-            "timestamp": "2026-12-14T18:41:33.021109Z"
+            "duration_ms": 1516.6,
+            "timestamp": "2026-12-15T18:38:51.819957Z"
           }
         ]
       }
@@ -896,7 +899,7 @@
       "selected_action": "Check and free storage / temp disk space",
       "engineer": "",
       "reason": "",
-      "timestamp": "2026-12-14T18:41:34.267138Z"
+      "timestamp": "2026-12-15T18:38:52.621409Z"
     },
     "remediation": null,
     "lifecycle_status": "awaiting_approval",
@@ -961,15 +964,15 @@
         "resolved_solution": null,
         "incident": "INC0012347",
         "metadata": {
-          "section": "Purpose",
-          "doc_type": "sop",
           "source": "sop.md",
-          "doc_title": "SOP: Large CATPart Upload Recovery",
-          "category": "Application",
           "incident": "INC0012347",
-          "priority": "P2",
+          "category": "Application",
           "error_signature": "UPLOAD_FAILED",
-          "plm_module": "3DEXPERIENCE"
+          "doc_title": "SOP: Large CATPart Upload Recovery",
+          "plm_module": "3DEXPERIENCE",
+          "priority": "P2",
+          "doc_type": "sop",
+          "section": "Purpose"
         },
         "validated": true,
         "validation_reason": "metadata matched; semantic=81%; lexical=26%"
@@ -983,15 +986,15 @@
         "resolved_solution": null,
         "incident": "INC0012347",
         "metadata": {
-          "source": "runbook.md",
+          "category": "Application",
+          "incident": "INC0012347",
           "priority": "P2",
           "section": "Symptom",
           "doc_title": "Runbook: CAD File Upload Failed",
+          "source": "runbook.md",
+          "plm_module": "3DEXPERIENCE",
           "doc_type": "runbook",
-          "category": "Application",
-          "error_signature": "UPLOAD_FAILED",
-          "incident": "INC0012347",
-          "plm_module": "3DEXPERIENCE"
+          "error_signature": "UPLOAD_FAILED"
         },
         "validated": true,
         "validation_reason": "metadata matched; semantic=78%; lexical=35%"
@@ -1005,16 +1008,16 @@
         "resolved_solution": "Freed the temp spill partition by deleting stale fragments and restarted the upload worker service.",
         "incident": "INC0012347",
         "metadata": {
-          "doc_title": "3DSpace upload stalls for large CATPart files",
-          "category": "Application",
-          "incident": "INC0012347",
-          "source": "INC4-2347-01",
-          "resolved_solution": "Freed the temp spill partition by deleting stale fragments and restarted the upload worker service.",
           "plm_module": "3DEXPERIENCE",
-          "error_signature": "UPLOAD_FAILED",
           "section": "3DSpace upload stalls for large CATPart files",
+          "incident": "INC0012347",
+          "category": "Application",
+          "doc_type": "historical_ticket",
           "priority": "P2",
-          "doc_type": "historical_ticket"
+          "source": "INC4-2347-01",
+          "error_signature": "UPLOAD_FAILED",
+          "resolved_solution": "Freed the temp spill partition by deleting stale fragments and restarted the upload worker service.",
+          "doc_title": "3DSpace upload stalls for large CATPart files"
         },
         "validated": true,
         "validation_reason": "metadata matched; semantic=74%; lexical=35%"
@@ -1028,15 +1031,15 @@
         "resolved_solution": null,
         "incident": "INC0012347",
         "metadata": {
-          "category": "Application",
-          "plm_module": "3DEXPERIENCE",
+          "incident": "INC0012347",
           "doc_type": "teams_history",
           "section": "Teams: INC0012347",
-          "error_signature": "UPLOAD_FAILED",
-          "incident": "INC0012347",
+          "plm_module": "3DEXPERIENCE",
           "priority": "P2",
-          "source": "teams.md",
-          "doc_title": "Teams: INC0012347"
+          "error_signature": "UPLOAD_FAILED",
+          "doc_title": "Teams: INC0012347",
+          "category": "Application",
+          "source": "teams.md"
         },
         "validated": true,
         "validation_reason": "metadata matched; semantic=62%; lexical=26%"
@@ -1050,15 +1053,15 @@
         "resolved_solution": null,
         "incident": "INC0012347",
         "metadata": {
-          "priority": "P2",
           "doc_type": "sop",
-          "plm_module": "3DEXPERIENCE",
-          "incident": "INC0012347",
-          "doc_title": "SOP: Large CATPart Upload Recovery",
           "section": "Procedure",
-          "category": "Application",
+          "incident": "INC0012347",
+          "priority": "P2",
+          "doc_title": "SOP: Large CATPart Upload Recovery",
           "source": "sop.md",
-          "error_signature": "UPLOAD_FAILED"
+          "error_signature": "UPLOAD_FAILED",
+          "category": "Application",
+          "plm_module": "3DEXPERIENCE"
         },
         "validated": true,
         "validation_reason": "metadata matched; semantic=56%; lexical=9%"
@@ -1073,14 +1076,14 @@
         "incident": "INC0012347",
         "metadata": {
           "doc_title": "Runbook: CAD File Upload Failed",
-          "category": "Application",
-          "incident": "INC0012347",
           "plm_module": "3DEXPERIENCE",
-          "doc_type": "runbook",
-          "section": "Steps to Resolve",
+          "error_signature": "UPLOAD_FAILED",
+          "incident": "INC0012347",
           "priority": "P2",
+          "section": "Steps to Resolve",
           "source": "runbook.md",
-          "error_signature": "UPLOAD_FAILED"
+          "category": "Application",
+          "doc_type": "runbook"
         },
         "validated": true,
         "validation_reason": "metadata matched; semantic=54%; lexical=9%"
@@ -1094,15 +1097,15 @@
         "resolved_solution": null,
         "incident": "INC0012347",
         "metadata": {
-          "plm_module": "3DEXPERIENCE",
-          "doc_type": "runbook",
-          "source": "runbook.md",
-          "error_signature": "UPLOAD_FAILED",
           "section": "Senior escalation state",
-          "incident": "INC0012347",
-          "priority": "P2",
+          "category": "Application",
+          "source": "runbook.md",
+          "doc_type": "runbook",
           "doc_title": "Runbook: CAD File Upload Failed",
-          "category": "Application"
+          "plm_module": "3DEXPERIENCE",
+          "error_signature": "UPLOAD_FAILED",
+          "incident": "INC0012347",
+          "priority": "P2"
         },
         "validated": true,
         "validation_reason": "metadata matched; semantic=53%; lexical=22%"
@@ -1116,16 +1119,16 @@
         "resolved_solution": "Cleared the upload cache and retried the transfer; a purge job prevented a recurrence.",
         "incident": "INC0012347",
         "metadata": {
-          "doc_title": "Intermittent upload aborts tied to full upload cache",
           "priority": "P2",
-          "error_signature": "UPLOAD_FAILED",
-          "resolved_solution": "Cleared the upload cache and retried the transfer; a purge job prevented a recurrence.",
-          "doc_type": "historical_ticket",
           "category": "Application",
-          "plm_module": "3DEXPERIENCE",
+          "section": "Intermittent upload aborts tied to full upload cache",
           "source": "INC4-2347-02",
           "incident": "INC0012347",
-          "section": "Intermittent upload aborts tied to full upload cache"
+          "plm_module": "3DEXPERIENCE",
+          "error_signature": "UPLOAD_FAILED",
+          "resolved_solution": "Cleared the upload cache and retried the transfer; a purge job prevented a recurrence.",
+          "doc_title": "Intermittent upload aborts tied to full upload cache",
+          "doc_type": "historical_ticket"
         },
         "validated": true,
         "validation_reason": "metadata matched; semantic=53%; lexical=26%"
@@ -1142,11 +1145,11 @@
           "error_signature": "UPLOAD_FAILED",
           "priority": "P2",
           "doc_type": "runbook",
-          "incident": "INC0012347",
           "source": "runbook.md",
+          "doc_title": "Runbook: CAD File Upload Failed",
           "section": "Affected Components",
           "category": "Application",
-          "doc_title": "Runbook: CAD File Upload Failed",
+          "incident": "INC0012347",
           "plm_module": "3DEXPERIENCE"
         },
         "validated": true,
@@ -1161,15 +1164,15 @@
         "resolved_solution": null,
         "incident": "INC0012347",
         "metadata": {
+          "source": "teams.md",
           "plm_module": "3DEXPERIENCE",
           "section": "Teams: INC0012347",
           "category": "Application",
-          "source": "teams.md",
-          "priority": "P2",
           "error_signature": "UPLOAD_FAILED",
-          "incident": "INC0012347",
           "doc_type": "teams_history",
-          "doc_title": "Teams: INC0012347"
+          "incident": "INC0012347",
+          "doc_title": "Teams: INC0012347",
+          "priority": "P2"
         },
         "validated": true,
         "validation_reason": "metadata matched; semantic=43%; lexical=9%"
@@ -1183,15 +1186,15 @@
         "resolved_solution": null,
         "incident": "INC0012347",
         "metadata": {
-          "section": "Escalation",
-          "category": "Application",
-          "doc_title": "Runbook: CAD File Upload Failed",
-          "doc_type": "runbook",
-          "source": "runbook.md",
           "priority": "P2",
-          "incident": "INC0012347",
+          "source": "runbook.md",
+          "doc_title": "Runbook: CAD File Upload Failed",
+          "section": "Escalation",
           "plm_module": "3DEXPERIENCE",
-          "error_signature": "UPLOAD_FAILED"
+          "error_signature": "UPLOAD_FAILED",
+          "incident": "INC0012347",
+          "doc_type": "runbook",
+          "category": "Application"
         },
         "validated": true,
         "validation_reason": "metadata matched; semantic=39%; lexical=4%"
@@ -1205,15 +1208,15 @@
         "resolved_solution": null,
         "incident": "INC0012347",
         "metadata": {
+          "section": "Recurring Problem",
+          "plm_module": "3DEXPERIENCE",
           "priority": "P2",
+          "error_signature": "UPLOAD_FAILED",
           "category": "Application",
           "source": "sop.md",
-          "plm_module": "3DEXPERIENCE",
-          "doc_type": "sop",
           "doc_title": "SOP: Large CATPart Upload Recovery",
           "incident": "INC0012347",
-          "error_signature": "UPLOAD_FAILED",
-          "section": "Recurring Problem"
+          "doc_type": "sop"
         },
         "validated": true,
         "validation_reason": "metadata matched; semantic=35%; lexical=4%"
@@ -1361,8 +1364,8 @@
       "status": "started",
       "message": "Commander MCP workflow started",
       "detail": "INC0012347",
-      "index": 123,
-      "ts": "2026-12-14T18:41:21.202640+00:00",
+      "index": 0,
+      "ts": "2026-12-15T18:38:46.986384+00:00",
       "duration_ms": null
     },
     {
@@ -1370,8 +1373,8 @@
       "status": "running",
       "message": "Incident fetched through MCP",
       "detail": "INC0012347",
-      "index": 124,
-      "ts": "2026-12-14T18:41:34.253927+00:00",
+      "index": 1,
+      "ts": "2026-12-15T18:38:52.611690+00:00",
       "duration_ms": null
     },
     {
@@ -1379,8 +1382,8 @@
       "status": "completed",
       "message": "Incident fetched through MCP",
       "detail": "INC0012347",
-      "index": 125,
-      "ts": "2026-12-14T18:41:34.254944+00:00",
+      "index": 2,
+      "ts": "2026-12-15T18:38:52.612194+00:00",
       "duration_ms": null
     },
     {
@@ -1388,8 +1391,8 @@
       "status": "started",
       "message": "Incident Analysis started",
       "detail": "INC0012347",
-      "index": 126,
-      "ts": "2026-12-14T18:41:34.256534+00:00",
+      "index": 3,
+      "ts": "2026-12-15T18:38:52.612601+00:00",
       "duration_ms": null
     },
     {
@@ -1397,8 +1400,8 @@
       "status": "running",
       "message": "Classifying incident",
       "detail": "INC0012347",
-      "index": 127,
-      "ts": "2026-12-14T18:41:34.258198+00:00",
+      "index": 4,
+      "ts": "2026-12-15T18:38:52.612922+00:00",
       "duration_ms": null
     },
     {
@@ -1406,26 +1409,26 @@
       "status": "completed",
       "message": "Classification complete",
       "detail": "P2 incident affecting 3DEXPERIENCE (unknown). User-reported uploading large catpart files to 3dspace fails mid-transfer.. High impact - requires immediate investigation.",
-      "index": 128,
-      "ts": "2026-12-14T18:41:34.260139+00:00",
+      "index": 5,
+      "ts": "2026-12-15T18:38:52.613500+00:00",
       "duration_ms": null
     },
     {
       "agent": "Incident Analysis",
       "status": "completed",
       "message": "Incident Analysis completed",
-      "detail": "2.23 ms",
-      "index": 129,
-      "ts": "2026-12-14T18:41:34.260433+00:00",
-      "duration_ms": 2.23
+      "detail": "1.27 ms",
+      "index": 6,
+      "ts": "2026-12-15T18:38:52.614196+00:00",
+      "duration_ms": 1.27
     },
     {
       "agent": "Incident Analysis",
       "status": "running",
       "message": "Incident classified",
       "detail": "INC0012347",
-      "index": 130,
-      "ts": "2026-12-14T18:41:34.260696+00:00",
+      "index": 7,
+      "ts": "2026-12-15T18:38:52.614572+00:00",
       "duration_ms": null
     },
     {
@@ -1433,8 +1436,8 @@
       "status": "completed",
       "message": "Incident classified",
       "detail": "INC0012347",
-      "index": 131,
-      "ts": "2026-12-14T18:41:34.262093+00:00",
+      "index": 8,
+      "ts": "2026-12-15T18:38:52.615060+00:00",
       "duration_ms": null
     },
     {
@@ -1442,8 +1445,8 @@
       "status": "running",
       "message": "Agentic RAG completed in 1 attempt(s)",
       "detail": "INC0012347",
-      "index": 132,
-      "ts": "2026-12-14T18:41:34.262426+00:00",
+      "index": 9,
+      "ts": "2026-12-15T18:38:52.615393+00:00",
       "duration_ms": null
     },
     {
@@ -1451,8 +1454,8 @@
       "status": "completed",
       "message": "Agentic RAG completed in 1 attempt(s)",
       "detail": "INC0012347",
-      "index": 133,
-      "ts": "2026-12-14T18:41:34.262759+00:00",
+      "index": 10,
+      "ts": "2026-12-15T18:38:52.615854+00:00",
       "duration_ms": null
     },
     {
@@ -1460,8 +1463,8 @@
       "status": "started",
       "message": "Root Cause Analysis started",
       "detail": "INC0012347",
-      "index": 134,
-      "ts": "2026-12-14T18:41:34.263066+00:00",
+      "index": 11,
+      "ts": "2026-12-15T18:38:52.616150+00:00",
       "duration_ms": null
     },
     {
@@ -1469,8 +1472,8 @@
       "status": "running",
       "message": "Correlating log + knowledge evidence",
       "detail": "INC0012347",
-      "index": 135,
-      "ts": "2026-12-14T18:41:34.263410+00:00",
+      "index": 12,
+      "ts": "2026-12-15T18:38:52.616622+00:00",
       "duration_ms": null
     },
     {
@@ -1478,26 +1481,26 @@
       "status": "completed",
       "message": "Confidence 92%",
       "detail": "Upload storage / temp quota exhausted on the file store used by UploadWorker.",
-      "index": 136,
-      "ts": "2026-12-14T18:41:34.263856+00:00",
+      "index": 13,
+      "ts": "2026-12-15T18:38:52.617057+00:00",
       "duration_ms": null
     },
     {
       "agent": "Root Cause Analysis",
       "status": "completed",
       "message": "Root Cause Analysis completed",
-      "detail": "0.74 ms",
-      "index": 137,
-      "ts": "2026-12-14T18:41:34.264154+00:00",
-      "duration_ms": 0.74
+      "detail": "0.77 ms",
+      "index": 14,
+      "ts": "2026-12-15T18:38:52.617394+00:00",
+      "duration_ms": 0.77
     },
     {
       "agent": "Root Cause Analysis",
       "status": "running",
       "message": "Upload storage / temp quota exhausted on the file store used by UploadWorker.",
       "detail": "INC0012347",
-      "index": 138,
-      "ts": "2026-12-14T18:41:34.264374+00:00",
+      "index": 15,
+      "ts": "2026-12-15T18:38:52.617811+00:00",
       "duration_ms": null
     },
     {
@@ -1505,8 +1508,8 @@
       "status": "completed",
       "message": "Upload storage / temp quota exhausted on the file store used by UploadWorker.",
       "detail": "INC0012347",
-      "index": 139,
-      "ts": "2026-12-14T18:41:34.264804+00:00",
+      "index": 16,
+      "ts": "2026-12-15T18:38:52.618342+00:00",
       "duration_ms": null
     },
     {
@@ -1514,8 +1517,8 @@
       "status": "started",
       "message": "Resolution Recommendation started",
       "detail": "INC0012347",
-      "index": 140,
-      "ts": "2026-12-14T18:41:34.265288+00:00",
+      "index": 17,
+      "ts": "2026-12-15T18:38:52.618656+00:00",
       "duration_ms": null
     },
     {
@@ -1523,8 +1526,8 @@
       "status": "running",
       "message": "Ranking remediation options",
       "detail": "INC0012347",
-      "index": 141,
-      "ts": "2026-12-14T18:41:34.265596+00:00",
+      "index": 18,
+      "ts": "2026-12-15T18:38:52.619166+00:00",
       "duration_ms": null
     },
     {
@@ -1532,26 +1535,26 @@
       "status": "completed",
       "message": "top: Check and free storage / temp disk space @97%",
       "detail": "Ranked fix list generated",
-      "index": 142,
-      "ts": "2026-12-14T18:41:34.265978+00:00",
+      "index": 19,
+      "ts": "2026-12-15T18:38:52.619629+00:00",
       "duration_ms": null
     },
     {
       "agent": "Resolution Recommendation",
       "status": "completed",
       "message": "Resolution Recommendation completed",
-      "detail": "0.65 ms",
-      "index": 143,
-      "ts": "2026-12-14T18:41:34.266247+00:00",
-      "duration_ms": 0.65
+      "detail": "0.99 ms",
+      "index": 20,
+      "ts": "2026-12-15T18:38:52.620162+00:00",
+      "duration_ms": 0.99
     },
     {
       "agent": "Resolution Recommendation",
       "status": "running",
       "message": "Ranked recommendations generated",
       "detail": "INC0012347",
-      "index": 144,
-      "ts": "2026-12-14T18:41:34.266559+00:00",
+      "index": 21,
+      "ts": "2026-12-15T18:38:52.620658+00:00",
       "duration_ms": null
     },
     {
@@ -1559,8 +1562,8 @@
       "status": "completed",
       "message": "Ranked recommendations generated",
       "detail": "INC0012347",
-      "index": 145,
-      "ts": "2026-12-14T18:41:34.266864+00:00",
+      "index": 22,
+      "ts": "2026-12-15T18:38:52.621070+00:00",
       "duration_ms": null
     },
     {
@@ -1568,8 +1571,8 @@
       "status": "running",
       "message": "Engineer approval required before mock remediation",
       "detail": "INC0012347",
-      "index": 146,
-      "ts": "2026-12-14T18:41:34.267366+00:00",
+      "index": 23,
+      "ts": "2026-12-15T18:38:52.621805+00:00",
       "duration_ms": null
     },
     {
@@ -1577,12 +1580,12 @@
       "status": "completed",
       "message": "Engineer approval required before mock remediation",
       "detail": "INC0012347",
-      "index": 147,
-      "ts": "2026-12-14T18:41:34.267591+00:00",
+      "index": 24,
+      "ts": "2026-12-15T18:38:52.622353+00:00",
       "duration_ms": null
     }
   ],
-  "duration_seconds": 19.137,
+  "duration_seconds": 9.789,
   "agent_state": "awaiting_approval",
   "approval_status": "awaiting_engineer_approval",
   "approval_decision": "",
@@ -1591,7 +1594,7 @@
     "selected_action": "Check and free storage / temp disk space",
     "engineer": "",
     "reason": "",
-    "timestamp": "2026-12-14T18:41:34.267138Z"
+    "timestamp": "2026-12-15T18:38:52.621409Z"
   },
   "remediation": null,
   "execution_history": [
@@ -1603,7 +1606,7 @@
       "error": "",
       "attempts": 1,
       "duration_ms": 0.0,
-      "timestamp": "2026-12-14T18:41:34.253913Z"
+      "timestamp": "2026-12-15T18:38:52.611658Z"
     },
     {
       "state": "analyzing",
@@ -1613,7 +1616,7 @@
       "error": "",
       "attempts": 1,
       "duration_ms": 0.0,
-      "timestamp": "2026-12-14T18:41:34.260683Z"
+      "timestamp": "2026-12-15T18:38:52.614558Z"
     },
     {
       "state": "retrieving",
@@ -1623,7 +1626,7 @@
       "error": "",
       "attempts": 1,
       "duration_ms": 0.0,
-      "timestamp": "2026-12-14T18:41:34.262416Z"
+      "timestamp": "2026-12-15T18:38:52.615384Z"
     },
     {
       "state": "root_cause",
@@ -1633,7 +1636,7 @@
       "error": "",
       "attempts": 1,
       "duration_ms": 0.0,
-      "timestamp": "2026-12-14T18:41:34.264364Z"
+      "timestamp": "2026-12-15T18:38:52.617793Z"
     },
     {
       "state": "resolution",
@@ -1643,7 +1646,7 @@
       "error": "",
       "attempts": 1,
       "duration_ms": 0.0,
-      "timestamp": "2026-12-14T18:41:34.266549Z"
+      "timestamp": "2026-12-15T18:38:52.620645Z"
     },
     {
       "state": "awaiting_approval",
@@ -1653,7 +1656,7 @@
       "error": "",
       "attempts": 1,
       "duration_ms": 0.0,
-      "timestamp": "2026-12-14T18:41:34.267360Z"
+      "timestamp": "2026-12-15T18:38:52.621795Z"
     }
   ],
   "mcp_statuses": [
@@ -1670,7 +1673,8 @@
         "update_incident_state"
       ],
       "error": "",
-      "updated_at": "2026-12-14T18:41:35.372575Z"
+      "updated_at": "2026-12-15T18:38:53.841221Z",
+      "last_successful_connection": "2026-12-15T18:38:53.841209Z"
     },
     {
       "name": "knowledge",
@@ -1683,7 +1687,8 @@
         "search_sops"
       ],
       "error": "",
-      "updated_at": "2026-12-14T18:41:36.444228Z"
+      "updated_at": "2026-12-15T18:38:54.870855Z",
+      "last_successful_connection": "2026-12-15T18:38:54.870844Z"
     },
     {
       "name": "plm_operations",
@@ -1697,7 +1702,8 @@
         "send_mock_teams_notification"
       ],
       "error": "",
-      "updated_at": "2026-12-14T18:41:39.577682Z"
+      "updated_at": "2026-12-15T18:38:56.081801Z",
+      "last_successful_connection": "2026-12-15T18:38:56.081789Z"
     }
   ],
   "mcp_history": [
@@ -1723,7 +1729,7 @@
         "assigned_to": "Unassigned",
         "caller": "Ada.Lovelace",
         "created_at": "2026-08-05T09:30:00Z",
-        "updated_at": "2026-12-14T18:35:02.257663Z",
+        "updated_at": "2026-12-15T18:35:55.186760Z",
         "resolved_at": null,
         "work_notes": [],
         "ai_analysis": null,
@@ -1743,8 +1749,8 @@
         "escalation_reason": ""
       },
       "error": "",
-      "duration_ms": 4.22,
-      "timestamp": "2026-12-14T18:41:26.564530Z"
+      "duration_ms": 4.95,
+      "timestamp": "2026-12-15T18:38:50.292197Z"
     },
     {
       "server": "plm_operations",
@@ -1781,8 +1787,8 @@
         "summary": "Parsed 9 log lines from 'UploadWorker'. Detected 4 error(s) across 1 signature(s); dominant signature 'UPLOAD_FAILED' with 4 occurrence(s)."
       },
       "error": "",
-      "duration_ms": 4.91,
-      "timestamp": "2026-12-14T18:41:26.570359Z"
+      "duration_ms": 5.95,
+      "timestamp": "2026-12-15T18:38:50.298967Z"
     },
     {
       "server": "knowledge",
@@ -1809,76 +1815,76 @@
         {
           "text": "Restore reliable CAD file uploads into 3DSpace when transfer aborts due to exhausted upload temp quota on the file store.",
           "metadata": {
-            "section": "Purpose",
-            "doc_type": "sop",
             "source": "sop.md",
-            "doc_title": "SOP: Large CATPart Upload Recovery",
-            "category": "Application",
             "incident": "INC0012347",
-            "priority": "P2",
+            "category": "Application",
             "error_signature": "UPLOAD_FAILED",
-            "plm_module": "3DEXPERIENCE"
+            "doc_title": "SOP: Large CATPart Upload Recovery",
+            "plm_module": "3DEXPERIENCE",
+            "priority": "P2",
+            "doc_type": "sop",
+            "section": "Purpose"
           },
           "similarity": 0.809
         },
         {
           "text": "Uploading large CATPart files to 3DSpace fails mid-transfer. The transfer starts normally then stalls or aborts before completion, often at a consistent percentage.",
           "metadata": {
-            "source": "runbook.md",
+            "category": "Application",
+            "incident": "INC0012347",
             "priority": "P2",
             "section": "Symptom",
             "doc_title": "Runbook: CAD File Upload Failed",
+            "source": "runbook.md",
+            "plm_module": "3DEXPERIENCE",
             "doc_type": "runbook",
-            "category": "Application",
-            "error_signature": "UPLOAD_FAILED",
-            "incident": "INC0012347",
-            "plm_module": "3DEXPERIENCE"
+            "error_signature": "UPLOAD_FAILED"
           },
           "similarity": 0.776
         },
         {
           "text": "Historical incident INC4-2347-01: 3DSpace upload stalls for large CATPart files. User reports a 1.8 GB CATPart stalls at 62% during upload and never completes. Root cause: Upload storage and temp quota exhausted on the file store.. Resolution: Freed the temp spill partition by deleting stale fragments and restarted the upload worker service.",
           "metadata": {
-            "doc_title": "3DSpace upload stalls for large CATPart files",
-            "category": "Application",
-            "incident": "INC0012347",
-            "source": "INC4-2347-01",
-            "resolved_solution": "Freed the temp spill partition by deleting stale fragments and restarted the upload worker service.",
             "plm_module": "3DEXPERIENCE",
-            "error_signature": "UPLOAD_FAILED",
             "section": "3DSpace upload stalls for large CATPart files",
+            "incident": "INC0012347",
+            "category": "Application",
+            "doc_type": "historical_ticket",
             "priority": "P2",
-            "doc_type": "historical_ticket"
+            "source": "INC4-2347-01",
+            "error_signature": "UPLOAD_FAILED",
+            "resolved_solution": "Freed the temp spill partition by deleting stale fragments and restarted the upload worker service.",
+            "doc_title": "3DSpace upload stalls for large CATPart files"
           },
           "similarity": 0.736
         },
         {
           "text": "**Sofia:** Anyone else seeing big CATPart uploads to 3DSpace die partway through?\n\n**Kenji:** Yes, the temp partition hosting the file store is pegged at 100%. Old fragments never got cleaned up.\n\n**Lucia:** I purged files older than two days and restarted the upload worker service.\n\n**Kenji:** Why did it tank even with the worker alive? It should be splitting the stream.\n\n**Sofia:** The worker can't buffer a stalled transfer once spill disk is full — it just aborts.\n\n**Lucia:** Cache cleared and a fresh tr",
           "metadata": {
-            "category": "Application",
-            "plm_module": "3DEXPERIENCE",
+            "incident": "INC0012347",
             "doc_type": "teams_history",
             "section": "Teams: INC0012347",
-            "error_signature": "UPLOAD_FAILED",
-            "incident": "INC0012347",
+            "plm_module": "3DEXPERIENCE",
             "priority": "P2",
-            "source": "teams.md",
-            "doc_title": "Teams: INC0012347"
+            "error_signature": "UPLOAD_FAILED",
+            "doc_title": "Teams: INC0012347",
+            "category": "Application",
+            "source": "teams.md"
           },
           "similarity": 0.617
         },
         {
           "text": "1. Open a remote session to the StorageNode host.\n2. Inspect upload temp usage and reclaim disk space by purging stale fragments.\n3. Restart the upload worker service and clear the upload cache.\n4. Trigger a fresh CATPart upload and confirm it completes end to end.\n5. Record final disk headroom in the ticket before closing.",
           "metadata": {
-            "priority": "P2",
             "doc_type": "sop",
-            "plm_module": "3DEXPERIENCE",
-            "incident": "INC0012347",
-            "doc_title": "SOP: Large CATPart Upload Recovery",
             "section": "Procedure",
-            "category": "Application",
+            "incident": "INC0012347",
+            "priority": "P2",
+            "doc_title": "SOP: Large CATPart Upload Recovery",
             "source": "sop.md",
-            "error_signature": "UPLOAD_FAILED"
+            "error_signature": "UPLOAD_FAILED",
+            "category": "Application",
+            "plm_module": "3DEXPERIENCE"
           },
           "similarity": 0.561
         },
@@ -1886,45 +1892,45 @@
           "text": "1. `df -h /dsp/data/upload_tmp` — confirm the upload temp mount is at 100%.\n2. `find /dsp/data/upload_tmp -type f -mtime +2 -delete` to purge stale transfer fragments.\n3. `systemctl status dsuploadworker` to verify the worker process is alive.\n4. `systemctl restart dsuploadworker` to clear tranched in-flight upload handles.\n5. `rm -rf /dsp/cache/* && du -sh /dsp/cache` to wipe and confirm the upload cache is empty.\n6. Repeat the CATPart transfer from 3DSpace and monitor `/var/log/3ds/upload.log`.",
           "metadata": {
             "doc_title": "Runbook: CAD File Upload Failed",
-            "category": "Application",
-            "incident": "INC0012347",
             "plm_module": "3DEXPERIENCE",
-            "doc_type": "runbook",
-            "section": "Steps to Resolve",
+            "error_signature": "UPLOAD_FAILED",
+            "incident": "INC0012347",
             "priority": "P2",
+            "section": "Steps to Resolve",
             "source": "runbook.md",
-            "error_signature": "UPLOAD_FAILED"
+            "category": "Application",
+            "doc_type": "runbook"
           },
           "similarity": 0.537
         },
         {
           "text": "If the transfer still fails after cache clear, escalate to Senior Storage Engineer and disable upload throttling on the dynamic page quota.",
           "metadata": {
-            "plm_module": "3DEXPERIENCE",
-            "doc_type": "runbook",
-            "source": "runbook.md",
-            "error_signature": "UPLOAD_FAILED",
             "section": "Senior escalation state",
-            "incident": "INC0012347",
-            "priority": "P2",
+            "category": "Application",
+            "source": "runbook.md",
+            "doc_type": "runbook",
             "doc_title": "Runbook: CAD File Upload Failed",
-            "category": "Application"
+            "plm_module": "3DEXPERIENCE",
+            "error_signature": "UPLOAD_FAILED",
+            "incident": "INC0012347",
+            "priority": "P2"
           },
           "similarity": 0.526
         },
         {
           "text": "Historical incident INC4-2347-02: Intermittent upload aborts tied to full upload cache. Multiple small uploads began aborting mid-transfer after the shared cache directory filled with orphan chunks. Root cause: Upload storage/temp quota exhausted on the file store, inflating the dedicated upload cache.. Resolution: Cleared the upload cache and retried the transfer; a purge job prevented a recurrence.",
           "metadata": {
-            "doc_title": "Intermittent upload aborts tied to full upload cache",
             "priority": "P2",
-            "error_signature": "UPLOAD_FAILED",
-            "resolved_solution": "Cleared the upload cache and retried the transfer; a purge job prevented a recurrence.",
-            "doc_type": "historical_ticket",
             "category": "Application",
-            "plm_module": "3DEXPERIENCE",
+            "section": "Intermittent upload aborts tied to full upload cache",
             "source": "INC4-2347-02",
             "incident": "INC0012347",
-            "section": "Intermittent upload aborts tied to full upload cache"
+            "plm_module": "3DEXPERIENCE",
+            "error_signature": "UPLOAD_FAILED",
+            "resolved_solution": "Cleared the upload cache and retried the transfer; a purge job prevented a recurrence.",
+            "doc_title": "Intermittent upload aborts tied to full upload cache",
+            "doc_type": "historical_ticket"
           },
           "similarity": 0.526
         },
@@ -1934,11 +1940,11 @@
             "error_signature": "UPLOAD_FAILED",
             "priority": "P2",
             "doc_type": "runbook",
-            "incident": "INC0012347",
             "source": "runbook.md",
+            "doc_title": "Runbook: CAD File Upload Failed",
             "section": "Affected Components",
             "category": "Application",
-            "doc_title": "Runbook: CAD File Upload Failed",
+            "incident": "INC0012347",
             "plm_module": "3DEXPERIENCE"
           },
           "similarity": 0.461
@@ -1946,52 +1952,52 @@
         {
           "text": "full — it just aborts.\n\n**Lucia:** Cache cleared and a fresh transfer finished. Verification on my side is clean.\n\n**Kenji:** Great, uploading is stable again. Closing this ticket.",
           "metadata": {
+            "source": "teams.md",
             "plm_module": "3DEXPERIENCE",
             "section": "Teams: INC0012347",
             "category": "Application",
-            "source": "teams.md",
-            "priority": "P2",
             "error_signature": "UPLOAD_FAILED",
-            "incident": "INC0012347",
             "doc_type": "teams_history",
-            "doc_title": "Teams: INC0012347"
+            "incident": "INC0012347",
+            "doc_title": "Teams: INC0012347",
+            "priority": "P2"
           },
           "similarity": 0.427
         },
         {
           "text": "Contact the Storage Ops team if the temp partition cannot be freed below 85% utilization.",
           "metadata": {
-            "section": "Escalation",
-            "category": "Application",
-            "doc_title": "Runbook: CAD File Upload Failed",
-            "doc_type": "runbook",
-            "source": "runbook.md",
             "priority": "P2",
-            "incident": "INC0012347",
+            "source": "runbook.md",
+            "doc_title": "Runbook: CAD File Upload Failed",
+            "section": "Escalation",
             "plm_module": "3DEXPERIENCE",
-            "error_signature": "UPLOAD_FAILED"
+            "error_signature": "UPLOAD_FAILED",
+            "incident": "INC0012347",
+            "doc_type": "runbook",
+            "category": "Application"
           },
           "similarity": 0.388
         },
         {
           "text": "Recurs when oversized CATPart batches exceed the temp partition. Recommend raising the temp spill size and adding an automated fragment purge job.",
           "metadata": {
+            "section": "Recurring Problem",
+            "plm_module": "3DEXPERIENCE",
             "priority": "P2",
+            "error_signature": "UPLOAD_FAILED",
             "category": "Application",
             "source": "sop.md",
-            "plm_module": "3DEXPERIENCE",
-            "doc_type": "sop",
             "doc_title": "SOP: Large CATPart Upload Recovery",
             "incident": "INC0012347",
-            "error_signature": "UPLOAD_FAILED",
-            "section": "Recurring Problem"
+            "doc_type": "sop"
           },
           "similarity": 0.351
         }
       ],
       "error": "",
-      "duration_ms": 6446.18,
-      "timestamp": "2026-12-14T18:41:33.021109Z"
+      "duration_ms": 1516.6,
+      "timestamp": "2026-12-15T18:38:51.819957Z"
     },
     {
       "server": "servicenow",
@@ -2012,7 +2018,7 @@
           "assigned_to": "Unassigned",
           "caller": "Ada.Lovelace",
           "created_at": "2026-08-05T09:30:00Z",
-          "updated_at": "2026-12-14T18:35:02.257663Z",
+          "updated_at": "2026-12-15T18:35:55.186760Z",
           "resolved_at": null,
           "work_notes": [],
           "ai_analysis": null,
@@ -2033,7 +2039,7 @@
                 "assigned_to": "Unassigned",
                 "caller": "Ada.Lovelace",
                 "created_at": "2026-08-05T09:30:00Z",
-                "updated_at": "2026-12-14T18:35:02.257663Z",
+                "updated_at": "2026-12-15T18:35:55.186760Z",
                 "resolved_at": null,
                 "work_notes": [],
                 "ai_analysis": null,
@@ -2043,7 +2049,7 @@
                   "selected_action": "Check and free storage / temp disk space",
                   "engineer": "",
                   "reason": "",
-                  "timestamp": "2026-12-14T18:41:34.267138Z"
+                  "timestamp": "2026-12-15T18:38:52.621409Z"
                 },
                 "remediation": null,
                 "lifecycle_status": "awaiting_approval",
@@ -2108,15 +2114,15 @@
                     "resolved_solution": null,
                     "incident": "INC0012347",
                     "metadata": {
-                      "section": "Purpose",
-                      "doc_type": "sop",
                       "source": "sop.md",
-                      "doc_title": "SOP: Large CATPart Upload Recovery",
-                      "category": "Application",
                       "incident": "INC0012347",
-                      "priority": "P2",
+                      "category": "Application",
                       "error_signature": "UPLOAD_FAILED",
-                      "plm_module": "3DEXPERIENCE"
+                      "doc_title": "SOP: Large CATPart Upload Recovery",
+                      "plm_module": "3DEXPERIENCE",
+                      "priority": "P2",
+                      "doc_type": "sop",
+                      "section": "Purpose"
                     },
                     "validated": true,
                     "validation_reason": "metadata matched; semantic=81%; lexical=26%"
@@ -2130,15 +2136,15 @@
                     "resolved_solution": null,
                     "incident": "INC0012347",
                     "metadata": {
-                      "source": "runbook.md",
+                      "category": "Application",
+                      "incident": "INC0012347",
                       "priority": "P2",
                       "section": "Symptom",
                       "doc_title": "Runbook: CAD File Upload Failed",
+                      "source": "runbook.md",
+                      "plm_module": "3DEXPERIENCE",
                       "doc_type": "runbook",
-                      "category": "Application",
-                      "error_signature": "UPLOAD_FAILED",
-                      "incident": "INC0012347",
-                      "plm_module": "3DEXPERIENCE"
+                      "error_signature": "UPLOAD_FAILED"
                     },
                     "validated": true,
                     "validation_reason": "metadata matched; semantic=78%; lexical=35%"
@@ -2152,16 +2158,16 @@
                     "resolved_solution": "Freed the temp spill partition by deleting stale fragments and restarted the upload worker service.",
                     "incident": "INC0012347",
                     "metadata": {
-                      "doc_title": "3DSpace upload stalls for large CATPart files",
-                      "category": "Application",
-                      "incident": "INC0012347",
-                      "source": "INC4-2347-01",
-                      "resolved_solution": "Freed the temp spill partition by deleting stale fragments and restarted the upload worker service.",
                       "plm_module": "3DEXPERIENCE",
-                      "error_signature": "UPLOAD_FAILED",
                       "section": "3DSpace upload stalls for large CATPart files",
+                      "incident": "INC0012347",
+                      "category": "Application",
+                      "doc_type": "historical_ticket",
                       "priority": "P2",
-                      "doc_type": "historical_ticket"
+                      "source": "INC4-2347-01",
+                      "error_signature": "UPLOAD_FAILED",
+                      "resolved_solution": "Freed the temp spill partition by deleting stale fragments and restarted the upload worker service.",
+                      "doc_title": "3DSpace upload stalls for large CATPart files"
                     },
                     "validated": true,
                     "validation_reason": "metadata matched; semantic=74%; lexical=35%"
@@ -2175,15 +2181,15 @@
                     "resolved_solution": null,
                     "incident": "INC0012347",
                     "metadata": {
-                      "category": "Application",
-                      "plm_module": "3DEXPERIENCE",
+                      "incident": "INC0012347",
                       "doc_type": "teams_history",
                       "section": "Teams: INC0012347",
-                      "error_signature": "UPLOAD_FAILED",
-                      "incident": "INC0012347",
+                      "plm_module": "3DEXPERIENCE",
                       "priority": "P2",
-                      "source": "teams.md",
-                      "doc_title": "Teams: INC0012347"
+                      "error_signature": "UPLOAD_FAILED",
+                      "doc_title": "Teams: INC0012347",
+                      "category": "Application",
+                      "source": "teams.md"
                     },
                     "validated": true,
                     "validation_reason": "metadata matched; semantic=62%; lexical=26%"
@@ -2197,15 +2203,15 @@
                     "resolved_solution": null,
                     "incident": "INC0012347",
                     "metadata": {
-                      "priority": "P2",
                       "doc_type": "sop",
-                      "plm_module": "3DEXPERIENCE",
-                      "incident": "INC0012347",
-                      "doc_title": "SOP: Large CATPart Upload Recovery",
                       "section": "Procedure",
-                      "category": "Application",
+                      "incident": "INC0012347",
+                      "priority": "P2",
+                      "doc_title": "SOP: Large CATPart Upload Recovery",
                       "source": "sop.md",
-                      "error_signature": "UPLOAD_FAILED"
+                      "error_signature": "UPLOAD_FAILED",
+                      "category": "Application",
+                      "plm_module": "3DEXPERIENCE"
                     },
                     "validated": true,
                     "validation_reason": "metadata matched; semantic=56%; lexical=9%"
@@ -2220,14 +2226,14 @@
                     "incident": "INC0012347",
                     "metadata": {
                       "doc_title": "Runbook: CAD File Upload Failed",
-                      "category": "Application",
-                      "incident": "INC0012347",
                       "plm_module": "3DEXPERIENCE",
-                      "doc_type": "runbook",
-                      "section": "Steps to Resolve",
+                      "error_signature": "UPLOAD_FAILED",
+                      "incident": "INC0012347",
                       "priority": "P2",
+                      "section": "Steps to Resolve",
                       "source": "runbook.md",
-                      "error_signature": "UPLOAD_FAILED"
+                      "category": "Application",
+                      "doc_type": "runbook"
                     },
                     "validated": true,
                     "validation_reason": "metadata matched; semantic=54%; lexical=9%"
@@ -2241,15 +2247,15 @@
                     "resolved_solution": null,
                     "incident": "INC0012347",
                     "metadata": {
-                      "plm_module": "3DEXPERIENCE",
-                      "doc_type": "runbook",
-                      "source": "runbook.md",
-                      "error_signature": "UPLOAD_FAILED",
                       "section": "Senior escalation state",
-                      "incident": "INC0012347",
-                      "priority": "P2",
+                      "category": "Application",
+                      "source": "runbook.md",
+                      "doc_type": "runbook",
                       "doc_title": "Runbook: CAD File Upload Failed",
-                      "category": "Application"
+                      "plm_module": "3DEXPERIENCE",
+                      "error_signature": "UPLOAD_FAILED",
+                      "incident": "INC0012347",
+                      "priority": "P2"
                     },
                     "validated": true,
                     "validation_reason": "metadata matched; semantic=53%; lexical=22%"
@@ -2263,16 +2269,16 @@
                     "resolved_solution": "Cleared the upload cache and retried the transfer; a purge job prevented a recurrence.",
                     "incident": "INC0012347",
                     "metadata": {
-                      "doc_title": "Intermittent upload aborts tied to full upload cache",
                       "priority": "P2",
-                      "error_signature": "UPLOAD_FAILED",
-                      "resolved_solution": "Cleared the upload cache and retried the transfer; a purge job prevented a recurrence.",
-                      "doc_type": "historical_ticket",
                       "category": "Application",
-                      "plm_module": "3DEXPERIENCE",
+                      "section": "Intermittent upload aborts tied to full upload cache",
                       "source": "INC4-2347-02",
                       "incident": "INC0012347",
-                      "section": "Intermittent upload aborts tied to full upload cache"
+                      "plm_module": "3DEXPERIENCE",
+                      "error_signature": "UPLOAD_FAILED",
+                      "resolved_solution": "Cleared the upload cache and retried the transfer; a purge job prevented a recurrence.",
+                      "doc_title": "Intermittent upload aborts tied to full upload cache",
+                      "doc_type": "historical_ticket"
                     },
                     "validated": true,
                     "validation_reason": "metadata matched; semantic=53%; lexical=26%"
@@ -2289,11 +2295,11 @@
                       "error_signature": "UPLOAD_FAILED",
                       "priority": "P2",
                       "doc_type": "runbook",
-                      "incident": "INC0012347",
                       "source": "runbook.md",
+                      "doc_title": "Runbook: CAD File Upload Failed",
                       "section": "Affected Components",
                       "category": "Application",
-                      "doc_title": "Runbook: CAD File Upload Failed",
+                      "incident": "INC0012347",
                       "plm_module": "3DEXPERIENCE"
                     },
                     "validated": true,
@@ -2308,15 +2314,15 @@
                     "resolved_solution": null,
                     "incident": "INC0012347",
                     "metadata": {
+                      "source": "teams.md",
                       "plm_module": "3DEXPERIENCE",
                       "section": "Teams: INC0012347",
                       "category": "Application",
-                      "source": "teams.md",
-                      "priority": "P2",
                       "error_signature": "UPLOAD_FAILED",
-                      "incident": "INC0012347",
                       "doc_type": "teams_history",
-                      "doc_title": "Teams: INC0012347"
+                      "incident": "INC0012347",
+                      "doc_title": "Teams: INC0012347",
+                      "priority": "P2"
                     },
                     "validated": true,
                     "validation_reason": "metadata matched; semantic=43%; lexical=9%"
@@ -2330,15 +2336,15 @@
                     "resolved_solution": null,
                     "incident": "INC0012347",
                     "metadata": {
-                      "section": "Escalation",
-                      "category": "Application",
-                      "doc_title": "Runbook: CAD File Upload Failed",
-                      "doc_type": "runbook",
-                      "source": "runbook.md",
                       "priority": "P2",
-                      "incident": "INC0012347",
+                      "source": "runbook.md",
+                      "doc_title": "Runbook: CAD File Upload Failed",
+                      "section": "Escalation",
                       "plm_module": "3DEXPERIENCE",
-                      "error_signature": "UPLOAD_FAILED"
+                      "error_signature": "UPLOAD_FAILED",
+                      "incident": "INC0012347",
+                      "doc_type": "runbook",
+                      "category": "Application"
                     },
                     "validated": true,
                     "validation_reason": "metadata matched; semantic=39%; lexical=4%"
@@ -2352,15 +2358,15 @@
                     "resolved_solution": null,
                     "incident": "INC0012347",
                     "metadata": {
+                      "section": "Recurring Problem",
+                      "plm_module": "3DEXPERIENCE",
                       "priority": "P2",
+                      "error_signature": "UPLOAD_FAILED",
                       "category": "Application",
                       "source": "sop.md",
-                      "plm_module": "3DEXPERIENCE",
-                      "doc_type": "sop",
                       "doc_title": "SOP: Large CATPart Upload Recovery",
                       "incident": "INC0012347",
-                      "error_signature": "UPLOAD_FAILED",
-                      "section": "Recurring Problem"
+                      "doc_type": "sop"
                     },
                     "validated": true,
                     "validation_reason": "metadata matched; semantic=35%; lexical=4%"
@@ -2494,7 +2500,7 @@
                 "selected_action": "Check and free storage / temp disk space",
                 "engineer": "",
                 "reason": "",
-                "timestamp": "2026-12-14T18:41:34.267138Z"
+                "timestamp": "2026-12-15T18:38:52.621409Z"
               },
               "remediation": null,
               "execution_history": [
@@ -2506,7 +2512,7 @@
                   "error": "",
                   "attempts": 1,
                   "duration_ms": 0.0,
-                  "timestamp": "2026-12-14T18:41:34.253913Z"
+                  "timestamp": "2026-12-15T18:38:52.611658Z"
                 },
                 {
                   "state": "analyzing",
@@ -2516,7 +2522,7 @@
                   "error": "",
                   "attempts": 1,
                   "duration_ms": 0.0,
-                  "timestamp": "2026-12-14T18:41:34.260683Z"
+                  "timestamp": "2026-12-15T18:38:52.614558Z"
                 },
                 {
                   "state": "retrieving",
@@ -2526,7 +2532,7 @@
                   "error": "",
                   "attempts": 1,
                   "duration_ms": 0.0,
-                  "timestamp": "2026-12-14T18:41:34.262416Z"
+                  "timestamp": "2026-12-15T18:38:52.615384Z"
                 },
                 {
                   "state": "root_cause",
@@ -2536,7 +2542,7 @@
                   "error": "",
                   "attempts": 1,
                   "duration_ms": 0.0,
-                  "timestamp": "2026-12-14T18:41:34.264364Z"
+                  "timestamp": "2026-12-15T18:38:52.617793Z"
                 },
                 {
                   "state": "resolution",
@@ -2546,7 +2552,7 @@
                   "error": "",
                   "attempts": 1,
                   "duration_ms": 0.0,
-                  "timestamp": "2026-12-14T18:41:34.266549Z"
+                  "timestamp": "2026-12-15T18:38:52.620645Z"
                 }
               ],
               "mcp_statuses": [
@@ -2563,7 +2569,8 @@
                     "update_incident_state"
                   ],
                   "error": "",
-                  "updated_at": "2026-12-14T18:41:22.470333Z"
+                  "updated_at": "2026-12-15T18:38:48.216354Z",
+                  "last_successful_connection": "2026-12-15T18:38:48.216342Z"
                 },
                 {
                   "name": "knowledge",
@@ -2576,7 +2583,8 @@
                     "search_sops"
                   ],
                   "error": "",
-                  "updated_at": "2026-12-14T18:41:23.605603Z"
+                  "updated_at": "2026-12-15T18:38:49.191600Z",
+                  "last_successful_connection": "2026-12-15T18:38:49.191588Z"
                 },
                 {
                   "name": "plm_operations",
@@ -2590,7 +2598,8 @@
                     "send_mock_teams_notification"
                   ],
                   "error": "",
-                  "updated_at": "2026-12-14T18:41:26.559299Z"
+                  "updated_at": "2026-12-15T18:38:50.286098Z",
+                  "last_successful_connection": "2026-12-15T18:38:50.286087Z"
                 }
               ],
               "mcp_history": [
@@ -2616,7 +2625,7 @@
                     "assigned_to": "Unassigned",
                     "caller": "Ada.Lovelace",
                     "created_at": "2026-08-05T09:30:00Z",
-                    "updated_at": "2026-12-14T18:35:02.257663Z",
+                    "updated_at": "2026-12-15T18:35:55.186760Z",
                     "resolved_at": null,
                     "work_notes": [],
                     "ai_analysis": null,
@@ -2636,8 +2645,8 @@
                     "escalation_reason": ""
                   },
                   "error": "",
-                  "duration_ms": 4.22,
-                  "timestamp": "2026-12-14T18:41:26.564530Z"
+                  "duration_ms": 4.95,
+                  "timestamp": "2026-12-15T18:38:50.292197Z"
                 },
                 {
                   "server": "plm_operations",
@@ -2674,8 +2683,8 @@
                     "summary": "Parsed 9 log lines from 'UploadWorker'. Detected 4 error(s) across 1 signature(s); dominant signature 'UPLOAD_FAILED' with 4 occurrence(s)."
                   },
                   "error": "",
-                  "duration_ms": 4.91,
-                  "timestamp": "2026-12-14T18:41:26.570359Z"
+                  "duration_ms": 5.95,
+                  "timestamp": "2026-12-15T18:38:50.298967Z"
                 },
                 {
                   "server": "knowledge",
@@ -2702,76 +2711,76 @@
                     {
                       "text": "Restore reliable CAD file uploads into 3DSpace when transfer aborts due to exhausted upload temp quota on the file store.",
                       "metadata": {
-                        "section": "Purpose",
-                        "doc_type": "sop",
                         "source": "sop.md",
-                        "doc_title": "SOP: Large CATPart Upload Recovery",
-                        "category": "Application",
                         "incident": "INC0012347",
-                        "priority": "P2",
+                        "category": "Application",
                         "error_signature": "UPLOAD_FAILED",
-                        "plm_module": "3DEXPERIENCE"
+                        "doc_title": "SOP: Large CATPart Upload Recovery",
+                        "plm_module": "3DEXPERIENCE",
+                        "priority": "P2",
+                        "doc_type": "sop",
+                        "section": "Purpose"
                       },
                       "similarity": 0.809
                     },
                     {
                       "text": "Uploading large CATPart files to 3DSpace fails mid-transfer. The transfer starts normally then stalls or aborts before completion, often at a consistent percentage.",
                       "metadata": {
-                        "source": "runbook.md",
+                        "category": "Application",
+                        "incident": "INC0012347",
                         "priority": "P2",
                         "section": "Symptom",
                         "doc_title": "Runbook: CAD File Upload Failed",
+                        "source": "runbook.md",
+                        "plm_module": "3DEXPERIENCE",
                         "doc_type": "runbook",
-                        "category": "Application",
-                        "error_signature": "UPLOAD_FAILED",
-                        "incident": "INC0012347",
-                        "plm_module": "3DEXPERIENCE"
+                        "error_signature": "UPLOAD_FAILED"
                       },
                       "similarity": 0.776
                     },
                     {
                       "text": "Historical incident INC4-2347-01: 3DSpace upload stalls for large CATPart files. User reports a 1.8 GB CATPart stalls at 62% during upload and never completes. Root cause: Upload storage and temp quota exhausted on the file store.. Resolution: Freed the temp spill partition by deleting stale fragments and restarted the upload worker service.",
                       "metadata": {
-                        "doc_title": "3DSpace upload stalls for large CATPart files",
-                        "category": "Application",
-                        "incident": "INC0012347",
-                        "source": "INC4-2347-01",
-                        "resolved_solution": "Freed the temp spill partition by deleting stale fragments and restarted the upload worker service.",
                         "plm_module": "3DEXPERIENCE",
-                        "error_signature": "UPLOAD_FAILED",
                         "section": "3DSpace upload stalls for large CATPart files",
+                        "incident": "INC0012347",
+                        "category": "Application",
+                        "doc_type": "historical_ticket",
                         "priority": "P2",
-                        "doc_type": "historical_ticket"
+                        "source": "INC4-2347-01",
+                        "error_signature": "UPLOAD_FAILED",
+                        "resolved_solution": "Freed the temp spill partition by deleting stale fragments and restarted the upload worker service.",
+                        "doc_title": "3DSpace upload stalls for large CATPart files"
                       },
                       "similarity": 0.736
                     },
                     {
                       "text": "**Sofia:** Anyone else seeing big CATPart uploads to 3DSpace die partway through?\n\n**Kenji:** Yes, the temp partition hosting the file store is pegged at 100%. Old fragments never got cleaned up.\n\n**Lucia:** I purged files older than two days and restarted the upload worker service.\n\n**Kenji:** Why did it tank even with the worker alive? It should be splitting the stream.\n\n**Sofia:** The worker can't buffer a stalled transfer once spill disk is full — it just aborts.\n\n**Lucia:** Cache cleared and a fresh tr",
                       "metadata": {
-                        "category": "Application",
-                        "plm_module": "3DEXPERIENCE",
+                        "incident": "INC0012347",
                         "doc_type": "teams_history",
                         "section": "Teams: INC0012347",
-                        "error_signature": "UPLOAD_FAILED",
-                        "incident": "INC0012347",
+                        "plm_module": "3DEXPERIENCE",
                         "priority": "P2",
-                        "source": "teams.md",
-                        "doc_title": "Teams: INC0012347"
+                        "error_signature": "UPLOAD_FAILED",
+                        "doc_title": "Teams: INC0012347",
+                        "category": "Application",
+                        "source": "teams.md"
                       },
                       "similarity": 0.617
                     },
                     {
                       "text": "1. Open a remote session to the StorageNode host.\n2. Inspect upload temp usage and reclaim disk space by purging stale fragments.\n3. Restart the upload worker service and clear the upload cache.\n4. Trigger a fresh CATPart upload and confirm it completes end to end.\n5. Record final disk headroom in the ticket before closing.",
                       "metadata": {
-                        "priority": "P2",
                         "doc_type": "sop",
-                        "plm_module": "3DEXPERIENCE",
-                        "incident": "INC0012347",
-                        "doc_title": "SOP: Large CATPart Upload Recovery",
                         "section": "Procedure",
-                        "category": "Application",
+                        "incident": "INC0012347",
+                        "priority": "P2",
+                        "doc_title": "SOP: Large CATPart Upload Recovery",
                         "source": "sop.md",
-                        "error_signature": "UPLOAD_FAILED"
+                        "error_signature": "UPLOAD_FAILED",
+                        "category": "Application",
+                        "plm_module": "3DEXPERIENCE"
                       },
                       "similarity": 0.561
                     },
@@ -2779,45 +2788,45 @@
                       "text": "1. `df -h /dsp/data/upload_tmp` — confirm the upload temp mount is at 100%.\n2. `find /dsp/data/upload_tmp -type f -mtime +2 -delete` to purge stale transfer fragments.\n3. `systemctl status dsuploadworker` to verify the worker process is alive.\n4. `systemctl restart dsuploadworker` to clear tranched in-flight upload handles.\n5. `rm -rf /dsp/cache/* && du -sh /dsp/cache` to wipe and confirm the upload cache is empty.\n6. Repeat the CATPart transfer from 3DSpace and monitor `/var/log/3ds/upload.log`.",
                       "metadata": {
                         "doc_title": "Runbook: CAD File Upload Failed",
-                        "category": "Application",
-                        "incident": "INC0012347",
                         "plm_module": "3DEXPERIENCE",
-                        "doc_type": "runbook",
-                        "section": "Steps to Resolve",
+                        "error_signature": "UPLOAD_FAILED",
+                        "incident": "INC0012347",
                         "priority": "P2",
+                        "section": "Steps to Resolve",
                         "source": "runbook.md",
-                        "error_signature": "UPLOAD_FAILED"
+                        "category": "Application",
+                        "doc_type": "runbook"
                       },
                       "similarity": 0.537
                     },
                     {
                       "text": "If the transfer still fails after cache clear, escalate to Senior Storage Engineer and disable upload throttling on the dynamic page quota.",
                       "metadata": {
-                        "plm_module": "3DEXPERIENCE",
-                        "doc_type": "runbook",
-                        "source": "runbook.md",
-                        "error_signature": "UPLOAD_FAILED",
                         "section": "Senior escalation state",
-                        "incident": "INC0012347",
-                        "priority": "P2",
+                        "category": "Application",
+                        "source": "runbook.md",
+                        "doc_type": "runbook",
                         "doc_title": "Runbook: CAD File Upload Failed",
-                        "category": "Application"
+                        "plm_module": "3DEXPERIENCE",
+                        "error_signature": "UPLOAD_FAILED",
+                        "incident": "INC0012347",
+                        "priority": "P2"
                       },
                       "similarity": 0.526
                     },
                     {
                       "text": "Historical incident INC4-2347-02: Intermittent upload aborts tied to full upload cache. Multiple small uploads began aborting mid-transfer after the shared cache directory filled with orphan chunks. Root cause: Upload storage/temp quota exhausted on the file store, inflating the dedicated upload cache.. Resolution: Cleared the upload cache and retried the transfer; a purge job prevented a recurrence.",
                       "metadata": {
-                        "doc_title": "Intermittent upload aborts tied to full upload cache",
                         "priority": "P2",
-                        "error_signature": "UPLOAD_FAILED",
-                        "resolved_solution": "Cleared the upload cache and retried the transfer; a purge job prevented a recurrence.",
-                        "doc_type": "historical_ticket",
                         "category": "Application",
-                        "plm_module": "3DEXPERIENCE",
+                        "section": "Intermittent upload aborts tied to full upload cache",
                         "source": "INC4-2347-02",
                         "incident": "INC0012347",
-                        "section": "Intermittent upload aborts tied to full upload cache"
+                        "plm_module": "3DEXPERIENCE",
+                        "error_signature": "UPLOAD_FAILED",
+                        "resolved_solution": "Cleared the upload cache and retried the transfer; a purge job prevented a recurrence.",
+                        "doc_title": "Intermittent upload aborts tied to full upload cache",
+                        "doc_type": "historical_ticket"
                       },
                       "similarity": 0.526
                     },
@@ -2827,11 +2836,11 @@
                         "error_signature": "UPLOAD_FAILED",
                         "priority": "P2",
                         "doc_type": "runbook",
-                        "incident": "INC0012347",
                         "source": "runbook.md",
+                        "doc_title": "Runbook: CAD File Upload Failed",
                         "section": "Affected Components",
                         "category": "Application",
-                        "doc_title": "Runbook: CAD File Upload Failed",
+                        "incident": "INC0012347",
                         "plm_module": "3DEXPERIENCE"
                       },
                       "similarity": 0.461
@@ -2839,52 +2848,52 @@
                     {
                       "text": "full — it just aborts.\n\n**Lucia:** Cache cleared and a fresh transfer finished. Verification on my side is clean.\n\n**Kenji:** Great, uploading is stable again. Closing this ticket.",
                       "metadata": {
+                        "source": "teams.md",
                         "plm_module": "3DEXPERIENCE",
                         "section": "Teams: INC0012347",
                         "category": "Application",
-                        "source": "teams.md",
-                        "priority": "P2",
                         "error_signature": "UPLOAD_FAILED",
-                        "incident": "INC0012347",
                         "doc_type": "teams_history",
-                        "doc_title": "Teams: INC0012347"
+                        "incident": "INC0012347",
+                        "doc_title": "Teams: INC0012347",
+                        "priority": "P2"
                       },
                       "similarity": 0.427
                     },
                     {
                       "text": "Contact the Storage Ops team if the temp partition cannot be freed below 85% utilization.",
                       "metadata": {
-                        "section": "Escalation",
-                        "category": "Application",
-                        "doc_title": "Runbook: CAD File Upload Failed",
-                        "doc_type": "runbook",
-                        "source": "runbook.md",
                         "priority": "P2",
-                        "incident": "INC0012347",
+                        "source": "runbook.md",
+                        "doc_title": "Runbook: CAD File Upload Failed",
+                        "section": "Escalation",
                         "plm_module": "3DEXPERIENCE",
-                        "error_signature": "UPLOAD_FAILED"
+                        "error_signature": "UPLOAD_FAILED",
+                        "incident": "INC0012347",
+                        "doc_type": "runbook",
+                        "category": "Application"
                       },
                       "similarity": 0.388
                     },
                     {
                       "text": "Recurs when oversized CATPart batches exceed the temp partition. Recommend raising the temp spill size and adding an automated fragment purge job.",
                       "metadata": {
+                        "section": "Recurring Problem",
+                        "plm_module": "3DEXPERIENCE",
                         "priority": "P2",
+                        "error_signature": "UPLOAD_FAILED",
                         "category": "Application",
                         "source": "sop.md",
-                        "plm_module": "3DEXPERIENCE",
-                        "doc_type": "sop",
                         "doc_title": "SOP: Large CATPart Upload Recovery",
                         "incident": "INC0012347",
-                        "error_signature": "UPLOAD_FAILED",
-                        "section": "Recurring Problem"
+                        "doc_type": "sop"
                       },
                       "similarity": 0.351
                     }
                   ],
                   "error": "",
-                  "duration_ms": 6446.18,
-                  "timestamp": "2026-12-14T18:41:33.021109Z"
+                  "duration_ms": 1516.6,
+                  "timestamp": "2026-12-15T18:38:51.819957Z"
                 }
               ]
             }
@@ -2894,7 +2903,7 @@
             "selected_action": "Check and free storage / temp disk space",
             "engineer": "",
             "reason": "",
-            "timestamp": "2026-12-14T18:41:34.267138Z"
+            "timestamp": "2026-12-15T18:38:52.621409Z"
           },
           "remediation": null,
           "lifecycle_status": "awaiting_approval",
@@ -2926,7 +2935,7 @@
         "assigned_to": "Unassigned",
         "caller": "Ada.Lovelace",
         "created_at": "2026-08-05T09:30:00Z",
-        "updated_at": "2026-12-14T18:41:39.582292Z",
+        "updated_at": "2026-12-15T18:38:56.086366Z",
         "resolved_at": null,
         "work_notes": [],
         "ai_analysis": null,
@@ -2947,7 +2956,7 @@
               "assigned_to": "Unassigned",
               "caller": "Ada.Lovelace",
               "created_at": "2026-08-05T09:30:00Z",
-              "updated_at": "2026-12-14T18:35:02.257663Z",
+              "updated_at": "2026-12-15T18:35:55.186760Z",
               "resolved_at": null,
               "work_notes": [],
               "ai_analysis": null,
@@ -2957,7 +2966,7 @@
                 "selected_action": "Check and free storage / temp disk space",
                 "engineer": "",
                 "reason": "",
-                "timestamp": "2026-12-14T18:41:34.267138Z"
+                "timestamp": "2026-12-15T18:38:52.621409Z"
               },
               "remediation": null,
               "lifecycle_status": "awaiting_approval",
@@ -3022,15 +3031,15 @@
                   "resolved_solution": null,
                   "incident": "INC0012347",
                   "metadata": {
-                    "section": "Purpose",
-                    "doc_type": "sop",
                     "source": "sop.md",
-                    "doc_title": "SOP: Large CATPart Upload Recovery",
-                    "category": "Application",
                     "incident": "INC0012347",
-                    "priority": "P2",
+                    "category": "Application",
                     "error_signature": "UPLOAD_FAILED",
-                    "plm_module": "3DEXPERIENCE"
+                    "doc_title": "SOP: Large CATPart Upload Recovery",
+                    "plm_module": "3DEXPERIENCE",
+                    "priority": "P2",
+                    "doc_type": "sop",
+                    "section": "Purpose"
                   },
                   "validated": true,
                   "validation_reason": "metadata matched; semantic=81%; lexical=26%"
@@ -3044,15 +3053,15 @@
                   "resolved_solution": null,
                   "incident": "INC0012347",
                   "metadata": {
-                    "source": "runbook.md",
+                    "category": "Application",
+                    "incident": "INC0012347",
                     "priority": "P2",
                     "section": "Symptom",
                     "doc_title": "Runbook: CAD File Upload Failed",
+                    "source": "runbook.md",
+                    "plm_module": "3DEXPERIENCE",
                     "doc_type": "runbook",
-                    "category": "Application",
-                    "error_signature": "UPLOAD_FAILED",
-                    "incident": "INC0012347",
-                    "plm_module": "3DEXPERIENCE"
+                    "error_signature": "UPLOAD_FAILED"
                   },
                   "validated": true,
                   "validation_reason": "metadata matched; semantic=78%; lexical=35%"
@@ -3066,16 +3075,16 @@
                   "resolved_solution": "Freed the temp spill partition by deleting stale fragments and restarted the upload worker service.",
                   "incident": "INC0012347",
                   "metadata": {
-                    "doc_title": "3DSpace upload stalls for large CATPart files",
-                    "category": "Application",
-                    "incident": "INC0012347",
-                    "source": "INC4-2347-01",
-                    "resolved_solution": "Freed the temp spill partition by deleting stale fragments and restarted the upload worker service.",
                     "plm_module": "3DEXPERIENCE",
-                    "error_signature": "UPLOAD_FAILED",
                     "section": "3DSpace upload stalls for large CATPart files",
+                    "incident": "INC0012347",
+                    "category": "Application",
+                    "doc_type": "historical_ticket",
                     "priority": "P2",
-                    "doc_type": "historical_ticket"
+                    "source": "INC4-2347-01",
+                    "error_signature": "UPLOAD_FAILED",
+                    "resolved_solution": "Freed the temp spill partition by deleting stale fragments and restarted the upload worker service.",
+                    "doc_title": "3DSpace upload stalls for large CATPart files"
                   },
                   "validated": true,
                   "validation_reason": "metadata matched; semantic=74%; lexical=35%"
@@ -3089,15 +3098,15 @@
                   "resolved_solution": null,
                   "incident": "INC0012347",
                   "metadata": {
-                    "category": "Application",
-                    "plm_module": "3DEXPERIENCE",
+                    "incident": "INC0012347",
                     "doc_type": "teams_history",
                     "section": "Teams: INC0012347",
-                    "error_signature": "UPLOAD_FAILED",
-                    "incident": "INC0012347",
+                    "plm_module": "3DEXPERIENCE",
                     "priority": "P2",
-                    "source": "teams.md",
-                    "doc_title": "Teams: INC0012347"
+                    "error_signature": "UPLOAD_FAILED",
+                    "doc_title": "Teams: INC0012347",
+                    "category": "Application",
+                    "source": "teams.md"
                   },
                   "validated": true,
                   "validation_reason": "metadata matched; semantic=62%; lexical=26%"
@@ -3111,15 +3120,15 @@
                   "resolved_solution": null,
                   "incident": "INC0012347",
                   "metadata": {
-                    "priority": "P2",
                     "doc_type": "sop",
-                    "plm_module": "3DEXPERIENCE",
-                    "incident": "INC0012347",
-                    "doc_title": "SOP: Large CATPart Upload Recovery",
                     "section": "Procedure",
-                    "category": "Application",
+                    "incident": "INC0012347",
+                    "priority": "P2",
+                    "doc_title": "SOP: Large CATPart Upload Recovery",
                     "source": "sop.md",
-                    "error_signature": "UPLOAD_FAILED"
+                    "error_signature": "UPLOAD_FAILED",
+                    "category": "Application",
+                    "plm_module": "3DEXPERIENCE"
                   },
                   "validated": true,
                   "validation_reason": "metadata matched; semantic=56%; lexical=9%"
@@ -3134,14 +3143,14 @@
                   "incident": "INC0012347",
                   "metadata": {
                     "doc_title": "Runbook: CAD File Upload Failed",
-                    "category": "Application",
-                    "incident": "INC0012347",
                     "plm_module": "3DEXPERIENCE",
-                    "doc_type": "runbook",
-                    "section": "Steps to Resolve",
+                    "error_signature": "UPLOAD_FAILED",
+                    "incident": "INC0012347",
                     "priority": "P2",
+                    "section": "Steps to Resolve",
                     "source": "runbook.md",
-                    "error_signature": "UPLOAD_FAILED"
+                    "category": "Application",
+                    "doc_type": "runbook"
                   },
                   "validated": true,
                   "validation_reason": "metadata matched; semantic=54%; lexical=9%"
@@ -3155,15 +3164,15 @@
                   "resolved_solution": null,
                   "incident": "INC0012347",
                   "metadata": {
-                    "plm_module": "3DEXPERIENCE",
-                    "doc_type": "runbook",
-                    "source": "runbook.md",
-                    "error_signature": "UPLOAD_FAILED",
                     "section": "Senior escalation state",
-                    "incident": "INC0012347",
-                    "priority": "P2",
+                    "category": "Application",
+                    "source": "runbook.md",
+                    "doc_type": "runbook",
                     "doc_title": "Runbook: CAD File Upload Failed",
-                    "category": "Application"
+                    "plm_module": "3DEXPERIENCE",
+                    "error_signature": "UPLOAD_FAILED",
+                    "incident": "INC0012347",
+                    "priority": "P2"
                   },
                   "validated": true,
                   "validation_reason": "metadata matched; semantic=53%; lexical=22%"
@@ -3177,16 +3186,16 @@
                   "resolved_solution": "Cleared the upload cache and retried the transfer; a purge job prevented a recurrence.",
                   "incident": "INC0012347",
                   "metadata": {
-                    "doc_title": "Intermittent upload aborts tied to full upload cache",
                     "priority": "P2",
-                    "error_signature": "UPLOAD_FAILED",
-                    "resolved_solution": "Cleared the upload cache and retried the transfer; a purge job prevented a recurrence.",
-                    "doc_type": "historical_ticket",
                     "category": "Application",
-                    "plm_module": "3DEXPERIENCE",
+                    "section": "Intermittent upload aborts tied to full upload cache",
                     "source": "INC4-2347-02",
                     "incident": "INC0012347",
-                    "section": "Intermittent upload aborts tied to full upload cache"
+                    "plm_module": "3DEXPERIENCE",
+                    "error_signature": "UPLOAD_FAILED",
+                    "resolved_solution": "Cleared the upload cache and retried the transfer; a purge job prevented a recurrence.",
+                    "doc_title": "Intermittent upload aborts tied to full upload cache",
+                    "doc_type": "historical_ticket"
                   },
                   "validated": true,
                   "validation_reason": "metadata matched; semantic=53%; lexical=26%"
@@ -3203,11 +3212,11 @@
                     "error_signature": "UPLOAD_FAILED",
                     "priority": "P2",
                     "doc_type": "runbook",
-                    "incident": "INC0012347",
                     "source": "runbook.md",
+                    "doc_title": "Runbook: CAD File Upload Failed",
                     "section": "Affected Components",
                     "category": "Application",
-                    "doc_title": "Runbook: CAD File Upload Failed",
+                    "incident": "INC0012347",
                     "plm_module": "3DEXPERIENCE"
                   },
                   "validated": true,
@@ -3222,15 +3231,15 @@
                   "resolved_solution": null,
                   "incident": "INC0012347",
                   "metadata": {
+                    "source": "teams.md",
                     "plm_module": "3DEXPERIENCE",
                     "section": "Teams: INC0012347",
                     "category": "Application",
-                    "source": "teams.md",
-                    "priority": "P2",
                     "error_signature": "UPLOAD_FAILED",
-                    "incident": "INC0012347",
                     "doc_type": "teams_history",
-                    "doc_title": "Teams: INC0012347"
+                    "incident": "INC0012347",
+                    "doc_title": "Teams: INC0012347",
+                    "priority": "P2"
                   },
                   "validated": true,
                   "validation_reason": "metadata matched; semantic=43%; lexical=9%"
@@ -3244,15 +3253,15 @@
                   "resolved_solution": null,
                   "incident": "INC0012347",
                   "metadata": {
-                    "section": "Escalation",
-                    "category": "Application",
-                    "doc_title": "Runbook: CAD File Upload Failed",
-                    "doc_type": "runbook",
-                    "source": "runbook.md",
                     "priority": "P2",
-                    "incident": "INC0012347",
+                    "source": "runbook.md",
+                    "doc_title": "Runbook: CAD File Upload Failed",
+                    "section": "Escalation",
                     "plm_module": "3DEXPERIENCE",
-                    "error_signature": "UPLOAD_FAILED"
+                    "error_signature": "UPLOAD_FAILED",
+                    "incident": "INC0012347",
+                    "doc_type": "runbook",
+                    "category": "Application"
                   },
                   "validated": true,
                   "validation_reason": "metadata matched; semantic=39%; lexical=4%"
@@ -3266,15 +3275,15 @@
                   "resolved_solution": null,
                   "incident": "INC0012347",
                   "metadata": {
+                    "section": "Recurring Problem",
+                    "plm_module": "3DEXPERIENCE",
                     "priority": "P2",
+                    "error_signature": "UPLOAD_FAILED",
                     "category": "Application",
                     "source": "sop.md",
-                    "plm_module": "3DEXPERIENCE",
-                    "doc_type": "sop",
                     "doc_title": "SOP: Large CATPart Upload Recovery",
                     "incident": "INC0012347",
-                    "error_signature": "UPLOAD_FAILED",
-                    "section": "Recurring Problem"
+                    "doc_type": "sop"
                   },
                   "validated": true,
                   "validation_reason": "metadata matched; semantic=35%; lexical=4%"
@@ -3408,7 +3417,7 @@
               "selected_action": "Check and free storage / temp disk space",
               "engineer": "",
               "reason": "",
-              "timestamp": "2026-12-14T18:41:34.267138Z"
+              "timestamp": "2026-12-15T18:38:52.621409Z"
             },
             "remediation": null,
             "execution_history": [
@@ -3420,7 +3429,7 @@
                 "error": "",
                 "attempts": 1,
                 "duration_ms": 0.0,
-                "timestamp": "2026-12-14T18:41:34.253913Z"
+                "timestamp": "2026-12-15T18:38:52.611658Z"
               },
               {
                 "state": "analyzing",
@@ -3430,7 +3439,7 @@
                 "error": "",
                 "attempts": 1,
                 "duration_ms": 0.0,
-                "timestamp": "2026-12-14T18:41:34.260683Z"
+                "timestamp": "2026-12-15T18:38:52.614558Z"
               },
               {
                 "state": "retrieving",
@@ -3440,7 +3449,7 @@
                 "error": "",
                 "attempts": 1,
                 "duration_ms": 0.0,
-                "timestamp": "2026-12-14T18:41:34.262416Z"
+                "timestamp": "2026-12-15T18:38:52.615384Z"
               },
               {
                 "state": "root_cause",
@@ -3450,7 +3459,7 @@
                 "error": "",
                 "attempts": 1,
                 "duration_ms": 0.0,
-                "timestamp": "2026-12-14T18:41:34.264364Z"
+                "timestamp": "2026-12-15T18:38:52.617793Z"
               },
               {
                 "state": "resolution",
@@ -3460,7 +3469,7 @@
                 "error": "",
                 "attempts": 1,
                 "duration_ms": 0.0,
-                "timestamp": "2026-12-14T18:41:34.266549Z"
+                "timestamp": "2026-12-15T18:38:52.620645Z"
               }
             ],
             "mcp_statuses": [
@@ -3477,7 +3486,8 @@
                   "update_incident_state"
                 ],
                 "error": "",
-                "updated_at": "2026-12-14T18:41:22.470333Z"
+                "updated_at": "2026-12-15T18:38:48.216354Z",
+                "last_successful_connection": "2026-12-15T18:38:48.216342Z"
               },
               {
                 "name": "knowledge",
@@ -3490,7 +3500,8 @@
                   "search_sops"
                 ],
                 "error": "",
-                "updated_at": "2026-12-14T18:41:23.605603Z"
+                "updated_at": "2026-12-15T18:38:49.191600Z",
+                "last_successful_connection": "2026-12-15T18:38:49.191588Z"
               },
               {
                 "name": "plm_operations",
@@ -3504,7 +3515,8 @@
                   "send_mock_teams_notification"
                 ],
                 "error": "",
-                "updated_at": "2026-12-14T18:41:26.559299Z"
+                "updated_at": "2026-12-15T18:38:50.286098Z",
+                "last_successful_connection": "2026-12-15T18:38:50.286087Z"
               }
             ],
             "mcp_history": [
@@ -3530,7 +3542,7 @@
                   "assigned_to": "Unassigned",
                   "caller": "Ada.Lovelace",
                   "created_at": "2026-08-05T09:30:00Z",
-                  "updated_at": "2026-12-14T18:35:02.257663Z",
+                  "updated_at": "2026-12-15T18:35:55.186760Z",
                   "resolved_at": null,
                   "work_notes": [],
                   "ai_analysis": null,
@@ -3550,8 +3562,8 @@
                   "escalation_reason": ""
                 },
                 "error": "",
-                "duration_ms": 4.22,
-                "timestamp": "2026-12-14T18:41:26.564530Z"
+                "duration_ms": 4.95,
+                "timestamp": "2026-12-15T18:38:50.292197Z"
               },
               {
                 "server": "plm_operations",
@@ -3588,8 +3600,8 @@
                   "summary": "Parsed 9 log lines from 'UploadWorker'. Detected 4 error(s) across 1 signature(s); dominant signature 'UPLOAD_FAILED' with 4 occurrence(s)."
                 },
                 "error": "",
-                "duration_ms": 4.91,
-                "timestamp": "2026-12-14T18:41:26.570359Z"
+                "duration_ms": 5.95,
+                "timestamp": "2026-12-15T18:38:50.298967Z"
               },
               {
                 "server": "knowledge",
@@ -3616,76 +3628,76 @@
                   {
                     "text": "Restore reliable CAD file uploads into 3DSpace when transfer aborts due to exhausted upload temp quota on the file store.",
                     "metadata": {
-                      "section": "Purpose",
-                      "doc_type": "sop",
                       "source": "sop.md",
-                      "doc_title": "SOP: Large CATPart Upload Recovery",
-                      "category": "Application",
                       "incident": "INC0012347",
-                      "priority": "P2",
+                      "category": "Application",
                       "error_signature": "UPLOAD_FAILED",
-                      "plm_module": "3DEXPERIENCE"
+                      "doc_title": "SOP: Large CATPart Upload Recovery",
+                      "plm_module": "3DEXPERIENCE",
+                      "priority": "P2",
+                      "doc_type": "sop",
+                      "section": "Purpose"
                     },
                     "similarity": 0.809
                   },
                   {
                     "text": "Uploading large CATPart files to 3DSpace fails mid-transfer. The transfer starts normally then stalls or aborts before completion, often at a consistent percentage.",
                     "metadata": {
-                      "source": "runbook.md",
+                      "category": "Application",
+                      "incident": "INC0012347",
                       "priority": "P2",
                       "section": "Symptom",
                       "doc_title": "Runbook: CAD File Upload Failed",
+                      "source": "runbook.md",
+                      "plm_module": "3DEXPERIENCE",
                       "doc_type": "runbook",
-                      "category": "Application",
-                      "error_signature": "UPLOAD_FAILED",
-                      "incident": "INC0012347",
-                      "plm_module": "3DEXPERIENCE"
+                      "error_signature": "UPLOAD_FAILED"
                     },
                     "similarity": 0.776
                   },
                   {
                     "text": "Historical incident INC4-2347-01: 3DSpace upload stalls for large CATPart files. User reports a 1.8 GB CATPart stalls at 62% during upload and never completes. Root cause: Upload storage and temp quota exhausted on the file store.. Resolution: Freed the temp spill partition by deleting stale fragments and restarted the upload worker service.",
                     "metadata": {
-                      "doc_title": "3DSpace upload stalls for large CATPart files",
-                      "category": "Application",
-                      "incident": "INC0012347",
-                      "source": "INC4-2347-01",
-                      "resolved_solution": "Freed the temp spill partition by deleting stale fragments and restarted the upload worker service.",
                       "plm_module": "3DEXPERIENCE",
-                      "error_signature": "UPLOAD_FAILED",
                       "section": "3DSpace upload stalls for large CATPart files",
+                      "incident": "INC0012347",
+                      "category": "Application",
+                      "doc_type": "historical_ticket",
                       "priority": "P2",
-                      "doc_type": "historical_ticket"
+                      "source": "INC4-2347-01",
+                      "error_signature": "UPLOAD_FAILED",
+                      "resolved_solution": "Freed the temp spill partition by deleting stale fragments and restarted the upload worker service.",
+                      "doc_title": "3DSpace upload stalls for large CATPart files"
                     },
                     "similarity": 0.736
                   },
                   {
                     "text": "**Sofia:** Anyone else seeing big CATPart uploads to 3DSpace die partway through?\n\n**Kenji:** Yes, the temp partition hosting the file store is pegged at 100%. Old fragments never got cleaned up.\n\n**Lucia:** I purged files older than two days and restarted the upload worker service.\n\n**Kenji:** Why did it tank even with the worker alive? It should be splitting the stream.\n\n**Sofia:** The worker can't buffer a stalled transfer once spill disk is full — it just aborts.\n\n**Lucia:** Cache cleared and a fresh tr",
                     "metadata": {
-                      "category": "Application",
-                      "plm_module": "3DEXPERIENCE",
+                      "incident": "INC0012347",
                       "doc_type": "teams_history",
                       "section": "Teams: INC0012347",
-                      "error_signature": "UPLOAD_FAILED",
-                      "incident": "INC0012347",
+                      "plm_module": "3DEXPERIENCE",
                       "priority": "P2",
-                      "source": "teams.md",
-                      "doc_title": "Teams: INC0012347"
+                      "error_signature": "UPLOAD_FAILED",
+                      "doc_title": "Teams: INC0012347",
+                      "category": "Application",
+                      "source": "teams.md"
                     },
                     "similarity": 0.617
                   },
                   {
                     "text": "1. Open a remote session to the StorageNode host.\n2. Inspect upload temp usage and reclaim disk space by purging stale fragments.\n3. Restart the upload worker service and clear the upload cache.\n4. Trigger a fresh CATPart upload and confirm it completes end to end.\n5. Record final disk headroom in the ticket before closing.",
                     "metadata": {
-                      "priority": "P2",
                       "doc_type": "sop",
-                      "plm_module": "3DEXPERIENCE",
-                      "incident": "INC0012347",
-                      "doc_title": "SOP: Large CATPart Upload Recovery",
                       "section": "Procedure",
-                      "category": "Application",
+                      "incident": "INC0012347",
+                      "priority": "P2",
+                      "doc_title": "SOP: Large CATPart Upload Recovery",
                       "source": "sop.md",
-                      "error_signature": "UPLOAD_FAILED"
+                      "error_signature": "UPLOAD_FAILED",
+                      "category": "Application",
+                      "plm_module": "3DEXPERIENCE"
                     },
                     "similarity": 0.561
                   },
@@ -3693,45 +3705,45 @@
                     "text": "1. `df -h /dsp/data/upload_tmp` — confirm the upload temp mount is at 100%.\n2. `find /dsp/data/upload_tmp -type f -mtime +2 -delete` to purge stale transfer fragments.\n3. `systemctl status dsuploadworker` to verify the worker process is alive.\n4. `systemctl restart dsuploadworker` to clear tranched in-flight upload handles.\n5. `rm -rf /dsp/cache/* && du -sh /dsp/cache` to wipe and confirm the upload cache is empty.\n6. Repeat the CATPart transfer from 3DSpace and monitor `/var/log/3ds/upload.log`.",
                     "metadata": {
                       "doc_title": "Runbook: CAD File Upload Failed",
-                      "category": "Application",
-                      "incident": "INC0012347",
                       "plm_module": "3DEXPERIENCE",
-                      "doc_type": "runbook",
-                      "section": "Steps to Resolve",
+                      "error_signature": "UPLOAD_FAILED",
+                      "incident": "INC0012347",
                       "priority": "P2",
+                      "section": "Steps to Resolve",
                       "source": "runbook.md",
-                      "error_signature": "UPLOAD_FAILED"
+                      "category": "Application",
+                      "doc_type": "runbook"
                     },
                     "similarity": 0.537
                   },
                   {
                     "text": "If the transfer still fails after cache clear, escalate to Senior Storage Engineer and disable upload throttling on the dynamic page quota.",
                     "metadata": {
-                      "plm_module": "3DEXPERIENCE",
-                      "doc_type": "runbook",
-                      "source": "runbook.md",
-                      "error_signature": "UPLOAD_FAILED",
                       "section": "Senior escalation state",
-                      "incident": "INC0012347",
-                      "priority": "P2",
+                      "category": "Application",
+                      "source": "runbook.md",
+                      "doc_type": "runbook",
                       "doc_title": "Runbook: CAD File Upload Failed",
-                      "category": "Application"
+                      "plm_module": "3DEXPERIENCE",
+                      "error_signature": "UPLOAD_FAILED",
+                      "incident": "INC0012347",
+                      "priority": "P2"
                     },
                     "similarity": 0.526
                   },
                   {
                     "text": "Historical incident INC4-2347-02: Intermittent upload aborts tied to full upload cache. Multiple small uploads began aborting mid-transfer after the shared cache directory filled with orphan chunks. Root cause: Upload storage/temp quota exhausted on the file store, inflating the dedicated upload cache.. Resolution: Cleared the upload cache and retried the transfer; a purge job prevented a recurrence.",
                     "metadata": {
-                      "doc_title": "Intermittent upload aborts tied to full upload cache",
                       "priority": "P2",
-                      "error_signature": "UPLOAD_FAILED",
-                      "resolved_solution": "Cleared the upload cache and retried the transfer; a purge job prevented a recurrence.",
-                      "doc_type": "historical_ticket",
                       "category": "Application",
-                      "plm_module": "3DEXPERIENCE",
+                      "section": "Intermittent upload aborts tied to full upload cache",
                       "source": "INC4-2347-02",
                       "incident": "INC0012347",
-                      "section": "Intermittent upload aborts tied to full upload cache"
+                      "plm_module": "3DEXPERIENCE",
+                      "error_signature": "UPLOAD_FAILED",
+                      "resolved_solution": "Cleared the upload cache and retried the transfer; a purge job prevented a recurrence.",
+                      "doc_title": "Intermittent upload aborts tied to full upload cache",
+                      "doc_type": "historical_ticket"
                     },
                     "similarity": 0.526
                   },
@@ -3741,11 +3753,11 @@
                       "error_signature": "UPLOAD_FAILED",
                       "priority": "P2",
                       "doc_type": "runbook",
-                      "incident": "INC0012347",
                       "source": "runbook.md",
+                      "doc_title": "Runbook: CAD File Upload Failed",
                       "section": "Affected Components",
                       "category": "Application",
-                      "doc_title": "Runbook: CAD File Upload Failed",
+                      "incident": "INC0012347",
                       "plm_module": "3DEXPERIENCE"
                     },
                     "similarity": 0.461
@@ -3753,52 +3765,52 @@
                   {
                     "text": "full — it just aborts.\n\n**Lucia:** Cache cleared and a fresh transfer finished. Verification on my side is clean.\n\n**Kenji:** Great, uploading is stable again. Closing this ticket.",
                     "metadata": {
+                      "source": "teams.md",
                       "plm_module": "3DEXPERIENCE",
                       "section": "Teams: INC0012347",
                       "category": "Application",
-                      "source": "teams.md",
-                      "priority": "P2",
                       "error_signature": "UPLOAD_FAILED",
-                      "incident": "INC0012347",
                       "doc_type": "teams_history",
-                      "doc_title": "Teams: INC0012347"
+                      "incident": "INC0012347",
+                      "doc_title": "Teams: INC0012347",
+                      "priority": "P2"
                     },
                     "similarity": 0.427
                   },
                   {
                     "text": "Contact the Storage Ops team if the temp partition cannot be freed below 85% utilization.",
                     "metadata": {
-                      "section": "Escalation",
-                      "category": "Application",
-                      "doc_title": "Runbook: CAD File Upload Failed",
-                      "doc_type": "runbook",
-                      "source": "runbook.md",
                       "priority": "P2",
-                      "incident": "INC0012347",
+                      "source": "runbook.md",
+                      "doc_title": "Runbook: CAD File Upload Failed",
+                      "section": "Escalation",
                       "plm_module": "3DEXPERIENCE",
-                      "error_signature": "UPLOAD_FAILED"
+                      "error_signature": "UPLOAD_FAILED",
+                      "incident": "INC0012347",
+                      "doc_type": "runbook",
+                      "category": "Application"
                     },
                     "similarity": 0.388
                   },
                   {
                     "text": "Recurs when oversized CATPart batches exceed the temp partition. Recommend raising the temp spill size and adding an automated fragment purge job.",
                     "metadata": {
+                      "section": "Recurring Problem",
+                      "plm_module": "3DEXPERIENCE",
                       "priority": "P2",
+                      "error_signature": "UPLOAD_FAILED",
                       "category": "Application",
                       "source": "sop.md",
-                      "plm_module": "3DEXPERIENCE",
-                      "doc_type": "sop",
                       "doc_title": "SOP: Large CATPart Upload Recovery",
                       "incident": "INC0012347",
-                      "error_signature": "UPLOAD_FAILED",
-                      "section": "Recurring Problem"
+                      "doc_type": "sop"
                     },
                     "similarity": 0.351
                   }
                 ],
                 "error": "",
-                "duration_ms": 6446.18,
-                "timestamp": "2026-12-14T18:41:33.021109Z"
+                "duration_ms": 1516.6,
+                "timestamp": "2026-12-15T18:38:51.819957Z"
               }
             ]
           }
@@ -3808,7 +3820,7 @@
           "selected_action": "Check and free storage / temp disk space",
           "engineer": "",
           "reason": "",
-          "timestamp": "2026-12-14T18:41:34.267138Z"
+          "timestamp": "2026-12-15T18:38:52.621409Z"
         },
         "remediation": null,
         "lifecycle_status": "awaiting_approval",
@@ -3824,8 +3836,8 @@
         "escalation_reason": ""
       },
       "error": "",
-      "duration_ms": 9.74,
-      "timestamp": "2026-12-14T18:41:39.588986Z"
+      "duration_ms": 9.58,
+      "timestamp": "2026-12-15T18:38:56.092969Z"
     },
     {
       "server": "servicenow",
@@ -3850,11 +3862,11 @@
         "assigned_to": "Unassigned",
         "caller": "Ada.Lovelace",
         "created_at": "2026-08-05T09:30:00Z",
-        "updated_at": "2026-12-14T18:41:39.591573Z",
+        "updated_at": "2026-12-15T18:38:56.095271Z",
         "resolved_at": null,
         "work_notes": [
           {
-            "ts": "2026-12-14T18:41:39.591561+00:00",
+            "ts": "2026-12-15T18:38:56.095257+00:00",
             "source": "PLM Commander",
             "text": "Recommendation generated; awaiting engineer approval before mock remediation."
           }
@@ -3877,7 +3889,7 @@
               "assigned_to": "Unassigned",
               "caller": "Ada.Lovelace",
               "created_at": "2026-08-05T09:30:00Z",
-              "updated_at": "2026-12-14T18:35:02.257663Z",
+              "updated_at": "2026-12-15T18:35:55.186760Z",
               "resolved_at": null,
               "work_notes": [],
               "ai_analysis": null,
@@ -3887,7 +3899,7 @@
                 "selected_action": "Check and free storage / temp disk space",
                 "engineer": "",
                 "reason": "",
-                "timestamp": "2026-12-14T18:41:34.267138Z"
+                "timestamp": "2026-12-15T18:38:52.621409Z"
               },
               "remediation": null,
               "lifecycle_status": "awaiting_approval",
@@ -3952,15 +3964,15 @@
                   "resolved_solution": null,
                   "incident": "INC0012347",
                   "metadata": {
-                    "section": "Purpose",
-                    "doc_type": "sop",
                     "source": "sop.md",
-                    "doc_title": "SOP: Large CATPart Upload Recovery",
-                    "category": "Application",
                     "incident": "INC0012347",
-                    "priority": "P2",
+                    "category": "Application",
                     "error_signature": "UPLOAD_FAILED",
-                    "plm_module": "3DEXPERIENCE"
+                    "doc_title": "SOP: Large CATPart Upload Recovery",
+                    "plm_module": "3DEXPERIENCE",
+                    "priority": "P2",
+                    "doc_type": "sop",
+                    "section": "Purpose"
                   },
                   "validated": true,
                   "validation_reason": "metadata matched; semantic=81%; lexical=26%"
@@ -3974,15 +3986,15 @@
                   "resolved_solution": null,
                   "incident": "INC0012347",
                   "metadata": {
-                    "source": "runbook.md",
+                    "category": "Application",
+                    "incident": "INC0012347",
                     "priority": "P2",
                     "section": "Symptom",
                     "doc_title": "Runbook: CAD File Upload Failed",
+                    "source": "runbook.md",
+                    "plm_module": "3DEXPERIENCE",
                     "doc_type": "runbook",
-                    "category": "Application",
-                    "error_signature": "UPLOAD_FAILED",
-                    "incident": "INC0012347",
-                    "plm_module": "3DEXPERIENCE"
+                    "error_signature": "UPLOAD_FAILED"
                   },
                   "validated": true,
                   "validation_reason": "metadata matched; semantic=78%; lexical=35%"
@@ -3996,16 +4008,16 @@
                   "resolved_solution": "Freed the temp spill partition by deleting stale fragments and restarted the upload worker service.",
                   "incident": "INC0012347",
                   "metadata": {
-                    "doc_title": "3DSpace upload stalls for large CATPart files",
-                    "category": "Application",
-                    "incident": "INC0012347",
-                    "source": "INC4-2347-01",
-                    "resolved_solution": "Freed the temp spill partition by deleting stale fragments and restarted the upload worker service.",
                     "plm_module": "3DEXPERIENCE",
-                    "error_signature": "UPLOAD_FAILED",
                     "section": "3DSpace upload stalls for large CATPart files",
+                    "incident": "INC0012347",
+                    "category": "Application",
+                    "doc_type": "historical_ticket",
                     "priority": "P2",
-                    "doc_type": "historical_ticket"
+                    "source": "INC4-2347-01",
+                    "error_signature": "UPLOAD_FAILED",
+                    "resolved_solution": "Freed the temp spill partition by deleting stale fragments and restarted the upload worker service.",
+                    "doc_title": "3DSpace upload stalls for large CATPart files"
                   },
                   "validated": true,
                   "validation_reason": "metadata matched; semantic=74%; lexical=35%"
@@ -4019,15 +4031,15 @@
                   "resolved_solution": null,
                   "incident": "INC0012347",
                   "metadata": {
-                    "category": "Application",
-                    "plm_module": "3DEXPERIENCE",
+                    "incident": "INC0012347",
                     "doc_type": "teams_history",
                     "section": "Teams: INC0012347",
-                    "error_signature": "UPLOAD_FAILED",
-                    "incident": "INC0012347",
+                    "plm_module": "3DEXPERIENCE",
                     "priority": "P2",
-                    "source": "teams.md",
-                    "doc_title": "Teams: INC0012347"
+                    "error_signature": "UPLOAD_FAILED",
+                    "doc_title": "Teams: INC0012347",
+                    "category": "Application",
+                    "source": "teams.md"
                   },
                   "validated": true,
                   "validation_reason": "metadata matched; semantic=62%; lexical=26%"
@@ -4041,15 +4053,15 @@
                   "resolved_solution": null,
                   "incident": "INC0012347",
                   "metadata": {
-                    "priority": "P2",
                     "doc_type": "sop",
-                    "plm_module": "3DEXPERIENCE",
-                    "incident": "INC0012347",
-                    "doc_title": "SOP: Large CATPart Upload Recovery",
                     "section": "Procedure",
-                    "category": "Application",
+                    "incident": "INC0012347",
+                    "priority": "P2",
+                    "doc_title": "SOP: Large CATPart Upload Recovery",
                     "source": "sop.md",
-                    "error_signature": "UPLOAD_FAILED"
+                    "error_signature": "UPLOAD_FAILED",
+                    "category": "Application",
+                    "plm_module": "3DEXPERIENCE"
                   },
                   "validated": true,
                   "validation_reason": "metadata matched; semantic=56%; lexical=9%"
@@ -4064,14 +4076,14 @@
                   "incident": "INC0012347",
                   "metadata": {
                     "doc_title": "Runbook: CAD File Upload Failed",
-                    "category": "Application",
-                    "incident": "INC0012347",
                     "plm_module": "3DEXPERIENCE",
-                    "doc_type": "runbook",
-                    "section": "Steps to Resolve",
+                    "error_signature": "UPLOAD_FAILED",
+                    "incident": "INC0012347",
                     "priority": "P2",
+                    "section": "Steps to Resolve",
                     "source": "runbook.md",
-                    "error_signature": "UPLOAD_FAILED"
+                    "category": "Application",
+                    "doc_type": "runbook"
                   },
                   "validated": true,
                   "validation_reason": "metadata matched; semantic=54%; lexical=9%"
@@ -4085,15 +4097,15 @@
                   "resolved_solution": null,
                   "incident": "INC0012347",
                   "metadata": {
-                    "plm_module": "3DEXPERIENCE",
-                    "doc_type": "runbook",
-                    "source": "runbook.md",
-                    "error_signature": "UPLOAD_FAILED",
                     "section": "Senior escalation state",
-                    "incident": "INC0012347",
-                    "priority": "P2",
+                    "category": "Application",
+                    "source": "runbook.md",
+                    "doc_type": "runbook",
                     "doc_title": "Runbook: CAD File Upload Failed",
-                    "category": "Application"
+                    "plm_module": "3DEXPERIENCE",
+                    "error_signature": "UPLOAD_FAILED",
+                    "incident": "INC0012347",
+                    "priority": "P2"
                   },
                   "validated": true,
                   "validation_reason": "metadata matched; semantic=53%; lexical=22%"
@@ -4107,16 +4119,16 @@
                   "resolved_solution": "Cleared the upload cache and retried the transfer; a purge job prevented a recurrence.",
                   "incident": "INC0012347",
                   "metadata": {
-                    "doc_title": "Intermittent upload aborts tied to full upload cache",
                     "priority": "P2",
-                    "error_signature": "UPLOAD_FAILED",
-                    "resolved_solution": "Cleared the upload cache and retried the transfer; a purge job prevented a recurrence.",
-                    "doc_type": "historical_ticket",
                     "category": "Application",
-                    "plm_module": "3DEXPERIENCE",
+                    "section": "Intermittent upload aborts tied to full upload cache",
                     "source": "INC4-2347-02",
                     "incident": "INC0012347",
-                    "section": "Intermittent upload aborts tied to full upload cache"
+                    "plm_module": "3DEXPERIENCE",
+                    "error_signature": "UPLOAD_FAILED",
+                    "resolved_solution": "Cleared the upload cache and retried the transfer; a purge job prevented a recurrence.",
+                    "doc_title": "Intermittent upload aborts tied to full upload cache",
+                    "doc_type": "historical_ticket"
                   },
                   "validated": true,
                   "validation_reason": "metadata matched; semantic=53%; lexical=26%"
@@ -4133,11 +4145,11 @@
                     "error_signature": "UPLOAD_FAILED",
                     "priority": "P2",
                     "doc_type": "runbook",
-                    "incident": "INC0012347",
                     "source": "runbook.md",
+                    "doc_title": "Runbook: CAD File Upload Failed",
                     "section": "Affected Components",
                     "category": "Application",
-                    "doc_title": "Runbook: CAD File Upload Failed",
+                    "incident": "INC0012347",
                     "plm_module": "3DEXPERIENCE"
                   },
                   "validated": true,
@@ -4152,15 +4164,15 @@
                   "resolved_solution": null,
                   "incident": "INC0012347",
                   "metadata": {
+                    "source": "teams.md",
                     "plm_module": "3DEXPERIENCE",
                     "section": "Teams: INC0012347",
                     "category": "Application",
-                    "source": "teams.md",
-                    "priority": "P2",
                     "error_signature": "UPLOAD_FAILED",
-                    "incident": "INC0012347",
                     "doc_type": "teams_history",
-                    "doc_title": "Teams: INC0012347"
+                    "incident": "INC0012347",
+                    "doc_title": "Teams: INC0012347",
+                    "priority": "P2"
                   },
                   "validated": true,
                   "validation_reason": "metadata matched; semantic=43%; lexical=9%"
@@ -4174,15 +4186,15 @@
                   "resolved_solution": null,
                   "incident": "INC0012347",
                   "metadata": {
-                    "section": "Escalation",
-                    "category": "Application",
-                    "doc_title": "Runbook: CAD File Upload Failed",
-                    "doc_type": "runbook",
-                    "source": "runbook.md",
                     "priority": "P2",
-                    "incident": "INC0012347",
+                    "source": "runbook.md",
+                    "doc_title": "Runbook: CAD File Upload Failed",
+                    "section": "Escalation",
                     "plm_module": "3DEXPERIENCE",
-                    "error_signature": "UPLOAD_FAILED"
+                    "error_signature": "UPLOAD_FAILED",
+                    "incident": "INC0012347",
+                    "doc_type": "runbook",
+                    "category": "Application"
                   },
                   "validated": true,
                   "validation_reason": "metadata matched; semantic=39%; lexical=4%"
@@ -4196,15 +4208,15 @@
                   "resolved_solution": null,
                   "incident": "INC0012347",
                   "metadata": {
+                    "section": "Recurring Problem",
+                    "plm_module": "3DEXPERIENCE",
                     "priority": "P2",
+                    "error_signature": "UPLOAD_FAILED",
                     "category": "Application",
                     "source": "sop.md",
-                    "plm_module": "3DEXPERIENCE",
-                    "doc_type": "sop",
                     "doc_title": "SOP: Large CATPart Upload Recovery",
                     "incident": "INC0012347",
-                    "error_signature": "UPLOAD_FAILED",
-                    "section": "Recurring Problem"
+                    "doc_type": "sop"
                   },
                   "validated": true,
                   "validation_reason": "metadata matched; semantic=35%; lexical=4%"
@@ -4338,7 +4350,7 @@
               "selected_action": "Check and free storage / temp disk space",
               "engineer": "",
               "reason": "",
-              "timestamp": "2026-12-14T18:41:34.267138Z"
+              "timestamp": "2026-12-15T18:38:52.621409Z"
             },
             "remediation": null,
             "execution_history": [
@@ -4350,7 +4362,7 @@
                 "error": "",
                 "attempts": 1,
                 "duration_ms": 0.0,
-                "timestamp": "2026-12-14T18:41:34.253913Z"
+                "timestamp": "2026-12-15T18:38:52.611658Z"
               },
               {
                 "state": "analyzing",
@@ -4360,7 +4372,7 @@
                 "error": "",
                 "attempts": 1,
                 "duration_ms": 0.0,
-                "timestamp": "2026-12-14T18:41:34.260683Z"
+                "timestamp": "2026-12-15T18:38:52.614558Z"
               },
               {
                 "state": "retrieving",
@@ -4370,7 +4382,7 @@
                 "error": "",
                 "attempts": 1,
                 "duration_ms": 0.0,
-                "timestamp": "2026-12-14T18:41:34.262416Z"
+                "timestamp": "2026-12-15T18:38:52.615384Z"
               },
               {
                 "state": "root_cause",
@@ -4380,7 +4392,7 @@
                 "error": "",
                 "attempts": 1,
                 "duration_ms": 0.0,
-                "timestamp": "2026-12-14T18:41:34.264364Z"
+                "timestamp": "2026-12-15T18:38:52.617793Z"
               },
               {
                 "state": "resolution",
@@ -4390,7 +4402,7 @@
                 "error": "",
                 "attempts": 1,
                 "duration_ms": 0.0,
-                "timestamp": "2026-12-14T18:41:34.266549Z"
+                "timestamp": "2026-12-15T18:38:52.620645Z"
               }
             ],
             "mcp_statuses": [
@@ -4407,7 +4419,8 @@
                   "update_incident_state"
                 ],
                 "error": "",
-                "updated_at": "2026-12-14T18:41:22.470333Z"
+                "updated_at": "2026-12-15T18:38:48.216354Z",
+                "last_successful_connection": "2026-12-15T18:38:48.216342Z"
               },
               {
                 "name": "knowledge",
@@ -4420,7 +4433,8 @@
                   "search_sops"
                 ],
                 "error": "",
-                "updated_at": "2026-12-14T18:41:23.605603Z"
+                "updated_at": "2026-12-15T18:38:49.191600Z",
+                "last_successful_connection": "2026-12-15T18:38:49.191588Z"
               },
               {
                 "name": "plm_operations",
@@ -4434,7 +4448,8 @@
                   "send_mock_teams_notification"
                 ],
                 "error": "",
-                "updated_at": "2026-12-14T18:41:26.559299Z"
+                "updated_at": "2026-12-15T18:38:50.286098Z",
+                "last_successful_connection": "2026-12-15T18:38:50.286087Z"
               }
             ],
             "mcp_history": [
@@ -4460,7 +4475,7 @@
                   "assigned_to": "Unassigned",
                   "caller": "Ada.Lovelace",
                   "created_at": "2026-08-05T09:30:00Z",
-                  "updated_at": "2026-12-14T18:35:02.257663Z",
+                  "updated_at": "2026-12-15T18:35:55.186760Z",
                   "resolved_at": null,
                   "work_notes": [],
                   "ai_analysis": null,
@@ -4480,8 +4495,8 @@
                   "escalation_reason": ""
                 },
                 "error": "",
-                "duration_ms": 4.22,
-                "timestamp": "2026-12-14T18:41:26.564530Z"
+                "duration_ms": 4.95,
+                "timestamp": "2026-12-15T18:38:50.292197Z"
               },
               {
                 "server": "plm_operations",
@@ -4518,8 +4533,8 @@
                   "summary": "Parsed 9 log lines from 'UploadWorker'. Detected 4 error(s) across 1 signature(s); dominant signature 'UPLOAD_FAILED' with 4 occurrence(s)."
                 },
                 "error": "",
-                "duration_ms": 4.91,
-                "timestamp": "2026-12-14T18:41:26.570359Z"
+                "duration_ms": 5.95,
+                "timestamp": "2026-12-15T18:38:50.298967Z"
               },
               {
                 "server": "knowledge",
@@ -4546,76 +4561,76 @@
                   {
                     "text": "Restore reliable CAD file uploads into 3DSpace when transfer aborts due to exhausted upload temp quota on the file store.",
                     "metadata": {
-                      "section": "Purpose",
-                      "doc_type": "sop",
                       "source": "sop.md",
-                      "doc_title": "SOP: Large CATPart Upload Recovery",
-                      "category": "Application",
                       "incident": "INC0012347",
-                      "priority": "P2",
+                      "category": "Application",
                       "error_signature": "UPLOAD_FAILED",
-                      "plm_module": "3DEXPERIENCE"
+                      "doc_title": "SOP: Large CATPart Upload Recovery",
+                      "plm_module": "3DEXPERIENCE",
+                      "priority": "P2",
+                      "doc_type": "sop",
+                      "section": "Purpose"
                     },
                     "similarity": 0.809
                   },
                   {
                     "text": "Uploading large CATPart files to 3DSpace fails mid-transfer. The transfer starts normally then stalls or aborts before completion, often at a consistent percentage.",
                     "metadata": {
-                      "source": "runbook.md",
+                      "category": "Application",
+                      "incident": "INC0012347",
                       "priority": "P2",
                       "section": "Symptom",
                       "doc_title": "Runbook: CAD File Upload Failed",
+                      "source": "runbook.md",
+                      "plm_module": "3DEXPERIENCE",
                       "doc_type": "runbook",
-                      "category": "Application",
-                      "error_signature": "UPLOAD_FAILED",
-                      "incident": "INC0012347",
-                      "plm_module": "3DEXPERIENCE"
+                      "error_signature": "UPLOAD_FAILED"
                     },
                     "similarity": 0.776
                   },
                   {
                     "text": "Historical incident INC4-2347-01: 3DSpace upload stalls for large CATPart files. User reports a 1.8 GB CATPart stalls at 62% during upload and never completes. Root cause: Upload storage and temp quota exhausted on the file store.. Resolution: Freed the temp spill partition by deleting stale fragments and restarted the upload worker service.",
                     "metadata": {
-                      "doc_title": "3DSpace upload stalls for large CATPart files",
-                      "category": "Application",
-                      "incident": "INC0012347",
-                      "source": "INC4-2347-01",
-                      "resolved_solution": "Freed the temp spill partition by deleting stale fragments and restarted the upload worker service.",
                       "plm_module": "3DEXPERIENCE",
-                      "error_signature": "UPLOAD_FAILED",
                       "section": "3DSpace upload stalls for large CATPart files",
+                      "incident": "INC0012347",
+                      "category": "Application",
+                      "doc_type": "historical_ticket",
                       "priority": "P2",
-                      "doc_type": "historical_ticket"
+                      "source": "INC4-2347-01",
+                      "error_signature": "UPLOAD_FAILED",
+                      "resolved_solution": "Freed the temp spill partition by deleting stale fragments and restarted the upload worker service.",
+                      "doc_title": "3DSpace upload stalls for large CATPart files"
                     },
                     "similarity": 0.736
                   },
                   {
                     "text": "**Sofia:** Anyone else seeing big CATPart uploads to 3DSpace die partway through?\n\n**Kenji:** Yes, the temp partition hosting the file store is pegged at 100%. Old fragments never got cleaned up.\n\n**Lucia:** I purged files older than two days and restarted the upload worker service.\n\n**Kenji:** Why did it tank even with the worker alive? It should be splitting the stream.\n\n**Sofia:** The worker can't buffer a stalled transfer once spill disk is full — it just aborts.\n\n**Lucia:** Cache cleared and a fresh tr",
                     "metadata": {
-                      "category": "Application",
-                      "plm_module": "3DEXPERIENCE",
+                      "incident": "INC0012347",
                       "doc_type": "teams_history",
                       "section": "Teams: INC0012347",
-                      "error_signature": "UPLOAD_FAILED",
-                      "incident": "INC0012347",
+                      "plm_module": "3DEXPERIENCE",
                       "priority": "P2",
-                      "source": "teams.md",
-                      "doc_title": "Teams: INC0012347"
+                      "error_signature": "UPLOAD_FAILED",
+                      "doc_title": "Teams: INC0012347",
+                      "category": "Application",
+                      "source": "teams.md"
                     },
                     "similarity": 0.617
                   },
                   {
                     "text": "1. Open a remote session to the StorageNode host.\n2. Inspect upload temp usage and reclaim disk space by purging stale fragments.\n3. Restart the upload worker service and clear the upload cache.\n4. Trigger a fresh CATPart upload and confirm it completes end to end.\n5. Record final disk headroom in the ticket before closing.",
                     "metadata": {
-                      "priority": "P2",
                       "doc_type": "sop",
-                      "plm_module": "3DEXPERIENCE",
-                      "incident": "INC0012347",
-                      "doc_title": "SOP: Large CATPart Upload Recovery",
                       "section": "Procedure",
-                      "category": "Application",
+                      "incident": "INC0012347",
+                      "priority": "P2",
+                      "doc_title": "SOP: Large CATPart Upload Recovery",
                       "source": "sop.md",
-                      "error_signature": "UPLOAD_FAILED"
+                      "error_signature": "UPLOAD_FAILED",
+                      "category": "Application",
+                      "plm_module": "3DEXPERIENCE"
                     },
                     "similarity": 0.561
                   },
@@ -4623,45 +4638,45 @@
                     "text": "1. `df -h /dsp/data/upload_tmp` — confirm the upload temp mount is at 100%.\n2. `find /dsp/data/upload_tmp -type f -mtime +2 -delete` to purge stale transfer fragments.\n3. `systemctl status dsuploadworker` to verify the worker process is alive.\n4. `systemctl restart dsuploadworker` to clear tranched in-flight upload handles.\n5. `rm -rf /dsp/cache/* && du -sh /dsp/cache` to wipe and confirm the upload cache is empty.\n6. Repeat the CATPart transfer from 3DSpace and monitor `/var/log/3ds/upload.log`.",
                     "metadata": {
                       "doc_title": "Runbook: CAD File Upload Failed",
-                      "category": "Application",
-                      "incident": "INC0012347",
                       "plm_module": "3DEXPERIENCE",
-                      "doc_type": "runbook",
-                      "section": "Steps to Resolve",
+                      "error_signature": "UPLOAD_FAILED",
+                      "incident": "INC0012347",
                       "priority": "P2",
+                      "section": "Steps to Resolve",
                       "source": "runbook.md",
-                      "error_signature": "UPLOAD_FAILED"
+                      "category": "Application",
+                      "doc_type": "runbook"
                     },
                     "similarity": 0.537
                   },
                   {
                     "text": "If the transfer still fails after cache clear, escalate to Senior Storage Engineer and disable upload throttling on the dynamic page quota.",
                     "metadata": {
-                      "plm_module": "3DEXPERIENCE",
-                      "doc_type": "runbook",
-                      "source": "runbook.md",
-                      "error_signature": "UPLOAD_FAILED",
                       "section": "Senior escalation state",
-                      "incident": "INC0012347",
-                      "priority": "P2",
+                      "category": "Application",
+                      "source": "runbook.md",
+                      "doc_type": "runbook",
                       "doc_title": "Runbook: CAD File Upload Failed",
-                      "category": "Application"
+                      "plm_module": "3DEXPERIENCE",
+                      "error_signature": "UPLOAD_FAILED",
+                      "incident": "INC0012347",
+                      "priority": "P2"
                     },
                     "similarity": 0.526
                   },
                   {
                     "text": "Historical incident INC4-2347-02: Intermittent upload aborts tied to full upload cache. Multiple small uploads began aborting mid-transfer after the shared cache directory filled with orphan chunks. Root cause: Upload storage/temp quota exhausted on the file store, inflating the dedicated upload cache.. Resolution: Cleared the upload cache and retried the transfer; a purge job prevented a recurrence.",
                     "metadata": {
-                      "doc_title": "Intermittent upload aborts tied to full upload cache",
                       "priority": "P2",
-                      "error_signature": "UPLOAD_FAILED",
-                      "resolved_solution": "Cleared the upload cache and retried the transfer; a purge job prevented a recurrence.",
-                      "doc_type": "historical_ticket",
                       "category": "Application",
-                      "plm_module": "3DEXPERIENCE",
+                      "section": "Intermittent upload aborts tied to full upload cache",
                       "source": "INC4-2347-02",
                       "incident": "INC0012347",
-                      "section": "Intermittent upload aborts tied to full upload cache"
+                      "plm_module": "3DEXPERIENCE",
+                      "error_signature": "UPLOAD_FAILED",
+                      "resolved_solution": "Cleared the upload cache and retried the transfer; a purge job prevented a recurrence.",
+                      "doc_title": "Intermittent upload aborts tied to full upload cache",
+                      "doc_type": "historical_ticket"
                     },
                     "similarity": 0.526
                   },
@@ -4671,11 +4686,11 @@
                       "error_signature": "UPLOAD_FAILED",
                       "priority": "P2",
                       "doc_type": "runbook",
-                      "incident": "INC0012347",
                       "source": "runbook.md",
+                      "doc_title": "Runbook: CAD File Upload Failed",
                       "section": "Affected Components",
                       "category": "Application",
-                      "doc_title": "Runbook: CAD File Upload Failed",
+                      "incident": "INC0012347",
                       "plm_module": "3DEXPERIENCE"
                     },
                     "similarity": 0.461
@@ -4683,52 +4698,52 @@
                   {
                     "text": "full — it just aborts.\n\n**Lucia:** Cache cleared and a fresh transfer finished. Verification on my side is clean.\n\n**Kenji:** Great, uploading is stable again. Closing this ticket.",
                     "metadata": {
+                      "source": "teams.md",
                       "plm_module": "3DEXPERIENCE",
                       "section": "Teams: INC0012347",
                       "category": "Application",
-                      "source": "teams.md",
-                      "priority": "P2",
                       "error_signature": "UPLOAD_FAILED",
-                      "incident": "INC0012347",
                       "doc_type": "teams_history",
-                      "doc_title": "Teams: INC0012347"
+                      "incident": "INC0012347",
+                      "doc_title": "Teams: INC0012347",
+                      "priority": "P2"
                     },
                     "similarity": 0.427
                   },
                   {
                     "text": "Contact the Storage Ops team if the temp partition cannot be freed below 85% utilization.",
                     "metadata": {
-                      "section": "Escalation",
-                      "category": "Application",
-                      "doc_title": "Runbook: CAD File Upload Failed",
-                      "doc_type": "runbook",
-                      "source": "runbook.md",
                       "priority": "P2",
-                      "incident": "INC0012347",
+                      "source": "runbook.md",
+                      "doc_title": "Runbook: CAD File Upload Failed",
+                      "section": "Escalation",
                       "plm_module": "3DEXPERIENCE",
-                      "error_signature": "UPLOAD_FAILED"
+                      "error_signature": "UPLOAD_FAILED",
+                      "incident": "INC0012347",
+                      "doc_type": "runbook",
+                      "category": "Application"
                     },
                     "similarity": 0.388
                   },
                   {
                     "text": "Recurs when oversized CATPart batches exceed the temp partition. Recommend raising the temp spill size and adding an automated fragment purge job.",
                     "metadata": {
+                      "section": "Recurring Problem",
+                      "plm_module": "3DEXPERIENCE",
                       "priority": "P2",
+                      "error_signature": "UPLOAD_FAILED",
                       "category": "Application",
                       "source": "sop.md",
-                      "plm_module": "3DEXPERIENCE",
-                      "doc_type": "sop",
                       "doc_title": "SOP: Large CATPart Upload Recovery",
                       "incident": "INC0012347",
-                      "error_signature": "UPLOAD_FAILED",
-                      "section": "Recurring Problem"
+                      "doc_type": "sop"
                     },
                     "similarity": 0.351
                   }
                 ],
                 "error": "",
-                "duration_ms": 6446.18,
-                "timestamp": "2026-12-14T18:41:33.021109Z"
+                "duration_ms": 1516.6,
+                "timestamp": "2026-12-15T18:38:51.819957Z"
               }
             ]
           }
@@ -4738,7 +4753,7 @@
           "selected_action": "Check and free storage / temp disk space",
           "engineer": "",
           "reason": "",
-          "timestamp": "2026-12-14T18:41:34.267138Z"
+          "timestamp": "2026-12-15T18:38:52.621409Z"
         },
         "remediation": null,
         "lifecycle_status": "awaiting_approval",
@@ -4754,8 +4769,8 @@
         "escalation_reason": ""
       },
       "error": "",
-      "duration_ms": 16.69,
-      "timestamp": "2026-12-14T18:41:39.607046Z"
+      "duration_ms": 8.99,
+      "timestamp": "2026-12-15T18:38:56.103175Z"
     }
   ]
 }

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+from typing import Any
 
 import streamlit as st
 from loguru import logger
@@ -82,10 +83,41 @@ def _refresh_connections(test_tools: bool = False) -> None:
         st.error(f"Could not check MCP server health: {exc}")
 
 
+def _status_value(status: Any, field: str, default: Any = None) -> Any:
+    if isinstance(status, dict):
+        return status.get(field, default)
+    return getattr(status, field, default)
+
+
 def _display_status(status: str) -> str:
     if status == "failed":
         return "Error"
     return status.capitalize()
+
+
+def _status_rows(statuses: list[Any]) -> list[dict[str, Any]]:
+    rows = []
+    for status in statuses:
+        timestamp = _status_value(status, "last_successful_connection")
+        if timestamp is None:
+            timestamp_text = "-"
+        elif hasattr(timestamp, "isoformat"):
+            timestamp_text = timestamp.isoformat()
+        else:
+            timestamp_text = str(timestamp)
+        tools = _status_value(status, "tools", [])
+        rows.append(
+            {
+                "Server": _status_value(status, "name", "unknown"),
+                "Status": _display_status(
+                    _status_value(status, "status", "disconnected")
+                ),
+                "Tools": len(tools) if isinstance(tools, list) else 0,
+                "Last successful connection": timestamp_text,
+                "Error": _status_value(status, "error", "") or "-",
+            }
+        )
+    return rows
 
 
 def render() -> None:
@@ -137,29 +169,22 @@ def render() -> None:
     with cols[0]:
         render_kpi("Servers", str(len(statuses)), "acc")
     with cols[1]:
-        connected = sum(status.status == "connected" for status in statuses)
+        connected = sum(
+            _status_value(status, "status") == "connected"
+            for status in statuses
+        )
         render_kpi("Connected", str(connected), "ok" if connected else "warn")
     with cols[2]:
         render_kpi("Tool calls", str(len(history)), "acc")
 
     st.markdown("#### Server Connection Status")
-    rows = [
-        {
-            "Server": status.name,
-            "Status": _display_status(status.status),
-            "Tools": len(status.tools),
-            "Last successful connection": (
-                status.last_successful_connection.isoformat()
-                if status.last_successful_connection
-                else "-"
-            ),
-            "Error": status.error or "-",
-        }
-        for status in statuses
-    ]
-    st.dataframe(rows, use_container_width=True, hide_index=True)
+    st.dataframe(_status_rows(statuses), use_container_width=True, hide_index=True)
 
-    error_statuses = [status for status in statuses if status.status in {"failed", "error"}]
+    error_statuses = [
+        status
+        for status in statuses
+        if _status_value(status, "status") in {"failed", "error"}
+    ]
     if error_statuses:
         st.warning(
             "Connection troubleshooting: confirm the .venv Python executable, "
@@ -168,9 +193,12 @@ def render() -> None:
         )
 
     for status in statuses:
-        with st.expander(f"{status.name} available tools ({len(status.tools)})"):
-            if status.tools:
-                st.write(", ".join(status.tools))
+        name = _status_value(status, "name", "unknown")
+        tools = _status_value(status, "tools", [])
+        tool_count = len(tools) if isinstance(tools, list) else 0
+        with st.expander(f"{name} available tools ({tool_count})"):
+            if tools:
+                st.write(", ".join(tools))
             else:
                 st.caption("No tools discovered.")
 

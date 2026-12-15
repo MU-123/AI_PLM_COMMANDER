@@ -3,6 +3,7 @@ uvicorn[standard]>=0.30
 streamlit>=1.39
 pydantic>=2.12
 pydantic-settings>=2.4
+python-dotenv>=1.0
 mcp==2.3.0
 loguru>=0.7
 plotly>=5.22
