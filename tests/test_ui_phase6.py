@@ -10,6 +10,7 @@ from plm_commander.models import (
     Severity,
 )
 from ui.views.approval import _approval_status
+from ui.views import PAGE_ALIASES, SECTION_SUBVIEWS, VIEWS
 
 
 def test_approval_status_uses_backend_decision():
@@ -48,3 +49,27 @@ def test_approval_status_falls_back_to_result():
     )
 
     assert _approval_status(result, incident) == "awaiting"
+
+
+def test_supportpilot_navigation_has_seven_sections():
+    assert list(VIEWS) == [
+        "Overview",
+        "Incident Management",
+        "AI Investigation",
+        "Resolution Center",
+        "Integrations & MCP",
+        "Analytics",
+        "Settings",
+    ]
+    assert set(VIEWS) == set(SECTION_SUBVIEWS)
+
+
+def test_legacy_page_aliases_resolve_to_supportpilot_sections():
+    assert PAGE_ALIASES["Live Execution Timeline"] == (
+        "AI Investigation",
+        "Agent Execution Timeline",
+    )
+    assert PAGE_ALIASES["Incident Verification"] == (
+        "Resolution Center",
+        "Verification",
+    )

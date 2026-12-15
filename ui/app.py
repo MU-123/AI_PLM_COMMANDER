@@ -1,4 +1,4 @@
-"""PLM Commander Streamlit dashboard entry point.
+"""SupportPilot Streamlit dashboard entry point.
 
 Run with:  streamlit run ui/app.py
 """
@@ -16,7 +16,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import streamlit as st
 
 from ui import common
-from ui.views import VIEWS
+from ui.views import SECTION_SUBVIEWS, VIEWS
 from ui.views import (
     analytics,
     approval,
@@ -29,6 +29,7 @@ from ui.views import (
     rca,
     recommendations,
     root_cause,
+    settings,
     servicenow,
     servicenow_update,
     timeline,
@@ -36,7 +37,7 @@ from ui.views import (
 )
 
 st.set_page_config(
-    page_title="PLM Commander",
+    page_title="SupportPilot",
     page_icon="🛰️",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -49,8 +50,8 @@ common.get_orchestrator()
 
 # Sidebar navigation
 with st.sidebar:
-    st.markdown("### PLM Commander")
-    st.caption("AI Copilot • PLM Support")
+    st.markdown("### SupportPilot")
+    st.caption("Agentic AI • Incident Resolution")
     labels = list(VIEWS.keys())
     default_idx = 0  # land on the Home dashboard
     if st.session_state.get("page") in labels:
@@ -60,7 +61,7 @@ with st.sidebar:
 
     # Live workflow stepper: updates dynamically as stages finish.
     st.markdown("<hr/><div class='stepper'>", unsafe_allow_html=True)
-    st.markdown("#### Agent Pipeline")
+    st.markdown("#### Workflow Progress")
     run = common.get_run()
     done = run is not None and run.get("status") == "done"
     playback = st.session_state.get("playback_index", 0)
@@ -75,39 +76,65 @@ with st.sidebar:
     st.markdown("</div>", unsafe_allow_html=True)
 
     st.markdown(
-        "<hr/><div style='color:#8fa3c0;font-size:0.75rem'>Mock ServiceNow • "
-        "Mock Jira/Teams/Email • ChromaDB RAG</div>",
+        "<hr/><div style='color:#8fa3c0;font-size:0.75rem'>Mock integrations • "
+        "ChromaDB RAG • MCP</div>",
         unsafe_allow_html=True,
     )
 
-module = VIEWS[choice]
-if module == "servicenow":
-    servicenow.render()
-elif module == "home":
+options = SECTION_SUBVIEWS[choice]
+subview_key = f"subview_{choice}"
+current_subview = st.session_state.get(subview_key, options[0])
+if current_subview not in options:
+    current_subview = options[0]
+    st.session_state[subview_key] = current_subview
+
+st.markdown(
+    f'<div class="workspace-label"><span>Workspace</span><b>{choice}</b></div>',
+    unsafe_allow_html=True,
+)
+subview = st.radio(
+    "Workspace view",
+    options,
+    index=options.index(current_subview),
+    key=subview_key,
+    horizontal=True,
+    label_visibility="collapsed",
+)
+
+if choice == "Overview":
     home.render()
-elif module == "incident":
-    incident.render()
-elif module == "timeline":
-    timeline.render()
-elif module == "log_viewer":
-    log_viewer.render()
-elif module == "knowledge":
-    knowledge.render()
-elif module == "root_cause":
-    root_cause.render()
-elif module == "recommendations":
-    recommendations.render()
-elif module == "automation":
-    automation.render()
-elif module == "approval":
-    approval.render()
-elif module == "mcp":
+elif choice == "Incident Management":
+    if subview == "Incident Preview":
+        incident.render()
+    else:
+        servicenow.render()
+elif choice == "AI Investigation":
+    if subview == "Log Analysis":
+        log_viewer.render()
+    elif subview == "Knowledge RAG":
+        knowledge.render()
+    elif subview == "Root Cause":
+        root_cause.render()
+    elif subview == "Recommendations":
+        recommendations.render()
+    elif subview == "RCA Report":
+        rca.render()
+    else:
+        timeline.render()
+elif choice == "Resolution Center":
+    if subview == "Automation":
+        automation.render()
+    elif subview == "Verification":
+        verification.render()
+    elif subview == "ServiceNow Update":
+        servicenow_update.render()
+    elif subview == "RCA Report":
+        rca.render()
+    else:
+        approval.render()
+elif choice == "Integrations & MCP":
     mcp.render()
-elif module == "verification":
-    verification.render()
-elif module == "servicenow_update":
-    servicenow_update.render()
-elif module == "rca":
-    rca.render()
-elif module == "analytics":
+elif choice == "Analytics":
     analytics.render()
+elif choice == "Settings":
+    settings.render()

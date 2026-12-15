@@ -56,15 +56,16 @@ def get_backend_incident(number: str) -> Incident | None:
     return get_orchestrator().get_incident(number)
 
 
-def start_analysis(number: str) -> None:
+def start_analysis(number: str) -> bool:
     """Kick off a background analysis run for an incident."""
     if _RUNS.get(number, {}).get("status") == "running":
-        return
+        return False
     st.session_state["run_number"] = number
     st.session_state["playback_index"] = 0
     st.session_state["_poll"] = 0
     _RUNS[number] = {"status": "running", "number": number, "result": None, "error": None}
     threading.Thread(target=_analysis_worker, args=(number,), daemon=True).start()
+    return True
 
 
 def _analysis_worker(number: str) -> None:
@@ -142,7 +143,7 @@ def build_stages(timeline: list[dict]) -> list[dict]:
 
 def run_analysis(number: str):
     """Run the pipeline synchronously and cache the result in session state."""
-    with st.spinner("Running PLM Commander agents..."):
+    with st.spinner("Running SupportPilot agents..."):
         st.session_state["result"] = get_orchestrator().analyze(number)
         st.session_state["active"] = number
 
@@ -199,11 +200,11 @@ def submit_approval(
 
 def render_header(number: str | None = None) -> None:
     sub = (
-        f'<span class="sub">AI Copilot running against mock ServiceNow • '
+        f'<span class="sub">Agentic AI running against mock ServiceNow • '
         f'Embedding: {settings.embedding_backend} • <b>{number or "no incident selected"}</b></span>'
     )
     st.markdown(
-        f'<div class="plm-header"><h1>PLM Commander</h1>{sub}</div>',
+        f'<div class="plm-header"><h1>SupportPilot</h1>{sub}</div>',
         unsafe_allow_html=True,
     )
 
@@ -225,7 +226,16 @@ def render_panel(title: str, tag: str = "", content: str = "") -> None:
 
 
 def set_page(name: str) -> None:
-    st.session_state["page"] = name
+    from ui.views import PAGE_ALIASES, VIEWS
+
+    if name in PAGE_ALIASES:
+        section, subview = PAGE_ALIASES[name]
+        st.session_state["page"] = section
+        st.session_state[f"subview_{section}"] = subview
+    elif name in VIEWS:
+        st.session_state["page"] = name
+    else:
+        st.session_state["page"] = "Overview"
     st.rerun()
 
 

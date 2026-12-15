@@ -59,7 +59,7 @@ def render() -> None:
     st.markdown("### AI Analysis")
     st.caption(
         "AI is **not** run automatically. Click below to hand this incident to the "
-        "PLM Commander Agent and watch the pipeline execute step by step."
+        "SupportPilot Commander Agent and watch the pipeline execute step by step."
     )
     c1, c2 = st.columns([1, 3])
     if c1.button("Start AI Analysis", type="primary"):

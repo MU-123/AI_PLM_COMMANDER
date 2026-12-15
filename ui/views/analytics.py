@@ -372,7 +372,7 @@ def _build_pdf(data: dict, rows: list[dict]) -> bytes:
     buf = io.BytesIO()
     doc = SimpleDocTemplate(buf, pagesize=landscape(A4), rightMargin=40, leftMargin=40, topMargin=40, bottomMargin=40)
     styles = getSampleStyleSheet()
-    story = [Paragraph("PLM Commander - Executive Analytics", styles["Title"]),
+    story = [Paragraph("SupportPilot - Executive Analytics", styles["Title"]),
              Paragraph(f"Generated {datetime.now().strftime('%d %b %Y %H:%M')} - derived from Mock ServiceNow and AI run history", styles["Normal"]),
              Spacer(1, 14)]
 

@@ -18,7 +18,7 @@ import pandas as pd
 import streamlit as st
 
 from plm_commander.models import Incident, IncidentState, Severity
-from ui.common import get_incidents, set_page, start_analysis
+from ui.common import get_incidents, get_run, set_page, start_analysis
 
 _OPEN_STATES = {
     IncidentState.NEW,
@@ -106,7 +106,7 @@ def _activity(inc: Incident) -> list[dict]:
     if inc.assigned_to and inc.assigned_to != "Unassigned":
         rows.append({"who": _user(inc.assigned_to), "what": f"Assigned to {inc.assignment_group}", "when": inc.updated_at})
     if inc.ai_analysis:
-        rows.append({"who": "PLM Commander", "what": "AI analysis completed", "when": inc.updated_at})
+        rows.append({"who": "SupportPilot", "what": "AI analysis completed", "when": inc.updated_at})
     for note in inc.work_notes:
         rows.append({
             "who": note.get("source", "System"),
@@ -144,7 +144,7 @@ def _console_header() -> None:
     with col[1]:
         st.markdown(
             '<div class="sn-conn"><span class="sn-dot"></span> Connected '
-            '<div class="sn-conn-sub">to PLM Commander</div></div>',
+            '<div class="sn-conn-sub">to SupportPilot</div></div>',
             unsafe_allow_html=True,
         )
     with col[2]:
@@ -423,18 +423,34 @@ def _preview(incidents: list[Incident]) -> None:
 
     st.markdown("</div>", unsafe_allow_html=True)
 
+    run = get_run(inc.number)
+    if run and run.get("status") == "running":
+        st.warning(f"Analysis for {inc.number} is already running.")
+    if st.button(
+        "Analyze Incident with SupportPilot",
+        key=f"sn_analyze_preview_{inc.number}",
+        type="primary",
+        width="stretch",
+    ):
+        _analyze(inc)
+
 
 # ---------------------------------------------------------------------------
 # Action buttons + analyze handoff
 # ---------------------------------------------------------------------------
 def _analyze(inc: Incident) -> None:
-    """Play the ServiceNow -> PLM Commander handoff, then launch the pipeline."""
+    """Play the ServiceNow -> SupportPilot handoff, then launch the pipeline."""
     st.session_state["selected_incident"] = inc.number
+    run = get_run(inc.number)
+    if run and run.get("status") == "running":
+        st.info(f"Analysis for {inc.number} is already running.")
+        set_page("Live Execution Timeline")
+        return
     st.session_state["_sn_analyzed"] = inc.number
-    with st.status("Connecting to PLM Commander…", expanded=True) as status:
-        status.update(label="Connecting to PLM Commander…", state="running")
+    with st.status("Connecting to SupportPilot…", expanded=True) as status:
+        status.update(label="Connecting to SupportPilot…", state="running")
         time.sleep(0.4)
-        status.write(f"PLM Commander AI Copilot detected on {inc.assignment_group}.")
+        status.write(f"SupportPilot AI Copilot detected on {inc.assignment_group}.")
         status.update(label="Fetching Incident…", state="running")
         time.sleep(0.4)
         status.write(f"Fetching incident {inc.number} from ServiceNow (mock)…")
@@ -444,8 +460,11 @@ def _analyze(inc: Incident) -> None:
         status.update(label="AI Pipeline Started", state="complete")
         status.write("Commander Agent is now running the analysis pipeline.")
         time.sleep(0.3)
-    start_analysis(inc.number)
-    set_page("Incident Details")
+    if start_analysis(inc.number):
+        set_page("Live Execution Timeline")
+    else:
+        st.warning(f"Analysis for {inc.number} is already running.")
+        set_page("Live Execution Timeline")
 
 
 def _actions(incidents: list[Incident]) -> None:
@@ -464,7 +483,7 @@ def _actions(incidents: list[Incident]) -> None:
         f'<span class="act-num">{inc.number}</span></div></div>',
         unsafe_allow_html=True,
     )
-    a1, a2, a3, a4, a5 = st.columns(5)
+    a1, a2, a3, a4 = st.columns(4)
     with a1:
         if st.button("View Details", key="sn_view", width="stretch"):
             st.session_state["selected_incident"] = inc.number
@@ -473,12 +492,9 @@ def _actions(incidents: list[Incident]) -> None:
         if st.button("Assign Engineer", key="sn_assign", width="stretch"):
             st.toast(f"Incident {inc.number} assigned to {inc.assignment_group} Engineer.")
     with a3:
-        if st.button("Analyze with PLM Commander", key="sn_analyze", type="primary", width="stretch"):
-            _analyze(inc)
-    with a4:
         if st.button("Refresh", key="sn_actions_refresh", width="stretch"):
             st.rerun()
-    with a5:
+    with a4:
         if st.button("Close Preview", key="sn_close", width="stretch"):
             ss.pop(_SS_SELECTED, None)
             st.rerun()
@@ -513,7 +529,7 @@ def _timeline(incidents: list[Incident]) -> None:
         ("warn", "Awaiting Engineer", inc.updated_at),
     ]
     if inc.state in _RESOLVED_STATES:
-        steps[-1] = ("ok", f"{inc.state.value} by PLM Commander", inc.resolved_at or inc.updated_at)
+        steps[-1] = ("ok", f"{inc.state.value} by SupportPilot", inc.resolved_at or inc.updated_at)
     elif inc.state in (IncidentState.ESCALATED, IncidentState.PENDING_ESCALATION):
         steps[-1] = ("err", f"{inc.state.value} · {inc.escalation_team or 'Escalation'}", inc.updated_at)
 
@@ -539,8 +555,9 @@ def render() -> None:
 
     st.markdown(
         '<div class="sn-banner-strip">'
-        "PLM Commander monitors this queue as an external AI Copilot. Handing an "
-        'incident to it never starts automatically - click <b>Analyze with PLM Commander</b>.</div>',
+        "SupportPilot monitors this queue as an external AI Copilot. Handing an "
+        'incident to it never starts automatically - click '
+        "<b>Analyze Incident with SupportPilot</b>.</div>",
         unsafe_allow_html=True,
     )
 
@@ -559,7 +576,7 @@ def render() -> None:
 
     st.markdown(
         "<hr/><div style='color:#8fa3c0;font-size:0.8rem'>Engineer raises incident "
-        "in ServiceNow (Mock) → PLM Commander fetches the incident on demand → "
+        "in ServiceNow (Mock) → SupportPilot fetches the incident on demand → "
         "Commander Agent runs the analysis pipeline → findings written back to ServiceNow.</div>",
         unsafe_allow_html=True,
     )

@@ -1,6 +1,6 @@
-# PLM Commander
+# SupportPilot
 
-PLM Commander is an offline-capable, agentic AI incident-resolution proof of
+SupportPilot is an offline-capable, agentic AI incident-resolution proof of
 concept for PLM support teams. It combines deterministic Agentic RAG, local
 Model Context Protocol (MCP) servers, bounded agent orchestration, human
 approval, mock remediation, verification and synchronized mock ServiceNow
@@ -55,6 +55,11 @@ The core package is framework-agnostic. Shared Pydantic domain types live in
 `plm_commander/models.py`. FastAPI routes stay in `api/`, Streamlit state and
 rendering stay in `ui/`, and the shared entry point remains
 `plm_commander/services/orchestrator.py`.
+
+The Streamlit workspace consolidates the application into seven enterprise
+sections: Overview, Incident Management, AI Investigation, Resolution Center,
+Integrations & MCP, Analytics and Settings. Existing page routes are retained
+as aliases so bookmarks and UI handoffs continue to work.
 
 ## Agentic RAG workflow
 

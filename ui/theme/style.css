@@ -358,6 +358,47 @@ div[data-testid="stVerticalBlockBorderWrapper"] .stPlotlyChart .plot-container {
 }
 .note-head { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 0.45rem; }
 .note-time { color: var(--text-dim); font-size: 0.78rem; font-weight: 600; }
+
+/* SupportPilot workspace shell */
+.workspace-label {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  margin: 0.15rem 0 0.8rem;
+  color: var(--text-dim);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.workspace-label b {
+  color: var(--accent);
+  font-size: 0.92rem;
+}
+
+.settings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.7rem;
+  margin-bottom: 1.2rem;
+}
+.settings-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.75rem 0.95rem;
+}
+.settings-key {
+  color: var(--text-dim);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.35rem;
+}
+.settings-value {
+  color: var(--text);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
 .note-author { color: var(--accent); font-size: 0.82rem; font-weight: 700; }
 .note-msg {
   color: var(--text);

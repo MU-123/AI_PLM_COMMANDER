@@ -90,6 +90,50 @@ def _recent_activity(incidents) -> None:
     st.markdown("".join(html), unsafe_allow_html=True)
 
 
+def _critical_alerts(incidents) -> None:
+    critical = [
+        i
+        for i in incidents
+        if i.priority == Severity.P1
+        or i.state in _ESCALATED_STATES
+    ]
+    st.markdown("### Critical Incident Alerts")
+    if not critical:
+        st.success("No critical or escalated incidents require immediate attention.")
+        return
+    for inc in sorted(critical, key=lambda i: i.updated_at, reverse=True)[:5]:
+        st.warning(
+            f"{inc.number} · {inc.priority.value} · {inc.state.value} · "
+            f"{inc.short_description or inc.title}"
+        )
+
+
+def _recent_executions(results: list) -> None:
+    st.markdown("### Recent AI Executions")
+    if not results:
+        st.caption("No completed AI executions have been recorded.")
+        return
+    rows = []
+    for result in sorted(results, key=lambda r: r.incident.updated_at, reverse=True)[:8]:
+        verification = result.verification
+        outcome = (
+            "Resolved"
+            if verification and verification.is_resolved
+            else "Escalated"
+        )
+        rows.append({
+            "Incident": result.incident.number,
+            "Root Cause": result.root_cause.cause if result.root_cause else "Not available",
+            "Confidence": (
+                f"{result.root_cause.confidence:.0%}"
+                if result.root_cause
+                else "-"
+            ),
+            "Outcome": outcome,
+        })
+    st.dataframe(rows, use_container_width=True, hide_index=True)
+
+
 def _notify_latest() -> None:
     run = get_run()
     if run is None or run.get("status") != "done":
@@ -190,6 +234,9 @@ def render() -> None:
     st.markdown("### Recent Incident Activity")
     st.caption("Latest updates from the shared ServiceNow store")
     _recent_activity(incidents)
+
+    _critical_alerts(incidents)
+    _recent_executions(results)
 
     if st.button("Open Mock ServiceNow", type="primary"):
         set_page("ServiceNow (Mock)")
