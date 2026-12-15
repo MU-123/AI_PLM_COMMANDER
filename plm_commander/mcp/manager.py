@@ -6,6 +6,7 @@ import asyncio
 import time
 from collections import deque
 from contextlib import AsyncExitStack
+from datetime import datetime, timezone
 from typing import Any
 
 from jsonschema import ValidationError, validate
@@ -156,10 +157,14 @@ class MCPManager:
                 timeout=self.timeout_seconds,
             )
         except Exception as exc:
+            previous = self._statuses[server_name]
             status = MCPServerStatus(
                 name=server_name,
                 status="failed",
                 error=str(exc),
+                last_successful_connection=(
+                    previous.last_successful_connection
+                ),
             )
             self._statuses[server_name] = status
             raise MCPConnectionError(
@@ -177,10 +182,12 @@ class MCPManager:
         }
         self._clients[server_name] = client
         self._tools[server_name] = definitions
+        connected_at = datetime.now(timezone.utc)
         status = MCPServerStatus(
             name=server_name,
             status="connected",
             tools=sorted(definitions),
+            last_successful_connection=connected_at,
         )
         self._statuses[server_name] = status
         return status
@@ -290,6 +297,7 @@ class MCPManager:
                 name=status.name,
                 status="disconnected",
                 tools=status.tools,
+                last_successful_connection=status.last_successful_connection,
             )
 
     @staticmethod

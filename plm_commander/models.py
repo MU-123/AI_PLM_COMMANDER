@@ -160,6 +160,7 @@ class MCPServerStatus(BaseModel):
     tools: list[str] = Field(default_factory=list)
     error: str = ""
     updated_at: datetime = Field(default_factory=utcnow)
+    last_successful_connection: datetime | None = None
 
 
 class MCPToolInvocation(BaseModel):

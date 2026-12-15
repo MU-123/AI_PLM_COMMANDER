@@ -9,7 +9,7 @@ from types import SimpleNamespace
 import pytest
 from mcp import StdioServerParameters
 
-from plm_commander.config import settings
+from plm_commander.config import Settings, settings
 from plm_commander.mcp.manager import (
     MCPArgumentError,
     MCPConnectionError,
@@ -32,6 +32,15 @@ def _server_parameters(tmp_path, module: str) -> StdioServerParameters:
     )
 
 
+def test_mcp_development_default_and_env_file(monkeypatch):
+    monkeypatch.delenv("PLM_MCP_ENABLED", raising=False)
+    assert Settings(_env_file=None).mcp_enabled is True
+    assert Settings(_env_file=".env.example").mcp_enabled is True
+
+    monkeypatch.setenv("PLM_MCP_ENABLED", "false")
+    assert Settings(_env_file=None).mcp_enabled is False
+
+
 def test_manager_discovers_and_invokes_stdio_server(tmp_path):
     async def run():
         manager = MCPManager(
@@ -47,6 +56,7 @@ def test_manager_discovers_and_invokes_stdio_server(tmp_path):
         try:
             status = await manager.connect("servicenow")
             assert status.status == "connected"
+            assert status.last_successful_connection is not None
             assert "get_incident" in status.tools
 
             payload = await manager.invoke(

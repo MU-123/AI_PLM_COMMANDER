@@ -35,6 +35,7 @@ class MCPServerHealth(BaseModel):
     tools: list[str]
     error: str = ""
     updated_at: datetime
+    last_successful_connection: datetime | None = None
 
 
 class MCPHealthResponse(BaseModel):

@@ -90,9 +90,13 @@ LLM. A future real reasoning provider can implement the
 ## MCP architecture
 
 The official Python MCP SDK (`mcp==2.3.0`) is used for three independent local
-stdio servers. The MCP manager discovers tools, validates JSON-schema
-arguments, invokes allowlisted tools, records history, applies bounded retries
-and timeout handling, and shuts down local subprocesses gracefully.
+stdio servers. `plm_commander/mcp/manager.py` is the central orchestration
+layer: it launches each server as a local subprocess, discovers tools, validates
+JSON-schema arguments, invokes allowlisted tools, records history, applies
+bounded retries and timeout handling, and shuts down subprocesses gracefully.
+The Commander agent uses this manager for incident fetch, knowledge retrieval,
+diagnostics and mock patch-back. The Streamlit MCP page and API health route
+use the same manager, so displayed status comes from real server connections.
 
 ### ServiceNow MCP server
 
@@ -228,7 +232,8 @@ Copy `.env.example` to `.env`. All settings use the `PLM_` prefix.
 | `PLM_REASONING_BACKEND` | `mock` | Deterministic offline evidence summarisation |
 | `PLM_AUTOMATION_ENABLED` | `true` | Enables mock remediation |
 | `PLM_AUTO_PATCH_SERVICENOW` | `true` | Writes AI analysis back to mock ServiceNow |
-| `PLM_MCP_ENABLED` | `false` | Opt-in to MCP-backed Commander orchestration |
+| `PLM_MCP_ENABLED` | `true` | Enable MCP-backed Commander orchestration |
+| `PLM_MCP_SERVER_COMMAND` | current Python executable | Optional MCP stdio subprocess command |
 | `PLM_MCP_APPROVAL_REQUIRED` | `true` | Pause before mock remediation |
 | `PLM_MCP_TIMEOUT_SECONDS` | `10` | MCP tool timeout |
 | `PLM_MCP_RETRY_ATTEMPTS` | `2` | Retry count after a failed MCP call |
@@ -240,7 +245,45 @@ Copy `.env.example` to `.env`. All settings use the `PLM_` prefix.
 
 When `PLM_MCP_ENABLED=false`, the existing direct pipeline remains the default.
 When enabled, the Commander fetches incidents, logs, knowledge and patch-back
-through local MCP servers.
+through local MCP servers. The development default is enabled; set the variable
+to `false` only when you explicitly want the direct pipeline.
+
+## MCP testing
+
+Run all MCP server, manager and orchestration tests:
+
+```bash
+python -m pytest -q tests/test_mcp_servers.py tests/test_mcp_manager.py tests/test_mcp_orchestrator.py
+```
+
+Test each server independently:
+
+```bash
+python -m pytest -q tests/test_mcp_servers.py::test_servicenow_mcp_tools_discover_and_update
+python -m pytest -q tests/test_mcp_servers.py::test_knowledge_mcp_searches_existing_index
+python -m pytest -q tests/test_mcp_servers.py::test_plm_operations_mcp_logs_status_and_approval_gate
+```
+
+The Integration & MCP page provides **Refresh Connections** for real server
+health/tool discovery and **Test MCP Connection** for an actual harmless tool
+call against each server. Statuses are `Connected`, `Disconnected`, `Disabled`
+or `Error`; the page does not claim a connection without a successful server
+handshake and tool discovery.
+
+## MCP troubleshooting
+
+- Confirm `PLM_MCP_ENABLED=true` in `.env`, then restart the API or Streamlit
+  process. Environment variables take precedence over `.env`.
+- Confirm `python -m pip install -r requirements.txt` completed and
+  `mcp==2.3.0` is installed.
+- If a server reports `Error`, inspect the terminal for its subprocess error.
+  The manager launches `plm_commander.mcp_servers.*` modules through stdio.
+- If knowledge search fails, use `PLM_EMBEDDING_BACKEND=fallback` for an
+  offline deterministic index. No paid API key is required.
+- If remediation is rejected, check `PLM_MCP_APPROVAL_REQUIRED` and the
+  explicit approval decision. The mock executor never runs shell commands.
+- Run `python -m pytest -q tests/test_mcp_manager.py` to isolate connection,
+  timeout, retry and argument-validation failures.
 
 ## Dashboard
 

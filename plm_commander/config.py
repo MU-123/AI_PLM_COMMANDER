@@ -70,7 +70,7 @@ class Settings(BaseSettings):
 
     # Local MCP server configuration
     mcp_server_command: str = sys.executable
-    mcp_enabled: bool = False
+    mcp_enabled: bool = True
     mcp_approval_required: bool = True
     mcp_timeout_seconds: float = 10.0
     mcp_retry_attempts: int = 2
