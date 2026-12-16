@@ -12,7 +12,11 @@ from plm_commander.config import settings
 from plm_commander.events import bus
 from plm_commander.models import AnalysisResult, Incident
 from plm_commander.servicenow.seed import seed
-from plm_commander.services.analytics import load_run_results, save_run_result
+from plm_commander.services.analytics import (
+    analysis_run_key,
+    load_run_results,
+    save_run_result,
+)
 from plm_commander.services.orchestrator import Orchestrator
 
 CSS_PATH = Path(__file__).parent / "theme" / "style.css"
@@ -70,7 +74,7 @@ def start_analysis(number: str) -> bool:
 
 def _analysis_worker(number: str) -> None:
     try:
-        orch = Orchestrator()
+        orch = Orchestrator(persist_history=False)
         time.sleep(0.5)  # simulated ServiceNow fetch latency
         result = orch.analyze(number)
         # prepend the explicit ServiceNow fetch step to the final timeline
@@ -87,17 +91,17 @@ def _analysis_worker(number: str) -> None:
 
 
 def completed_runs() -> list[AnalysisResult]:
-    """All finished AI runs this session, merged over persisted history.
+    """All persisted AI runs, merged with unique live results this session.
 
     Persisted run history keeps the analytics dashboard populated across app
-    restarts; live runs from the current process take precedence.
+    restarts; an identical live/persisted snapshot is returned only once.
     """
-    by_number = {r.incident.number: r for r in load_run_results()}
-    for number, run in _RUNS.items():
+    by_key = {analysis_run_key(result): result for result in load_run_results()}
+    for run in _RUNS.values():
         res = run.get("result")
         if run.get("status") == "done" and res is not None:
-            by_number[number] = res
-    return list(by_number.values())
+            by_key[analysis_run_key(res)] = res
+    return list(by_key.values())
 
 
 def get_run(number: str | None = None) -> dict | None:
@@ -144,7 +148,8 @@ def build_stages(timeline: list[dict]) -> list[dict]:
 def run_analysis(number: str):
     """Run the pipeline synchronously and cache the result in session state."""
     with st.spinner("Running SupportPilot agents..."):
-        st.session_state["result"] = get_orchestrator().analyze(number)
+        result = get_orchestrator().analyze(number)
+        st.session_state["result"] = result
         st.session_state["active"] = number
 
 

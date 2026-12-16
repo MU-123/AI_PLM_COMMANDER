@@ -503,6 +503,33 @@ class SyntheticDataStore:
                 {"duration_ms": duration_ms, "error": error},
             )
 
+    def mcp_executions(self) -> list[dict[str, Any]]:
+        """Return persisted MCP invocations in execution order."""
+        with self._connect() as db:
+            rows = db.execute(
+                """SELECT id, server, tool, success, arguments_json, result_json,
+                          error, duration_ms, created_at
+                   FROM mcp_executions ORDER BY id"""
+            ).fetchall()
+        return [
+            {
+                "id": row["id"],
+                "server": row["server"],
+                "tool": row["tool"],
+                "success": bool(row["success"]),
+                "arguments": json.loads(row["arguments_json"]),
+                "result": (
+                    json.loads(row["result_json"])
+                    if row["result_json"] is not None
+                    else None
+                ),
+                "error": row["error"],
+                "duration_ms": row["duration_ms"],
+                "timestamp": row["created_at"],
+            }
+            for row in rows
+        ]
+
     def execution_summary(self) -> dict[str, Any]:
         with self._connect() as db:
             summary = db.execute(

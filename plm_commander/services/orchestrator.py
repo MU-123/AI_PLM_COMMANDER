@@ -11,6 +11,7 @@ from plm_commander.config import settings
 from plm_commander.events import bus
 from plm_commander.models import AnalysisResult, Incident
 from plm_commander.servicenow.mock_service_now import MockServiceNow, get_service_now
+from plm_commander.services.analytics import save_run_result
 
 
 class Orchestrator:
@@ -25,9 +26,13 @@ class Orchestrator:
         self,
         service_now: MockServiceNow | None = None,
         mcp_enabled: bool | None = None,
+        persist_history: bool | None = None,
     ) -> None:
+        if persist_history is None:
+            persist_history = service_now is None
         if mcp_enabled is None:
             mcp_enabled = settings.mcp_enabled and service_now is None
+        self.persist_history = persist_history
         self.commander = Commander(
             service_now=service_now or get_service_now(),
             mcp_enabled=mcp_enabled,
@@ -40,6 +45,8 @@ class Orchestrator:
             raise KeyError(f"Incident {incident_number} not found")
         result = self.commander.run_incident(incident)
         self._analysis_history[incident_number] = result
+        if self.persist_history:
+            save_run_result(result)
         return result
 
     def timeline(self) -> list[dict]:
@@ -66,6 +73,8 @@ class Orchestrator:
             reason=reason,
         )
         self._analysis_history[incident_number] = result
+        if self.persist_history:
+            save_run_result(result)
         return result
 
     def agent_history(self, incident_number: str | None = None) -> list[dict]:
