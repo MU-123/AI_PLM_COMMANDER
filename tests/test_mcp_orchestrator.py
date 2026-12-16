@@ -19,9 +19,11 @@ from plm_commander.models import (
     IncidentState,
 )
 from plm_commander.servicenow.mock_service_now import MockServiceNow
+from plm_commander.services.synthetic_data import SyntheticDataStore
 
 
 def _manager(tmp_path: Path) -> MCPManager:
+    synthetic_db = tmp_path / "synthetic.sqlite3"
     parameters = {}
     for name, module in SERVER_MODULES.items():
         parameters[name] = StdioServerParameters(
@@ -33,6 +35,7 @@ def _manager(tmp_path: Path) -> MCPManager:
                 "PLM_INCIDENT_DIR": str(tmp_path),
                 "PLM_DATA_DIR": str(tmp_path),
                 "PLM_CHROMA_PATH": str(tmp_path / "chroma"),
+                "PLM_SYNTHETIC_DB_PATH": str(synthetic_db),
                 "PLM_EMBEDDING_BACKEND": "fallback",
                 "PLM_REASONING_BACKEND": "mock",
             },
@@ -41,6 +44,7 @@ def _manager(tmp_path: Path) -> MCPManager:
         server_parameters=parameters,
         timeout_seconds=15,
         retry_attempts=0,
+        history_store=SyntheticDataStore(synthetic_db),
     )
 
 
@@ -94,6 +98,10 @@ def test_mcp_commander_resolves_and_synchronizes(tmp_path, monkeypatch):
     assert synced.state == IncidentState.RESOLVED
     assert synced.ai_analysis is not None
     assert synced.ai_analysis["verification"]["is_resolved"] is True
+    store = SyntheticDataStore(tmp_path / "synthetic.sqlite3")
+    assert store.jira_issue_for_incident("INC0012345") is None
+    assert store.teams_messages("INC0012345")
+    assert store.execution_summary()["successful"] > 0
 
 
 def test_mcp_commander_escalates_failed_verification(tmp_path, monkeypatch):
@@ -128,6 +136,13 @@ def test_mcp_commander_escalates_failed_verification(tmp_path, monkeypatch):
     assert synced is not None
     assert synced.state == IncidentState.PENDING_ESCALATION
     assert synced.ai_analysis["escalation"]["recommended_team"] == "Network Team"
+    store = SyntheticDataStore(tmp_path / "synthetic.sqlite3")
+    issue = store.jira_issue_for_incident("INC0012348")
+    assert issue is not None
+    assert issue["incident_number"] == "INC0012348"
+    assert issue["assignee"] == "Alex Rivera"
+    messages = store.teams_messages("INC0012348")
+    assert any("Escalation for INC0012348" in row["message"] for row in messages)
 
 
 def test_mcp_commander_pauses_for_engineer_approval(tmp_path, monkeypatch):

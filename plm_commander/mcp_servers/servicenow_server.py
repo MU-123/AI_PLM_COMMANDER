@@ -30,6 +30,16 @@ def list_incidents() -> list[dict[str, Any]]:
 
 
 @mcp.tool()
+def create_incident(incident: dict[str, Any]) -> dict[str, Any]:
+    """Create one persistent synthetic ServiceNow incident."""
+    try:
+        model = Incident.model_validate(incident)
+    except ValueError as exc:
+        raise ToolError(f"Invalid incident payload: {exc}") from exc
+    return _service_now.create_incident(model).model_dump(mode="json")
+
+
+@mcp.tool()
 def update_incident(incident: dict[str, Any]) -> dict[str, Any]:
     """Update an incident using the shared Pydantic domain model."""
     try:
@@ -72,6 +82,29 @@ def update_incident_state(number: str, state: str) -> dict[str, Any]:
         return _service_now.set_state(number, state).model_dump(mode="json")
     except (KeyError, ValueError) as exc:
         raise ToolError(str(exc)) from exc
+
+
+@mcp.tool()
+def get_incident_history(number: str) -> list[dict[str, Any]]:
+    """Retrieve persisted state, assignment, approval, and work-note history."""
+    incident = _service_now.get_incident(number)
+    if incident is None:
+        raise ToolError(f"Incident {number} not found")
+    history = list(incident.extended.get("history", []))
+    for note in incident.work_notes:
+        if not any(
+            item.get("action") == "work_note"
+            and item.get("details") == note.get("text", "")
+            for item in history
+        ):
+            history.append(
+                {
+                    "action": "work_note",
+                    "details": note.get("text", ""),
+                    "timestamp": note.get("ts", ""),
+                }
+            )
+    return sorted(history, key=lambda item: item.get("timestamp", ""))
 
 
 @mcp.tool()

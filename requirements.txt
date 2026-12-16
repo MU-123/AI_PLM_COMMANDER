@@ -1,6 +1,6 @@
 fastapi>=0.111
 uvicorn[standard]>=0.30
-streamlit>=1.39
+streamlit>=1.49
 pydantic>=2.12
 pydantic-settings>=2.4
 python-dotenv>=1.0

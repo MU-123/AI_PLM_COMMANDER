@@ -1,0 +1,24 @@
+{
+  "number": "INC0012356",
+  "title": "High CPU Utilization on PLM Worker Pool",
+  "priority": "P2",
+  "state": "New",
+  "category": "Application",
+  "subcategory": "PLM Worker Pool",
+  "short_description": "PLM background workers are running at sustained high CPU.",
+  "description": "Monitoring reports CPU utilization at 96% after a synthetic batch workload began. User transactions remain available but are delayed.",
+  "impact": "Medium",
+  "urgency": "High",
+  "assignment_group": "PLM Support L1",
+  "caller": "Ada.Lovelace",
+  "created_at": "2026-08-05T11:00:00Z",
+  "log_file": "INC0012356.log",
+  "expected_root_cause": "CPU saturation caused by a runaway synthetic batch workload in the PLM worker pool",
+  "expected_resolutions": [
+    "Stop the runaway PLM batch workload",
+    "Review PLM worker capacity and job schedule"
+  ],
+  "expected_outcome": "Resolved",
+  "escalation_team": "",
+  "escalation_reason": ""
+}

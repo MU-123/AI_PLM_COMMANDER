@@ -61,6 +61,8 @@ def test_all_incidents_have_own_log_and_expected_outcome(seeded_service_now):
         "INC0012350": "DB_CONNECTION_TIMEOUT",
         "INC0012351": "SYNC_FAILED",
         "INC0012352": "BOM_IMPORT_FAILED",
+        "INC0012356": "HIGH_CPU_UTILIZATION",
+        "INC0012357": "PLM_SERVICE_UNAVAILABLE",
     }
     for number, expected_error in expected_pairs.items():
         inc = seeded_service_now.get_incident(number)
@@ -69,6 +71,47 @@ def test_all_incidents_have_own_log_and_expected_outcome(seeded_service_now):
         assert log_path.exists(), f"missing log {inc.log_file}"
         expected = inc.expected_root_cause
         assert expected and inc.expected_resolutions
+
+
+def test_required_synthetic_scenarios_have_distinct_evidence(seeded_service_now):
+    from plm_commander.config import settings
+    from plm_commander.signatures import infer_error_signature
+
+    scenarios = {
+        "INC0012345": "ENOVIA_CONNECTION_TIMEOUT",
+        "INC0012356": "HIGH_CPU_UTILIZATION",
+        "INC0012350": "DB_CONNECTION_TIMEOUT",
+        "INC0012357": "PLM_SERVICE_UNAVAILABLE",
+        "INC0012346": "SESSION_AUTH",
+    }
+    for number, expected_signature in scenarios.items():
+        incident = seeded_service_now.get_incident(number)
+        assert incident is not None
+        log_path = settings.project_dir / "data" / "logs" / incident.log_file
+        assert log_path.exists()
+        assert infer_error_signature(log_path.read_text(encoding="utf-8")) == (
+            expected_signature
+        )
+        knowledge_path = (
+            settings.knowledge_dir / "incidents" / number / "runbook.md"
+        )
+        assert knowledge_path.exists()
+        assert incident.expected_root_cause
+        assert incident.expected_resolutions
+        assert incident.expected_outcome in {"Resolved", "Escalated"}
+
+
+def test_cpu_and_service_outage_scenarios_follow_distinct_outcomes(
+    seeded_service_now, vector_store
+):
+    cpu = _analyze(seeded_service_now, vector_store, "INC0012356")
+    outage = _analyze(seeded_service_now, vector_store, "INC0012357")
+
+    assert cpu.verification.is_resolved is True
+    assert "CPU saturation" in cpu.root_cause.cause
+    assert outage.verification.is_resolved is False
+    assert "application service" in outage.root_cause.cause
+    assert outage.escalation.recommended_team == "PLM Operations"
 
 
 def test_incident_subset_is_complete_and_unique(seeded_service_now):

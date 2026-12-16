@@ -26,7 +26,7 @@ from plm_commander.agents.state import AgentStateMachine
 from plm_commander.agents.verification import VerificationRunner
 from plm_commander.config import settings
 from plm_commander.events import bus
-from plm_commander.integrations.mocks import MockEmail, MockJira, MockTeams
+from plm_commander.integrations.mocks import MockEmail
 from plm_commander.mcp.manager import MCPConnectionError, MCPManager
 from plm_commander.models import (
     AgentExecutionState,
@@ -617,6 +617,12 @@ class Commander(Agent):
                 "analyze_application_logs",
                 {"incident_number": incident_number},
             )
+            monitoring_payload = await manager.invoke(
+                "plm_operations",
+                "get_monitoring_diagnostics",
+                {"incident_number": incident_number},
+            )
+            incident.extended["monitoring_diagnostics"] = monitoring_payload
             ctx = AnalysisResult(
                 incident=incident,
                 log_analysis=LogAnalysisResult.model_validate(log_payload),
@@ -640,6 +646,9 @@ class Commander(Agent):
                 incident.lifecycle_status = ctx.remediation.status
             elif ctx.approval:
                 incident.lifecycle_status = ctx.approval.status.value
+            if ctx.escalation:
+                incident.escalation_team = ctx.escalation.recommended_team
+                incident.escalation_reason = ctx.escalation.reason
             incident.ai_analysis = analysis_payload
             final_state = (
                 IncidentState.RESOLVED
@@ -674,28 +683,59 @@ class Commander(Agent):
             )
             incident = Incident.model_validate(updated)
             ctx.incident = incident
-
-            top = ctx.resolution.recommendations[0] if ctx.resolution.recommendations else None
             await manager.invoke(
                 "plm_operations",
-                "create_mock_jira_ticket",
+                "get_monitoring_diagnostics",
+                {"incident_number": incident.number},
+            )
+
+            if final_state == IncidentState.PENDING_ESCALATION:
+                issue = await manager.invoke(
+                    "plm_operations",
+                    "create_synthetic_jira_issue",
+                    {
+                        "incident_number": incident.number,
+                        "summary": f"Investigate {incident.title}",
+                        "description": (
+                            ctx.escalation.reason
+                            if ctx.escalation
+                            else ctx.root_cause.cause
+                        ),
+                        "priority": incident.priority.value,
+                    },
+                )
+                await manager.invoke(
+                    "plm_operations",
+                    "assign_synthetic_jira_issue",
+                    {
+                        "issue_key": issue["issue_key"],
+                        "engineer": "Alex Rivera",
+                    },
+                )
+                await manager.invoke(
+                    "plm_operations",
+                    "add_synthetic_jira_comment",
+                    {
+                        "issue_key": issue["issue_key"],
+                        "comment": (
+                            f"Linked to {incident.number}. "
+                            f"Root cause: {ctx.root_cause.cause}"
+                        ),
+                    },
+                )
+            await manager.invoke(
+                "plm_operations",
+                "send_synthetic_incident_notification",
                 {
                     "incident_number": incident.number,
-                    "summary": f"Apply AI remediation for {incident.number}",
                 },
             )
-            await manager.invoke(
-                "plm_operations",
-                "send_mock_teams_notification",
-                {
-                    "channel": "PLM Support",
-                    "message": (
-                        f"AI analysis ready for {incident.number}: "
-                        f"{ctx.root_cause.cause if ctx.root_cause else 'see report'}. "
-                        f"Recommended: {top.action if top else 'n/a'}"
-                    ),
-                },
-            )
+            if final_state == IncidentState.PENDING_ESCALATION:
+                await manager.invoke(
+                    "plm_operations",
+                    "generate_synthetic_escalation_notification",
+                    {"incident_number": incident.number},
+                )
             MockEmail().send(
                 "plm-support@example.com",
                 f"[PLM Commander] RCA ready for {incident.number}",
@@ -768,22 +808,51 @@ class Commander(Agent):
             "PLM Commander AI copilot completed analysis."
             f" Suggested first action: {top.action if top else 'n/a'}.{optional_note}",
         )
-
-        # Notify stakeholders (mock integrations).
-        MockJira().create_incident_task(number, f"Apply AI remediation for {number}")
-        MockTeams().post_to_channel(
-            "PLM Support",
-            f"AI analysis ready for {number}: "
-            f"{ctx.root_cause.cause if ctx.root_cause else 'see report'}. "
-            f"Recommended: {top.action if top else 'n/a'}",
+        if ctx.escalation:
+            current = sn.get_incident(number)
+            if current is not None:
+                current.escalation_team = ctx.escalation.recommended_team
+                current.escalation_reason = ctx.escalation.reason
+                sn.update_incident(current)
+        final_state = (
+            IncidentState.RESOLVED
+            if ctx.verification and ctx.verification.is_resolved
+            else IncidentState.PENDING_ESCALATION
         )
+        sn.set_state(number, final_state)
+
+        # Notify stakeholders through the shared persistent synthetic store.
+        from plm_commander.services.synthetic_data import SyntheticDataStore
+
+        integrations = SyntheticDataStore()
+        stored_incident = sn.get_incident(number)
+        if stored_incident is not None:
+            payload = stored_incident.model_dump(mode="json")
+            integrations.sync_incident(payload)
+            integrations.monitoring_diagnostics(payload)
+            if ctx.verification and not ctx.verification.is_resolved:
+                integrations.create_jira_issue(
+                    payload,
+                    f"Investigate {stored_incident.title}",
+                    ctx.escalation.reason if ctx.escalation else "",
+                    stored_incident.priority.value,
+                )
+            integrations.add_teams_message(
+                payload,
+                "SupportPilot",
+                f"Incident {number} is {final_state.value}. "
+                f"Finding: {ctx.root_cause.cause if ctx.root_cause else stored_incident.title}. "
+                f"Recommended action: {top.action if top else 'diagnostics are in progress'}.",
+            )
+            if ctx.verification and not ctx.verification.is_resolved:
+                integrations.add_teams_message(
+                    payload,
+                    "SupportPilot Escalation",
+                    f"Escalation for {number}: "
+                    f"{stored_incident.escalation_reason or 'Further investigation required'}.",
+                )
         MockEmail().send(
             "plm-support@example.com",
             f"[PLM Commander] RCA ready for {number}",
             ctx.report.to_markdown() if ctx.report else "",
         )
-
-        final_state = (
-            IncidentState.RESOLVED if ctx.verification.is_resolved else IncidentState.PENDING_ESCALATION
-        )
-        sn.set_state(number, final_state)

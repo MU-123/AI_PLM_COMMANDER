@@ -1,0 +1,3 @@
+2026-08-05 11:30:02 INFO plm-app svc=PLMApplication msg="health probe started"
+2026-08-05 11:30:10 ERROR plm-app svc=PLMApplication msg="PLM application service unavailable"
+2026-08-05 11:30:20 ERROR plm-app svc=PLMApplication msg="Application service health check failed"

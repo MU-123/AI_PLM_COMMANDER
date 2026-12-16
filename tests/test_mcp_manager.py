@@ -18,6 +18,7 @@ from plm_commander.mcp.manager import (
 )
 from plm_commander.mcp.stdio import SERVER_MODULES
 from plm_commander.models import MCPServerStatus, MCPToolDefinition
+from plm_commander.services.synthetic_data import SyntheticDataStore
 
 
 def test_mcp_status_optional_timestamp_is_none_by_default():
@@ -49,6 +50,7 @@ def test_mcp_development_default_and_env_file(monkeypatch):
 
 def test_manager_discovers_and_invokes_stdio_server(tmp_path):
     async def run():
+        history_store = SyntheticDataStore(tmp_path / "synthetic.sqlite3")
         manager = MCPManager(
             server_parameters={
                 "servicenow": _server_parameters(
@@ -58,6 +60,7 @@ def test_manager_discovers_and_invokes_stdio_server(tmp_path):
             },
             timeout_seconds=15,
             retry_attempts=0,
+            history_store=history_store,
         )
         try:
             status = await manager.connect("servicenow")
@@ -78,6 +81,7 @@ def test_manager_discovers_and_invokes_stdio_server(tmp_path):
             )
             assert payload["number"] == "MCP100"
             assert manager.history[-1].success is True
+            assert history_store.execution_summary()["successful"] == 1
 
             got = await manager.invoke(
                 "servicenow",
@@ -85,6 +89,7 @@ def test_manager_discovers_and_invokes_stdio_server(tmp_path):
                 {"number": "MCP100"},
             )
             assert got["title"] == "MCP test"
+            assert history_store.execution_summary()["successful"] == 2
         finally:
             await manager.close()
 

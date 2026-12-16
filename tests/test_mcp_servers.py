@@ -33,6 +33,8 @@ def test_servicenow_mcp_tools_discover_and_update(monkeypatch, tmp_path):
                 "assign_incident",
                 "update_incident_state",
                 "submit_approval",
+                "create_incident",
+                "get_incident_history",
             }
             payload = Incident(
                 number="INC-MCP",
@@ -72,6 +74,44 @@ def test_servicenow_mcp_tools_discover_and_update(monkeypatch, tmp_path):
                 },
             )
             assert approval.structured_content["approval"]["status"] == "approved"
+            history = await client.call_tool(
+                "get_incident_history", {"number": "INC-MCP"}
+            )
+            actions = {
+                item["action"]
+                for item in history.structured_content["result"]
+            }
+            assert {"updated", "assigned", "state_changed", "approval"} <= actions
+
+            created = await client.call_tool(
+                "create_incident",
+                {
+                    "incident": Incident(
+                        number="INC-MCP-NEW",
+                        title="Created through MCP",
+                        priority=Severity.P4,
+                    ).model_dump(mode="json")
+                },
+            )
+            assert created.is_error is False
+            duplicate = await client.call_tool(
+                "create_incident",
+                {
+                    "incident": Incident(
+                        number="INC-MCP-NEW",
+                        title="Should not replace the first incident",
+                        priority=Severity.P1,
+                    ).model_dump(mode="json")
+                },
+            )
+            assert duplicate.structured_content["title"] == "Created through MCP"
+            created_history = await client.call_tool(
+                "get_incident_history", {"number": "INC-MCP-NEW"}
+            )
+            assert (
+                created_history.structured_content["result"][0]["action"]
+                == "created"
+            )
 
     asyncio.run(run())
 
@@ -132,6 +172,18 @@ def test_plm_operations_mcp_logs_status_and_approval_gate(
                 "create_mock_jira_ticket",
                 "send_mock_teams_notification",
                 "execute_mock_remediation",
+                "create_synthetic_jira_issue",
+                "get_synthetic_jira_issue",
+                "update_synthetic_jira_issue",
+                "add_synthetic_jira_comment",
+                "assign_synthetic_jira_issue",
+                "get_synthetic_jira_history",
+                "create_synthetic_teams_channel",
+                "send_synthetic_incident_notification",
+                "generate_synthetic_escalation_notification",
+                "simulate_synthetic_engineer_response",
+                "get_synthetic_teams_messages",
+                "get_monitoring_diagnostics",
             }
             logs = await client.call_tool(
                 "analyze_application_logs",
@@ -146,7 +198,8 @@ def test_plm_operations_mcp_logs_status_and_approval_gate(
                 "get_plm_system_status",
                 {"incident_number": "INC0012345"},
             )
-            assert status.structured_content["health_check"] == "PASS"
+            assert status.structured_content["health_check"] == "FAIL"
+            assert status.structured_content["critical_metrics"]
 
             rejected = await client.call_tool(
                 "execute_mock_remediation",

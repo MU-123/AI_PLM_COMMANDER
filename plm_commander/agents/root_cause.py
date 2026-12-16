@@ -62,6 +62,14 @@ _PROFILES: dict[str, tuple[str, float]] = {
         "{service}.",
         0.82,
     ),
+    "HIGH_CPU_UTILIZATION": (
+        "CPU saturation on {service} caused by a runaway synthetic batch workload.",
+        0.86,
+    ),
+    "PLM_SERVICE_UNAVAILABLE": (
+        "The PLM application service managed by {service} is unavailable after a failed health check.",
+        0.86,
+    ),
 }
 
 
@@ -115,6 +123,13 @@ class RootCauseAgent(Agent):
                 evidence.append(f"Secondary error: {ev.error_type} (count={ev.count})")
         if not ctx.log_analysis.evidence:
             evidence.append(f"No fault signature matched in the log for {inc.number}")
+        monitoring = inc.extended.get("monitoring_diagnostics", {})
+        for metric in monitoring.get("metrics", []):
+            if metric.get("status") in {"critical", "warning"}:
+                evidence.append(
+                    f"Monitoring: {metric.get('metric')}={metric.get('value')} "
+                    f"{metric.get('unit')} ({metric.get('status')})"
+                )
 
         if ctx.knowledge.hits:
             for hit in ctx.knowledge.hits[:3]:
@@ -173,6 +188,10 @@ class RootCauseAgent(Agent):
             return "SYNC_FAILED"
         if "bom" in text.split():
             return "BOM_IMPORT_FAILED"
+        if "cpu" in text or "utilization" in text:
+            return "HIGH_CPU_UTILIZATION"
+        if "service unavailable" in text or "application down" in text:
+            return "PLM_SERVICE_UNAVAILABLE"
         return ""
 
     @staticmethod
@@ -189,6 +208,8 @@ class RootCauseAgent(Agent):
             "DB_CONNECTION_TIMEOUT": ("pool", "database", "connection"),
             "SYNC_FAILED": ("sync", "endpoint", "firewall"),
             "BOM_IMPORT_FAILED": ("bom", "import", "material"),
+            "HIGH_CPU_UTILIZATION": ("cpu", "utilization", "workload"),
+            "PLM_SERVICE_UNAVAILABLE": ("service", "unavailable", "health check"),
         }
         kw = keywords.get(etype, ())
         for hit in ctx.knowledge.hits[:5]:

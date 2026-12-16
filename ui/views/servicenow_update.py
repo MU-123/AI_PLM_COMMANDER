@@ -274,7 +274,7 @@ def render() -> None:
     st.markdown("<div style='height:0.8rem'></div>", unsafe_allow_html=True)
     b1, b2, b3, b4 = st.columns(4)
     with b1:
-        if st.button("← Back to Verification", use_container_width=True):
+        if st.button("← Back to Verification", width="stretch"):
             set_page("Incident Verification")
     with b2:
         if res.report:
@@ -284,12 +284,12 @@ def render() -> None:
                 file_name=f"{res.report.incident_number}_rca.md",
                 mime="text/markdown",
                 type="primary",
-                use_container_width=True,
+                width="stretch",
             )
     with b3:
-        if st.button("View Incident", use_container_width=True):
+        if st.button("View Incident", width="stretch"):
             st.session_state["selected_incident"] = inc.number
             set_page("Incident Details")
     with b4:
-        if st.button("Return to Dashboard", use_container_width=True):
+        if st.button("Return to Dashboard", width="stretch"):
             set_page("Dashboards / Home")

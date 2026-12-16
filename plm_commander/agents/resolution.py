@@ -97,6 +97,22 @@ _ACTIONS: dict[str, list[dict]] = {
         {"action": "Re-run the import after data correction", "base": 0.80, "automated": False,
          "command": "enovia-ctl bom import --file <file>", "detail": "Executes the corrected import.", "kw": ["import", "bom"]},
     ],
+    "HIGH_CPU_UTILIZATION": [
+        {"action": "Stop the runaway PLM batch workload", "base": 0.90, "automated": True,
+         "command": "plm-ctl jobs stop --runaway",
+         "detail": "Stops the deterministic CPU-intensive synthetic job.", "kw": ["cpu", "batch", "workload"]},
+        {"action": "Review PLM worker capacity and job schedule", "base": 0.82, "automated": False,
+         "command": "plm-ctl workers inspect",
+         "detail": "Checks worker capacity and schedule contention.", "kw": ["worker", "capacity"]},
+    ],
+    "PLM_SERVICE_UNAVAILABLE": [
+        {"action": "Collect service diagnostics and escalate to PLM Operations", "base": 0.90, "automated": False,
+         "command": "plm-ctl service diagnostics",
+         "detail": "Collects diagnostics for the shared service outage.", "kw": ["service", "diagnostics"]},
+        {"action": "Verify the upstream application dependency", "base": 0.82, "automated": False,
+         "command": "plm-ctl dependency health",
+         "detail": "Checks dependent services before any restart.", "kw": ["dependency", "health"]},
+    ],
 }
 
 

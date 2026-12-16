@@ -26,8 +26,9 @@ def test_streamlit_app_renders_mcp_page_without_exception():
     app.radio[1].set_value("Integrations & MCP").run(timeout=30)
 
     assert not app.exception
-    assert "Refresh Connections" in [button.label for button in app.button]
-    assert "Test MCP Connection" in [button.label for button in app.button]
+    assert "Refresh Status" in [button.label for button in app.button]
+    assert "Test Connections" in [button.label for button in app.button]
+    assert "Reset Synthetic Demo Data" in [button.label for button in app.button]
 
 
 def test_mcp_status_rows_handle_missing_optional_timestamp():

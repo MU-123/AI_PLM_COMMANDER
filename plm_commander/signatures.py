@@ -45,6 +45,14 @@ SIGNATURES: list[tuple[re.Pattern, str]] = [
         re.compile(r"BOM import failed|invalid material reference|import error", re.IGNORECASE),
         "BOM_IMPORT_FAILED",
     ),
+    (
+        re.compile(r"CPU utilization (?:is )?(?:above|exceeded|at) 9\d%|high CPU utilization", re.IGNORECASE),
+        "HIGH_CPU_UTILIZATION",
+    ),
+    (
+        re.compile(r"PLM application service unavailable|application service health check failed", re.IGNORECASE),
+        "PLM_SERVICE_UNAVAILABLE",
+    ),
 ]
 KNOWN_SIGNATURES = frozenset(signature for _, signature in SIGNATURES)
 

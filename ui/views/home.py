@@ -131,7 +131,7 @@ def _recent_executions(results: list) -> None:
             ),
             "Outcome": outcome,
         })
-    st.dataframe(rows, use_container_width=True, hide_index=True)
+    st.dataframe(rows, width="stretch", hide_index=True)
 
 
 def _notify_latest() -> None:

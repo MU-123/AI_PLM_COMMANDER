@@ -20,6 +20,7 @@ from plm_commander.models import (
     MCPToolDefinition,
     MCPToolInvocation,
 )
+from plm_commander.services.synthetic_data import SyntheticDataStore
 
 DEFAULT_ALLOWED_TOOLS = {
     "servicenow": {
@@ -30,6 +31,8 @@ DEFAULT_ALLOWED_TOOLS = {
         "assign_incident",
         "update_incident_state",
         "submit_approval",
+        "create_incident",
+        "get_incident_history",
     },
     "knowledge": {
         "search_knowledge",
@@ -45,6 +48,18 @@ DEFAULT_ALLOWED_TOOLS = {
         "create_mock_jira_ticket",
         "send_mock_teams_notification",
         "execute_mock_remediation",
+        "create_synthetic_jira_issue",
+        "get_synthetic_jira_issue",
+        "update_synthetic_jira_issue",
+        "add_synthetic_jira_comment",
+        "assign_synthetic_jira_issue",
+        "get_synthetic_jira_history",
+        "create_synthetic_teams_channel",
+        "send_synthetic_incident_notification",
+        "generate_synthetic_escalation_notification",
+        "simulate_synthetic_engineer_response",
+        "get_synthetic_teams_messages",
+        "get_monitoring_diagnostics",
     },
 }
 
@@ -65,16 +80,21 @@ class MCPToolError(MCPManagerError):
     """Raised when an allowlisted MCP tool invocation fails."""
 
 
+class MCPHistoryError(MCPManagerError):
+    """Raised when a completed tool call cannot be durably recorded."""
+
+
 class MCPManager:
     """Connects to, discovers and invokes allowlisted local MCP tools."""
 
     def __init__(
         self,
-        server_parameters: dict[str, StdioServerParameters] | None = None,
+        server_parameters: dict[str, StdioServerParameters | str] | None = None,
         allowed_tools: dict[str, set[str]] | None = None,
         timeout_seconds: float | None = None,
         retry_attempts: int | None = None,
         retry_delay_seconds: float | None = None,
+        history_store: SyntheticDataStore | None = None,
     ) -> None:
         self._parameters = (
             server_parameters
@@ -104,6 +124,7 @@ class MCPManager:
             name: MCPServerStatus(name=name) for name in self._parameters
         }
         self._history: deque[MCPToolInvocation] = deque(maxlen=500)
+        self._history_store = history_store or SyntheticDataStore()
 
     @property
     def statuses(self) -> list[MCPServerStatus]:
@@ -211,6 +232,24 @@ class MCPManager:
                 f"Invalid arguments for {server_name}/{tool_name}: {exc.message}"
             ) from exc
 
+    def _record(self, invocation: MCPToolInvocation) -> None:
+        self._history.append(invocation)
+        try:
+            self._history_store.record_mcp_execution(
+                server=invocation.server,
+                tool=invocation.tool,
+                success=invocation.success,
+                arguments=invocation.arguments,
+                result=invocation.result,
+                error=invocation.error,
+                duration_ms=invocation.duration_ms,
+            )
+        except Exception as exc:
+            raise MCPHistoryError(
+                f"Could not persist {invocation.server}/{invocation.tool} "
+                f"execution history: {exc}"
+            ) from exc
+
     async def invoke(
         self,
         server_name: str,
@@ -250,7 +289,7 @@ class MCPManager:
                 if isinstance(payload, dict) and set(payload) == {"result"}:
                     payload = payload["result"]
                 duration_ms = round((time.perf_counter() - started) * 1000, 2)
-                self._history.append(
+                self._record(
                     MCPToolInvocation(
                         server=server_name,
                         tool=tool_name,
@@ -261,6 +300,8 @@ class MCPManager:
                     )
                 )
                 return payload
+            except MCPHistoryError:
+                raise
             except MCPToolError as exc:
                 last_error = exc
                 break
@@ -277,7 +318,7 @@ class MCPManager:
                 await asyncio.sleep(self.retry_delay_seconds)
 
         duration_ms = round((time.perf_counter() - started) * 1000, 2)
-        self._history.append(
+        self._record(
             MCPToolInvocation(
                 server=server_name,
                 tool=tool_name,

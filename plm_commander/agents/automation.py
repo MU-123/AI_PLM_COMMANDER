@@ -23,6 +23,8 @@ _HEALTH_CHECK: dict[str, dict] = {
     "DB_CONNECTION_TIMEOUT": {"cmd": "enovia-ctl db check", "detail": "Verify database connectivity."},
     "SYNC_FAILED": {"cmd": "enovia-ctl sync status", "detail": "Verify sync endpoints and last run."},
     "BOM_IMPORT_FAILED": {"cmd": "enovia-ctl bom validate", "detail": "Validate BOM import data."},
+    "HIGH_CPU_UTILIZATION": {"cmd": "plm-ctl workers health", "detail": "Verify worker utilization after stopping the synthetic workload."},
+    "PLM_SERVICE_UNAVAILABLE": {"cmd": "plm-ctl service health", "detail": "Verify the synthetic PLM application service."},
 }
 
 

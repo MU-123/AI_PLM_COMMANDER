@@ -27,6 +27,8 @@ _PROBE = {
     "DB_CONNECTION_TIMEOUT": ("ENOVIA Application Service", "enovia-ctl db check"),
     "SYNC_FAILED": ("Sync Service", "enovia-ctl sync status"),
     "BOM_IMPORT_FAILED": ("BOM Import Service", "enovia-ctl bom validate"),
+    "HIGH_CPU_UTILIZATION": ("PLM Worker Pool", "plm-ctl workers health"),
+    "PLM_SERVICE_UNAVAILABLE": ("PLM Application Service", "plm-ctl service health"),
 }
 
 

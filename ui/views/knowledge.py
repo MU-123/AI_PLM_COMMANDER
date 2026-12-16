@@ -99,7 +99,7 @@ def render() -> None:
             }
             for attempt in knowledge.attempts
         ]
-        st.dataframe(attempt_rows, use_container_width=True, hide_index=True)
+        st.dataframe(attempt_rows, width="stretch", hide_index=True)
     else:
         st.caption("No retrieval attempt history recorded.")
 

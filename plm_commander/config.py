@@ -34,6 +34,9 @@ class Settings(BaseSettings):
     log_path: Path = BASE_DIR / "data" / "logs" / "application.log"
     knowledge_dir: Path = BASE_DIR / "data" / "knowledge"
     chroma_path: Path = BASE_DIR / ".chromadb"
+    synthetic_db_path: Path = (
+        BASE_DIR / "data" / "integrations" / "synthetic.sqlite3"
+    )
 
     # --- behaviour flags ----------------------------------------------
     # When True the Automation agent performs *simulated* remediation
@@ -54,7 +57,7 @@ class Settings(BaseSettings):
     knowledge_similarity_threshold: float = 0.35
     # Bump when the knowledge-base layout/content changes so persistent
     # ChromaDB indexes are transparently rebuilt on next start.
-    knowledge_index_version: int = 3
+    knowledge_index_version: int = 4
 
     # Reasoning backend. "mock" is deterministic and fully offline.
     reasoning_backend: str = "mock"
@@ -76,6 +79,9 @@ class Settings(BaseSettings):
     mcp_timeout_seconds: float = 10.0
     mcp_retry_attempts: int = 2
     mcp_retry_delay_seconds: float = 0.2
+    mcp_servicenow_url: str = ""
+    mcp_knowledge_url: str = ""
+    mcp_plm_operations_url: str = ""
 
 
 settings = Settings()

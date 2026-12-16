@@ -112,7 +112,7 @@ def render() -> None:
             }
             for record in result.execution_history
         ]
-        st.dataframe(rows, use_container_width=True, hide_index=True)
+        st.dataframe(rows, width="stretch", hide_index=True)
     st.toast(f"✅ AI analysis complete for incident {number}.")
     st.success("AI analysis complete. All pipeline steps finished.")
 

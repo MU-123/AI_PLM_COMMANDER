@@ -21,6 +21,7 @@ from plm_commander.models import (
     IncidentState,
     RemediationExecution,
 )
+from plm_commander.services.synthetic_data import SyntheticDataStore
 
 
 class MockServiceNow:
@@ -33,6 +34,25 @@ class MockServiceNow:
         self._incidents: dict[str, Incident] = {}
         self.dirty = False
         self._store_signature: tuple[int, int] | None = None
+        self._synthetic = (
+            SyntheticDataStore()
+            if data_dir is None
+            else None
+        )
+
+    def _record_history(self, incident: Incident, action: str, details: str = "") -> None:
+        history = incident.extended.setdefault("history", [])
+        history.append(
+            {
+                "action": action,
+                "details": details,
+                "timestamp": datetime.now(timezone.utc).isoformat(),
+            }
+        )
+
+    def _sync_synthetic(self, incident: Incident) -> None:
+        if self._synthetic is not None:
+            self._synthetic.sync_incident(incident.model_dump(mode="json"))
 
     # -- persistence helpers -------------------------------------------
     def _load(self) -> None:
@@ -85,8 +105,13 @@ class MockServiceNow:
     def create_incident(self, incident: Incident) -> Incident:
         with self._lock:
             self._load()
+            existing = self._incidents.get(incident.number)
+            if existing is not None:
+                return existing.model_copy(deep=True)
+            self._record_history(incident, "created", incident.state.value)
             self._incidents[incident.number] = incident
             self._save()
+            self._sync_synthetic(incident)
             logger.info("Mock SN created incident {}", incident.number)
             return incident
 
@@ -94,8 +119,10 @@ class MockServiceNow:
         with self._lock:
             self._load()
             incident.updated_at = datetime.now(timezone.utc)
+            self._record_history(incident, "updated", incident.state.value)
             self._incidents[incident.number] = incident
             self._save()
+            self._sync_synthetic(incident)
             return incident
 
     def delete_incident(self, number: str) -> bool:
@@ -104,6 +131,8 @@ class MockServiceNow:
             if number in self._incidents:
                 del self._incidents[number]
                 self._save()
+                if self._synthetic is not None:
+                    self._synthetic.delete_incident(number)
                 return True
             return False
 
@@ -128,8 +157,10 @@ class MockServiceNow:
                     "text": text,
                 }
             )
+            self._record_history(incident, "work_note", text)
             incident.updated_at = datetime.now(timezone.utc)
             self._save()
+            self._sync_synthetic(incident)
             return incident
 
     def assign_incident(
@@ -144,8 +175,12 @@ class MockServiceNow:
                 raise KeyError(f"Incident {number} not found")
             incident.assignment_group = assignment_group
             incident.assigned_to = assigned_to
+            self._record_history(
+                incident, "assigned", f"{assignment_group}: {assigned_to}"
+            )
             incident.updated_at = datetime.now(timezone.utc)
             self._save()
+            self._sync_synthetic(incident)
             return incident
 
     def set_approval_decision(
@@ -159,8 +194,10 @@ class MockServiceNow:
                 raise KeyError(f"Incident {number} not found")
             incident.approval = decision
             incident.lifecycle_status = decision.status.value
+            self._record_history(incident, "approval", decision.status.value)
             incident.updated_at = datetime.now(timezone.utc)
             self._save()
+            self._sync_synthetic(incident)
             return incident
 
     def set_remediation_result(
@@ -174,8 +211,10 @@ class MockServiceNow:
                 raise KeyError(f"Incident {number} not found")
             incident.remediation = result
             incident.lifecycle_status = result.status
+            self._record_history(incident, "remediation", result.status)
             incident.updated_at = datetime.now(timezone.utc)
             self._save()
+            self._sync_synthetic(incident)
             return incident
 
     def set_ai_analysis(self, number: str, analysis: dict) -> Incident:
@@ -186,6 +225,7 @@ class MockServiceNow:
             incident.ai_analysis = analysis
             incident.updated_at = datetime.now(timezone.utc)
             self._save()
+            self._sync_synthetic(incident)
             return incident
 
     def set_state(self, number: str, state: str | IncidentState) -> Incident:
@@ -194,10 +234,12 @@ class MockServiceNow:
             if not incident:
                 raise KeyError(f"Incident {number} not found")
             incident.state = IncidentState(state)
+            self._record_history(incident, "state_changed", incident.state.value)
             incident.updated_at = datetime.now(timezone.utc)
             if incident.state == IncidentState.RESOLVED and not incident.resolved_at:
                 incident.resolved_at = incident.updated_at
             self._save()
+            self._sync_synthetic(incident)
             return incident
 
 

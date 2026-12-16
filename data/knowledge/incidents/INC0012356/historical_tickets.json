@@ -1,0 +1,12 @@
+[
+  {
+    "number": "INC4-2356-01",
+    "title": "PLM worker CPU saturation during batch import",
+    "state": "Resolved",
+    "description": "A synthetic batch run held worker CPU above 90%.",
+    "root_cause": "Runaway batch workload exhausted worker capacity.",
+    "resolved_solution": "Stopped the workload and verified worker health.",
+    "resolution_minutes": 16,
+    "resolved_by": "Mira Chen"
+  }
+]

@@ -1,0 +1,3 @@
+2026-08-05 11:00:02 INFO plm-worker svc=PLMWorker msg="batch job started"
+2026-08-05 11:01:14 ERROR plm-worker svc=PLMWorker msg="High CPU utilization at 96% on worker pool"
+2026-08-05 11:02:14 ERROR plm-worker svc=PLMWorker msg="CPU utilization exceeded 96% during batch execution"

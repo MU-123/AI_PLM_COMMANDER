@@ -1,0 +1,24 @@
+{
+  "number": "INC0012357",
+  "title": "PLM Application Service Unavailable",
+  "priority": "P1",
+  "state": "New",
+  "category": "Application",
+  "subcategory": "PLM Application Service",
+  "short_description": "The shared PLM application service health check is failing.",
+  "description": "Synthetic monitoring reports the PLM application service unavailable. The service remains down after the safe diagnostic run and requires PLM Operations investigation.",
+  "impact": "High",
+  "urgency": "High",
+  "assignment_group": "PLM Support L1",
+  "caller": "Grace.Hopper",
+  "created_at": "2026-08-05T11:30:00Z",
+  "log_file": "INC0012357.log",
+  "expected_root_cause": "Shared PLM application service unavailable after a failed health check",
+  "expected_resolutions": [
+    "Collect service diagnostics and escalate to PLM Operations",
+    "Verify the upstream application dependency"
+  ],
+  "expected_outcome": "Escalated",
+  "escalation_team": "PLM Operations",
+  "escalation_reason": "Shared PLM application service remains unavailable after safe synthetic diagnostics."
+}

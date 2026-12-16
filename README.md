@@ -48,7 +48,8 @@ MCP Manager
           +-- PLM Operations MCP
           |
           v
-Mock ServiceNow / ChromaDB / Mock Jira / Teams / Email
+JSON-backed synthetic ServiceNow / ChromaDB
+SQLite synthetic Jira / Teams / monitoring / audit history
 ```
 
 The core package is framework-agnostic. Shared Pydantic domain types live in
@@ -90,13 +91,16 @@ LLM. A future real reasoning provider can implement the
 ## MCP architecture
 
 The official Python MCP SDK (`mcp==2.3.0`) is used for three independent local
-stdio servers. `plm_commander/mcp/manager.py` is the central orchestration
-layer: it launches each server as a local subprocess, discovers tools, validates
-JSON-schema arguments, invokes allowlisted tools, records history, applies
-bounded retries and timeout handling, and shuts down subprocesses gracefully.
-The Commander agent uses this manager for incident fetch, knowledge retrieval,
-diagnostics and mock patch-back. The Streamlit MCP page and API health route
-use the same manager, so displayed status comes from real server connections.
+stdio servers. `plm_commander/mcp/manager.py` launches and discovers actual
+server tools, validates JSON-schema arguments, invokes allowlisted tools,
+records the results of executions in SQLite, applies bounded retries and
+timeouts, and closes transports. Optional Streamable HTTP endpoints can be
+configured for separately deployed synthetic services. A server is shown as
+connected only after the MCP client has connected and discovered its tools.
+The Commander uses MCP for ServiceNow, knowledge retrieval, application logs,
+monitoring evidence, and patch-back. Jira, Teams, metrics, and audit history
+are synthetic local integrations; no external credentials or services are
+used.
 
 ### ServiceNow MCP server
 
@@ -111,6 +115,8 @@ File: `plm_commander/mcp_servers/servicenow_server.py`
 | `assign_incident` | Assign an incident group and engineer |
 | `update_incident_state` | Update a validated incident state |
 | `submit_approval` | Persist an explicit approve/reject decision |
+| `create_incident` | Create an incident in synthetic ServiceNow |
+| `get_incident_history` | Retrieve persisted state and work-note history |
 
 ### Knowledge MCP server
 
@@ -131,15 +137,77 @@ File: `plm_commander/mcp_servers/plm_operations_server.py`
 | Tool | Purpose |
 |------|---------|
 | `analyze_application_logs` | Parse the incident-specific log |
-| `get_plm_system_status` | Return deterministic mock system health |
+| `get_plm_system_status` | Derive PLM health from persisted incident monitoring metrics |
 | `search_related_incidents` | Search the mock incident queue |
-| `create_mock_jira_ticket` | Create a JSON-backed mock Jira ticket |
-| `send_mock_teams_notification` | Post a JSON-backed mock Teams notification |
+| `create_mock_jira_ticket` | Compatibility tool that creates a linked SQLite Jira issue |
+| `send_mock_teams_notification` | Compatibility tool that records an incident-linked notification |
 | `execute_mock_remediation` | Execute an allowlisted mock remediation |
+| `create_synthetic_jira_issue` | Create or retrieve a linked `SUP-2500`-style issue |
+| `get_synthetic_jira_issue` | Retrieve a synthetic issue |
+| `update_synthetic_jira_issue` | Update issue priority and status |
+| `add_synthetic_jira_comment` | Add an issue comment |
+| `assign_synthetic_jira_issue` | Assign a synthetic engineer |
+| `get_synthetic_jira_history` | Retrieve issue changes and comments |
+| `create_synthetic_teams_channel` | Create an incident-linked channel |
+| `send_synthetic_incident_notification` | Notify using stored incident state and analysis |
+| `generate_synthetic_escalation_notification` | Record an escalation notification |
+| `simulate_synthetic_engineer_response` | Store a deterministic engineer acknowledgement |
+| `get_synthetic_teams_messages` | Retrieve messages for an incident |
+| `get_monitoring_diagnostics` | Retrieve incident-linked metrics and alerts |
+
+The synthetic database defaults to `data/integrations/synthetic.sqlite3` and
+stores incident snapshots, Jira issues and comments, Teams channels and
+messages, monitoring metrics and events, MCP execution results, and audit
+records. The original JSON ServiceNow store remains supported and is mirrored
+into SQLite as it changes. Seeds are idempotent; demo reset restores the
+incident fixture set and clears generated integration/history records.
 
 The MCP manager uses an allowlist. There is no arbitrary shell execution.
 Remediation accepts an existing recommendation action and requires explicit
-approval.
+approval. Jira issues are created when verification escalates an incident;
+successful resolutions do not get an unnecessary issue. Teams notifications
+reflect the final incident analysis and status.
+
+### Integration configuration
+
+All settings use the `PLM_` prefix and can be set in `.env` or the deployment
+environment. Defaults use three local stdio processes:
+
+```env
+PLM_MCP_ENABLED=true
+PLM_MCP_TIMEOUT_SECONDS=10
+PLM_MCP_RETRY_ATTEMPTS=2
+PLM_SYNTHETIC_DB_PATH=data/integrations/synthetic.sqlite3
+```
+
+For separately deployed **synthetic** services, an MCP URL may be provided for
+any server; blank URLs keep the stdio default:
+
+```env
+PLM_MCP_SERVICENOW_URL=
+PLM_MCP_KNOWLEDGE_URL=
+PLM_MCP_PLM_OPERATIONS_URL=
+```
+
+The Integrations & MCP dashboard's **Test Connections** button performs MCP
+tool calls; **Refresh Status** performs live MCP connection/tool discovery.
+Jira and Teams are explicitly labelled simulated, while unavailable MCP
+servers are shown as disconnected or error.
+
+### Deterministic scenarios
+
+| Incident | Diagnostic finding | Expected outcome |
+|----------|--------------------|------------------|
+| `INC0012345` | CATIA check-in blocked by ENOVIA connector timeout | Resolved |
+| `INC0012356` | PLM worker CPU saturation during synthetic batch work | Resolved |
+| `INC0012350` | Database connection pool exhaustion | Resolved |
+| `INC0012357` | PLM application service health check remains unavailable | Escalated |
+| `INC0012346` | Authentication credential mismatch/account lockout | Resolved |
+
+Each scenario includes its own ServiceNow fixture, application log, and
+incident-scoped knowledge package. The corresponding SQLite monitoring
+diagnostics and verification result are deterministic; the shared service
+outage intentionally follows an escalation path.
 
 ## Human approval lifecycle
 
@@ -165,6 +233,7 @@ marking the incident resolved.
 python -m pip install -r requirements.txt
 cp .env.example .env
 python run_cli.py --seed
+python -m streamlit run ui/app.py
 ```
 
 ### Windows PowerShell
@@ -185,6 +254,15 @@ PLM_EMBEDDING_BACKEND=fallback
 The fallback is a deterministic lexical hashing embedder. No API key or real
 reasoning LLM is required.
 
+### Streamlit Cloud note
+
+The project has no paid or credentialed integration requirements and runs with
+the same SQLite-backed synthetic services on Streamlit Cloud. SQLite and the
+existing ServiceNow JSON store are local files: their persistence depends on
+the hosting filesystem surviving restarts and deployments. Streamlit Cloud's
+ephemeral filesystem is not a shared durable database across replicas, so use
+the demo reset after a fresh deployment; no external database is configured.
+
 ## Startup commands
 
 ### GitHub Codespaces
@@ -201,6 +279,12 @@ python run_cli.py INC0012345
 
 # Seed mock ServiceNow
 python run_cli.py --seed
+```
+
+Run the test suite with:
+
+```bash
+python -m pytest -q
 ```
 
 ### Windows PowerShell
@@ -238,6 +322,10 @@ Copy `.env.example` to `.env`. All settings use the `PLM_` prefix.
 | `PLM_MCP_TIMEOUT_SECONDS` | `10` | MCP tool timeout |
 | `PLM_MCP_RETRY_ATTEMPTS` | `2` | Retry count after a failed MCP call |
 | `PLM_MCP_RETRY_DELAY_SECONDS` | `0.2` | Delay between MCP retries |
+| `PLM_MCP_SERVICENOW_URL` | blank | Optional synthetic ServiceNow Streamable HTTP endpoint |
+| `PLM_MCP_KNOWLEDGE_URL` | blank | Optional synthetic Knowledge Streamable HTTP endpoint |
+| `PLM_MCP_PLM_OPERATIONS_URL` | blank | Optional synthetic Operations Streamable HTTP endpoint |
+| `PLM_SYNTHETIC_DB_PATH` | `data/integrations/synthetic.sqlite3` | SQLite integration store |
 | `PLM_CHUNK_SIZE` | `512` | RAG chunk size |
 | `PLM_CHUNK_OVERLAP` | `64` | RAG overlap |
 | `PLM_TOP_K` | `5` | Default vector-store result count |

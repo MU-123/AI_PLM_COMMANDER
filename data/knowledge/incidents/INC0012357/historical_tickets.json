@@ -1,0 +1,12 @@
+[
+  {
+    "number": "INC4-2357-01",
+    "title": "Shared PLM application health check failure",
+    "state": "Escalated",
+    "description": "The application service remained unavailable after safe diagnostics.",
+    "root_cause": "Shared service or upstream dependency outage.",
+    "resolved_solution": "PLM Operations restored service after dependency investigation.",
+    "resolution_minutes": 74,
+    "resolved_by": "Alex Rivera"
+  }
+]
