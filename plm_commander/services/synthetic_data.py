@@ -108,6 +108,7 @@ class SyntheticDataStore:
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
                     server TEXT NOT NULL,
                     tool TEXT NOT NULL,
+                    agent TEXT NOT NULL DEFAULT '',
                     success INTEGER NOT NULL,
                     arguments_json TEXT NOT NULL,
                     result_json TEXT,
@@ -131,6 +132,17 @@ class SyntheticDataStore:
                     VALUES ('jira_issue', 2500);
                 """
             )
+            execution_columns = {
+                row["name"]
+                for row in db.execute(
+                    "PRAGMA table_info(mcp_executions)"
+                ).fetchall()
+            }
+            if "agent" not in execution_columns:
+                db.execute(
+                    "ALTER TABLE mcp_executions "
+                    "ADD COLUMN agent TEXT NOT NULL DEFAULT ''"
+                )
 
     @staticmethod
     def _audit(
@@ -488,13 +500,15 @@ class SyntheticDataStore:
         result: Any,
         error: str,
         duration_ms: float,
+        agent: str = "",
     ) -> None:
         with self._connect() as db:
             db.execute(
                 """INSERT INTO mcp_executions
-                   (server, tool, success, arguments_json, result_json, error,
-                    duration_ms, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
-                (server, tool, int(success), _json(arguments),
+                   (server, tool, agent, success, arguments_json, result_json,
+                    error, duration_ms, created_at)
+                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                (server, tool, agent, int(success), _json(arguments),
                  _json(result) if success else None, error, duration_ms, _now()),
             )
             self._audit(
@@ -507,8 +521,8 @@ class SyntheticDataStore:
         """Return persisted MCP invocations in execution order."""
         with self._connect() as db:
             rows = db.execute(
-                """SELECT id, server, tool, success, arguments_json, result_json,
-                          error, duration_ms, created_at
+                """SELECT id, server, tool, agent, success, arguments_json,
+                          result_json, error, duration_ms, created_at
                    FROM mcp_executions ORDER BY id"""
             ).fetchall()
         return [
@@ -516,6 +530,7 @@ class SyntheticDataStore:
                 "id": row["id"],
                 "server": row["server"],
                 "tool": row["tool"],
+                "agent": row["agent"],
                 "success": bool(row["success"]),
                 "arguments": json.loads(row["arguments_json"]),
                 "result": (
@@ -525,6 +540,51 @@ class SyntheticDataStore:
                 ),
                 "error": row["error"],
                 "duration_ms": row["duration_ms"],
+                "timestamp": row["created_at"],
+            }
+            for row in rows
+        ]
+
+    def record_mcp_approval(
+        self,
+        server: str,
+        tool: str,
+        approved: bool,
+        approver: str,
+        reason: str,
+        incident_number: str = "",
+    ) -> None:
+        """Persist a console approval decision in the shared audit log."""
+        with self._connect() as db:
+            self._audit(
+                db,
+                "mcp_tool",
+                f"{server}/{tool}",
+                "approval_decision",
+                {
+                    "server": server,
+                    "tool": tool,
+                    "decision": "approved" if approved else "rejected",
+                    "approver": approver,
+                    "reason": reason,
+                    "incident_number": incident_number,
+                },
+            )
+
+    def mcp_approval_decisions(self) -> list[dict[str, Any]]:
+        """Return persisted MCP console approval decisions, newest first."""
+        with self._connect() as db:
+            rows = db.execute(
+                """SELECT id, entity_id, details_json, created_at
+                   FROM audit_logs
+                   WHERE entity_type='mcp_tool' AND action='approval_decision'
+                   ORDER BY id DESC"""
+            ).fetchall()
+        return [
+            {
+                "id": row["id"],
+                "tool": row["entity_id"],
+                **json.loads(row["details_json"]),
                 "timestamp": row["created_at"],
             }
             for row in rows

@@ -34,6 +34,8 @@ def build_server_parameters(
             "PYTHONPATH": str(settings.project_dir),
             "PLM_DATA_DIR": str(settings.data_dir),
             "PLM_INCIDENT_DIR": str(settings.incident_dir),
+            "PLM_KNOWLEDGE_DIR": str(settings.knowledge_dir),
+            "PLM_CHROMA_PATH": str(settings.chroma_path),
             "PLM_SYNTHETIC_DB_PATH": str(settings.synthetic_db_path),
             "PLM_EMBEDDING_BACKEND": settings.embedding_backend,
             "PLM_REASONING_BACKEND": settings.reasoning_backend,

@@ -177,6 +177,7 @@ class MCPKnowledgeRagAgent(Agent):
                     "source_types": source_types,
                     "metadata_filters": metadata_filters,
                 },
+                agent="Knowledge RAG Agent",
             )
 
         ctx.knowledge = await execute_agentic_rag_async(

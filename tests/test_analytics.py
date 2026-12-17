@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import sqlite3
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -532,6 +533,85 @@ def test_mcp_execution_store_and_pdf_export_use_selected_snapshot(
     assert b"2026-01-03" in pdf
     assert b"INC-A" in pdf
     assert b"PLM Team A" in pdf
+
+
+def test_mcp_approval_decisions_are_persisted(tmp_path):
+    store = SyntheticDataStore(tmp_path / "synthetic.sqlite3")
+
+    store.record_mcp_approval(
+        server="servicenow",
+        tool="assign_incident",
+        approved=True,
+        approver="Engineer",
+        reason="Approved for the incident workflow",
+        incident_number="INC0012345",
+    )
+    store.record_mcp_approval(
+        server="plm_operations",
+        tool="execute_mock_remediation",
+        approved=False,
+        approver="Engineer",
+        reason="Do not run the proposed action",
+        incident_number="INC0012345",
+    )
+
+    decisions = store.mcp_approval_decisions()
+
+    assert [decision["decision"] for decision in decisions] == [
+        "rejected",
+        "approved",
+    ]
+    assert decisions[0]["incident_number"] == "INC0012345"
+    assert decisions[1]["approver"] == "Engineer"
+
+
+def test_mcp_execution_schema_migrates_legacy_records(tmp_path):
+    database_path = tmp_path / "synthetic.sqlite3"
+    with sqlite3.connect(database_path) as db:
+        db.execute(
+            """CREATE TABLE mcp_executions (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                server TEXT NOT NULL,
+                tool TEXT NOT NULL,
+                success INTEGER NOT NULL,
+                arguments_json TEXT NOT NULL,
+                result_json TEXT,
+                error TEXT NOT NULL DEFAULT '',
+                duration_ms REAL NOT NULL,
+                created_at TEXT NOT NULL
+            )"""
+        )
+        db.execute(
+            """INSERT INTO mcp_executions
+               (server, tool, success, arguments_json, result_json,
+                error, duration_ms, created_at)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
+            (
+                "knowledge",
+                "search_knowledge",
+                1,
+                "{}",
+                "[]",
+                "",
+                12.5,
+                "2026-12-17T08:00:00+00:00",
+            ),
+        )
+
+    store = SyntheticDataStore(database_path)
+
+    assert store.mcp_executions()[0]["agent"] == ""
+    store.record_mcp_execution(
+        server="knowledge",
+        tool="search_knowledge",
+        success=True,
+        arguments={},
+        result=[],
+        error="",
+        duration_ms=9.5,
+        agent="Knowledge RAG Agent",
+    )
+    assert store.mcp_executions()[1]["agent"] == "Knowledge RAG Agent"
 
 
 def test_analytics_page_filters_refresh_reset_and_exports(monkeypatch):

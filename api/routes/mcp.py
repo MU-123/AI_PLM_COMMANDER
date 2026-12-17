@@ -27,7 +27,12 @@ async def invoke_mcp_tool(
                 status_code=503,
                 detail=f"MCP server {server_name} unavailable: {error}",
             )
-        return await manager.invoke(server_name, tool_name, arguments)
+        return await manager.invoke(
+            server_name,
+            tool_name,
+            arguments,
+            agent="MCP API",
+        )
 
 
 @router.get("/health", response_model=MCPHealthResponse)

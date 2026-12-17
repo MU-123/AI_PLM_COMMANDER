@@ -92,6 +92,21 @@ def test_mcp_commander_resolves_and_synchronizes(tmp_path, monkeypatch):
     assert any(invocation.tool == "get_incident" for invocation in result.mcp_history)
     assert any(invocation.tool == "search_knowledge" for invocation in result.mcp_history)
     assert any(invocation.tool == "update_incident" for invocation in result.mcp_history)
+    assert next(
+        invocation.agent
+        for invocation in result.mcp_history
+        if invocation.tool == "get_incident"
+    ) == "Commander Agent"
+    assert next(
+        invocation.agent
+        for invocation in result.mcp_history
+        if invocation.tool == "search_knowledge"
+    ) == "Knowledge RAG Agent"
+    assert next(
+        invocation.agent
+        for invocation in result.mcp_history
+        if invocation.tool == "analyze_application_logs"
+    ) == "Log Analysis Agent"
 
     synced = service_now.get_incident("INC0012345")
     assert synced is not None
@@ -102,6 +117,12 @@ def test_mcp_commander_resolves_and_synchronizes(tmp_path, monkeypatch):
     assert store.jira_issue_for_incident("INC0012345") is None
     assert store.teams_messages("INC0012345")
     assert store.execution_summary()["successful"] > 0
+    persisted = store.mcp_executions()
+    assert any(
+        row["tool"] == "search_knowledge"
+        and row["agent"] == "Knowledge RAG Agent"
+        for row in persisted
+    )
 
 
 def test_mcp_commander_escalates_failed_verification(tmp_path, monkeypatch):

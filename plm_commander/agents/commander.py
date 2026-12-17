@@ -369,6 +369,7 @@ class Commander(Agent):
                 "servicenow",
                 "update_incident",
                 {"incident": ctx.incident.model_dump(mode="json")},
+                agent="Commander Agent",
             )
             await manager.invoke(
                 "servicenow",
@@ -380,6 +381,7 @@ class Commander(Agent):
                         "before mock remediation."
                     ),
                 },
+                agent="Commander Agent",
             )
             statuses = [
                 status.model_copy(deep=True) for status in manager.statuses
@@ -400,6 +402,7 @@ class Commander(Agent):
                 "servicenow",
                 "get_incident",
                 {"number": incident_number},
+                agent="Commander Agent",
             )
             incident = Incident.model_validate(payload)
             pending = incident.extended.get("analysis_result")
@@ -428,6 +431,7 @@ class Commander(Agent):
                     "engineer": engineer,
                     "reason": reason,
                 },
+                agent="Commander Agent",
             )
             incident = Incident.model_validate(submitted)
             ctx.incident = incident
@@ -495,6 +499,7 @@ class Commander(Agent):
                         "action": ctx.approval.selected_action,
                         "approved": True,
                     },
+                    agent="Automation Agent",
                 )
                 ctx.automation = AutomationResult(
                     mode="simulated",
@@ -610,17 +615,20 @@ class Commander(Agent):
                 "servicenow",
                 "get_incident",
                 {"number": incident_number},
+                agent="Commander Agent",
             )
             incident = Incident.model_validate(payload)
             log_payload = await manager.invoke(
                 "plm_operations",
                 "analyze_application_logs",
                 {"incident_number": incident_number},
+                agent="Log Analysis Agent",
             )
             monitoring_payload = await manager.invoke(
                 "plm_operations",
                 "get_monitoring_diagnostics",
                 {"incident_number": incident_number},
+                agent="Commander Agent",
             )
             incident.extended["monitoring_diagnostics"] = monitoring_payload
             ctx = AnalysisResult(
@@ -663,6 +671,7 @@ class Commander(Agent):
                 "servicenow",
                 "update_incident",
                 {"incident": incident.model_dump(mode="json")},
+                agent="Commander Agent",
             )
             incident = Incident.model_validate(updated)
             note = (
@@ -674,12 +683,14 @@ class Commander(Agent):
                 "servicenow",
                 "add_work_notes",
                 {"number": incident.number, "text": note},
+                agent="Commander Agent",
             )
             incident = Incident.model_validate(updated)
             updated = await manager.invoke(
                 "servicenow",
                 "update_incident_state",
                 {"number": incident.number, "state": final_state.value},
+                agent="Commander Agent",
             )
             incident = Incident.model_validate(updated)
             ctx.incident = incident
@@ -687,6 +698,7 @@ class Commander(Agent):
                 "plm_operations",
                 "get_monitoring_diagnostics",
                 {"incident_number": incident.number},
+                agent="Commander Agent",
             )
 
             if final_state == IncidentState.PENDING_ESCALATION:
@@ -703,6 +715,7 @@ class Commander(Agent):
                         ),
                         "priority": incident.priority.value,
                     },
+                    agent="Commander Agent",
                 )
                 await manager.invoke(
                     "plm_operations",
@@ -711,6 +724,7 @@ class Commander(Agent):
                         "issue_key": issue["issue_key"],
                         "engineer": "Alex Rivera",
                     },
+                    agent="Commander Agent",
                 )
                 await manager.invoke(
                     "plm_operations",
@@ -722,6 +736,7 @@ class Commander(Agent):
                             f"Root cause: {ctx.root_cause.cause}"
                         ),
                     },
+                    agent="Commander Agent",
                 )
             await manager.invoke(
                 "plm_operations",
@@ -729,12 +744,14 @@ class Commander(Agent):
                 {
                     "incident_number": incident.number,
                 },
+                agent="Commander Agent",
             )
             if final_state == IncidentState.PENDING_ESCALATION:
                 await manager.invoke(
                     "plm_operations",
                     "generate_synthetic_escalation_notification",
                     {"incident_number": incident.number},
+                    agent="Commander Agent",
                 )
             MockEmail().send(
                 "plm-support@example.com",

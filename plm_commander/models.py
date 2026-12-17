@@ -166,6 +166,7 @@ class MCPServerStatus(BaseModel):
 class MCPToolInvocation(BaseModel):
     server: str
     tool: str
+    agent: str = ""
     arguments: dict[str, Any] = Field(default_factory=dict)
     success: bool
     result: Any = None

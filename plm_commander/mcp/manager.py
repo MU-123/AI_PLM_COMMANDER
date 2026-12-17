@@ -238,6 +238,7 @@ class MCPManager:
             self._history_store.record_mcp_execution(
                 server=invocation.server,
                 tool=invocation.tool,
+                agent=invocation.agent,
                 success=invocation.success,
                 arguments=invocation.arguments,
                 result=invocation.result,
@@ -255,6 +256,7 @@ class MCPManager:
         server_name: str,
         tool_name: str,
         arguments: dict[str, Any],
+        agent: str = "Unattributed MCP client",
     ) -> Any:
         """Invoke one allowlisted tool with bounded retries and timeout."""
         allowed = self._allowed_tools.get(server_name, set())
@@ -293,6 +295,7 @@ class MCPManager:
                     MCPToolInvocation(
                         server=server_name,
                         tool=tool_name,
+                        agent=agent,
                         arguments=arguments,
                         success=True,
                         result=payload,
@@ -322,6 +325,7 @@ class MCPManager:
             MCPToolInvocation(
                 server=server_name,
                 tool=tool_name,
+                agent=agent,
                 arguments=arguments,
                 success=False,
                 error=str(last_error),

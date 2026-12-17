@@ -381,11 +381,15 @@ python -m pytest -q tests/test_mcp_servers.py::test_knowledge_mcp_searches_exist
 python -m pytest -q tests/test_mcp_servers.py::test_plm_operations_mcp_logs_status_and_approval_gate
 ```
 
-The Integration & MCP page provides **Refresh Connections** for real server
-health/tool discovery and **Test MCP Connection** for an actual harmless tool
-call against each server. Statuses are `Connected`, `Disconnected`, `Disabled`
-or `Error`; the page does not claim a connection without a successful server
-handshake and tool discovery.
+The MCP Operations Console uses local stdio connections for live discovery,
+shows each tool's discovered description and input schema, and provides a
+schema-driven Playground. **Test Connections** performs actual read-only MCP
+probes and records their results. Write tools require a recorded approval;
+restricted operations require an additional typed confirmation. Approval names
+are self-reported because the demo has no enterprise identity provider.
+Execution History reads persisted SQLite records, and agent attribution is
+stored with each new call. Legacy records without caller metadata remain
+unattributed rather than being guessed.
 
 ## MCP troubleshooting
 
