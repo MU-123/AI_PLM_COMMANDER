@@ -6,6 +6,8 @@ from plm_commander.agents.commander import Commander
 from plm_commander.config import settings
 from plm_commander.mcp.manager import MCPManager
 from plm_commander.models import IncidentState
+from plm_commander.rag.embedder import RealEmbeddingProvider
+from plm_commander.rag.vector_store import VectorStore
 from plm_commander.services.orchestrator import Orchestrator
 
 
@@ -55,6 +57,47 @@ def test_full_pipeline_patches_servicenow(seeded_service_now, vector_store):
     assert updated.state == IncidentState.RESOLVED
     assert updated.resolved_at is not None
     assert updated.ai_analysis["verification"]["is_resolved"] is True
+
+
+def test_real_rag_completes_incident_analysis(
+    seeded_service_now,
+    tmp_dir,
+):
+    store = VectorStore(
+        persist_path=tmp_dir / "real-chroma",
+        embedder=RealEmbeddingProvider(),
+    )
+    store.build_index(
+        [
+            {
+                "text": (
+                    "INC0012345 CATIA check-in fails when the ENOVIA connector "
+                    "times out. Restart the ENOVIA Connector service, verify "
+                    "connectivity, and retry the check-in."
+                ),
+                "metadata": {
+                    "incident": "INC0012345",
+                    "doc_type": "runbook",
+                    "source": "runbook.md",
+                    "section": "ENOVIA connector timeout",
+                    "doc_title": "CATIA check-in recovery",
+                },
+            }
+        ]
+    )
+    incident = seeded_service_now.get_incident("INC0012345")
+
+    result = Commander(
+        service_now=seeded_service_now,
+        store=store,
+        build_rag_index=False,
+    ).run_incident(incident)
+
+    assert result.knowledge.hits
+    assert result.knowledge.hits[0].source == "runbook.md"
+    assert result.root_cause is not None
+    assert result.resolution.recommendations
+    assert result.report is not None
 
 
 def test_escalated_incident_patches_servicenow(seeded_service_now, vector_store):

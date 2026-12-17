@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import sys
+from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 
 from loguru import logger
@@ -10,6 +11,13 @@ from loguru import logger
 from plm_commander.config import settings
 
 _configured = False
+
+
+def _installed_version(package: str) -> str:
+    try:
+        return version(package)
+    except PackageNotFoundError:
+        return "not installed"
 
 
 def configure_logging(level: str | None = None, log_file: Path | None = None) -> None:
@@ -38,5 +46,12 @@ def configure_logging(level: str | None = None, log_file: Path | None = None) ->
         enqueue=True,
         backtrace=False,
         diagnose=False,
+    )
+    logger.info(
+        "Runtime versions: Python {} | tokenizers {} | ChromaDB {} | ONNX Runtime {}",
+        sys.version.split()[0],
+        _installed_version("tokenizers"),
+        _installed_version("chromadb"),
+        _installed_version("onnxruntime"),
     )
     _configured = True

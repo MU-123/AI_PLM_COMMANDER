@@ -1,6 +1,10 @@
 """Unit tests for the RAG pipeline (vector store + loader)."""
 
-from plm_commander.rag.embedder import FallbackEmbeddingProvider, RealEmbeddingProvider
+from plm_commander.rag.embedder import (
+    FallbackEmbeddingProvider,
+    RealEmbeddingProvider,
+    build_embedder,
+)
 from plm_commander.rag.loader import build_chunks, build_index
 from plm_commander.rag.vector_store import VectorStore
 
@@ -48,6 +52,38 @@ def test_embedder_backends_produce_vectors():
         assert len(vecs[0]) > 0
         # numpy float32 is not a python float; verify numeric conversion works
         assert all(float(v) == v for v in vecs[0])
+
+
+def test_real_embedder_initialization_failure_uses_fallback(monkeypatch):
+    class FailingEmbeddingProvider:
+        def __init__(self):
+            raise RuntimeError("ONNX unavailable")
+
+    monkeypatch.setattr(
+        "plm_commander.rag.embedder.RealEmbeddingProvider",
+        FailingEmbeddingProvider,
+    )
+
+    embedder = build_embedder("real")
+
+    assert isinstance(embedder, FallbackEmbeddingProvider)
+    assert len(embedder(["ENOVIA connection timeout"])[0]) == 384
+
+
+def test_real_embedder_validation_failure_uses_fallback(monkeypatch):
+    class FailingEmbeddingProvider:
+        def __call__(self, texts: list[str]) -> list[list[float]]:
+            raise RuntimeError("ONNX inference unavailable")
+
+    monkeypatch.setattr(
+        "plm_commander.rag.embedder.RealEmbeddingProvider",
+        FailingEmbeddingProvider,
+    )
+
+    embedder = build_embedder("real")
+
+    assert isinstance(embedder, FallbackEmbeddingProvider)
+    assert len(embedder(["ENOVIA connection timeout"])[0]) == 384
 
 
 def test_real_embedder_truncates_when_tokenizer_api_is_missing(monkeypatch):

@@ -227,6 +227,11 @@ marking the incident resolved.
 
 ## Installation
 
+`requirements.txt` pins `tokenizers==0.22.1` because ChromaDB's ONNX MiniLM
+embedding path depends on `Tokenizer.enable_truncation()`, which Tokenizers 1.x
+removed. This dependency set has been tested on Python 3.14; a Python 3.12
+downgrade is not required for this issue.
+
 ### GitHub Codespaces
 
 ```bash

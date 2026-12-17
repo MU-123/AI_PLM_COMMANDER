@@ -67,7 +67,14 @@ class RealEmbeddingProvider:
         self._fn = CompatibleMiniLM()
 
     def __call__(self, input: list[str]) -> list[list[float]]:
-        return self._fn(input)
+        try:
+            return self._fn(input)
+        except Exception as exc:
+            logger.exception(
+                "Real MiniLM embedding failed for {} document(s)",
+                len(input),
+            )
+            raise RuntimeError(f"Real MiniLM embedding failed: {exc}") from exc
 
     @property
     def name(self) -> str:
@@ -128,8 +135,14 @@ def build_embedder(backend: str | None = None) -> EmbeddingProvider:
     backend = (backend or settings.embedding_backend).lower()
     if backend == "real":
         try:
-            return RealEmbeddingProvider()
+            embedder = RealEmbeddingProvider()
+            embedder(["SupportPilot embedding health check"])
+            return embedder
         except Exception as exc:  # pragma: no cover - depends on env
-            logger.warning("Real embedder unavailable ({}), falling back", exc)
+            logger.exception(
+                "Real embedder initialization or validation failed ({}); "
+                "using fallback hashing",
+                exc,
+            )
             return FallbackEmbeddingProvider()
     return FallbackEmbeddingProvider()
