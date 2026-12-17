@@ -48,3 +48,36 @@ def test_embedder_backends_produce_vectors():
         assert len(vecs[0]) > 0
         # numpy float32 is not a python float; verify numeric conversion works
         assert all(float(v) == v for v in vecs[0])
+
+
+def test_real_embeddings_support_truncation_and_semantic_chroma_retrieval(tmp_dir):
+    store = VectorStore(
+        persist_path=tmp_dir / "real-chroma",
+        embedder=RealEmbeddingProvider(),
+    )
+    store.build_index(
+        [
+            {
+                "text": (
+                    "ENOVIA connector timeout blocks CATIA check-in. "
+                    "Restart the connector service and verify connectivity. "
+                    + "Routine system maintenance details. " * 300
+                ),
+                "metadata": {"source": "enovia-runbook.md"},
+            },
+            {
+                "text": (
+                    "Reset the portal password when a user cannot authenticate."
+                ),
+                "metadata": {"source": "authentication-sop.md"},
+            },
+        ]
+    )
+
+    hits = store.query(
+        "How can I resolve an ENOVIA connector timeout during CATIA check-in?",
+        top_k=2,
+    )
+
+    assert hits
+    assert hits[0]["metadata"]["source"] == "enovia-runbook.md"

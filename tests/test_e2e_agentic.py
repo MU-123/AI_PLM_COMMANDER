@@ -15,6 +15,7 @@ from plm_commander.mcp.stdio import SERVER_MODULES
 from plm_commander.models import AgentExecutionState, Incident, IncidentState
 from plm_commander.servicenow.mock_service_now import MockServiceNow
 from plm_commander.services.orchestrator import Orchestrator
+from plm_commander.services.synthetic_data import SyntheticDataStore
 
 
 def _manager(tmp_path: Path) -> MCPManager:
@@ -29,6 +30,7 @@ def _manager(tmp_path: Path) -> MCPManager:
                 "PLM_INCIDENT_DIR": str(tmp_path),
                 "PLM_DATA_DIR": str(tmp_path),
                 "PLM_CHROMA_PATH": str(tmp_path / "chroma"),
+                "PLM_SYNTHETIC_DB_PATH": str(tmp_path / "synthetic.sqlite3"),
                 "PLM_EMBEDDING_BACKEND": "fallback",
                 "PLM_REASONING_BACKEND": "mock",
             },
@@ -37,6 +39,7 @@ def _manager(tmp_path: Path) -> MCPManager:
         server_parameters=parameters,
         timeout_seconds=15,
         retry_attempts=0,
+        history_store=SyntheticDataStore(tmp_path / "synthetic.sqlite3"),
     )
 
 

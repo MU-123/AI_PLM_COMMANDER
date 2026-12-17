@@ -11,6 +11,7 @@ from plm_commander.mcp_servers.servicenow_server import mcp as servicenow_mcp
 from plm_commander.models import Incident, Severity
 from plm_commander.rag.knowledge_service import KnowledgeService
 from plm_commander.services.remediation import MockRemediationExecutor
+from plm_commander.services.synthetic_data import SyntheticDataStore
 
 
 def test_servicenow_mcp_tools_discover_and_update(monkeypatch, tmp_path):
@@ -150,6 +151,7 @@ def test_knowledge_mcp_searches_existing_index(monkeypatch, vector_store):
 def test_plm_operations_mcp_logs_status_and_approval_gate(
     monkeypatch,
     seeded_service_now,
+    tmp_path,
 ):
     monkeypatch.setattr(
         plm_operations_server,
@@ -160,6 +162,11 @@ def test_plm_operations_mcp_logs_status_and_approval_gate(
         plm_operations_server,
         "_remediation",
         MockRemediationExecutor(seeded_service_now),
+    )
+    monkeypatch.setattr(
+        plm_operations_server,
+        "_synthetic",
+        SyntheticDataStore(tmp_path / "synthetic.sqlite3"),
     )
 
     async def run():

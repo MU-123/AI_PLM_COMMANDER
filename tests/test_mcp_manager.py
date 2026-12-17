@@ -35,6 +35,7 @@ def _server_parameters(tmp_path, module: str) -> StdioServerParameters:
         env={
             "PYTHONPATH": str(settings.project_dir),
             "PLM_INCIDENT_DIR": str(tmp_path),
+            "PLM_SYNTHETIC_DB_PATH": str(tmp_path / "synthetic.sqlite3"),
         },
     )
 
@@ -145,13 +146,15 @@ class _SlowClient:
         await asyncio.sleep(1)
 
 
-def test_manager_handles_invocation_timeout():
+def test_manager_handles_invocation_timeout(tmp_path):
     async def run():
+        history_store = SyntheticDataStore(tmp_path / "synthetic.sqlite3")
         manager = MCPManager(
             server_parameters={},
             allowed_tools={"fake": {"slow"}},
             timeout_seconds=0.01,
             retry_attempts=0,
+            history_store=history_store,
         )
         manager._clients["fake"] = _SlowClient()
         manager._tools["fake"] = {
@@ -164,11 +167,12 @@ def test_manager_handles_invocation_timeout():
         with pytest.raises(MCPToolError, match="timed out"):
             await manager.invoke("fake", "slow", {})
         assert manager.history[-1].success is False
+        assert history_store.execution_summary()["failed"] == 1
 
     asyncio.run(run())
 
 
-def test_manager_retries_then_succeeds():
+def test_manager_retries_then_succeeds(tmp_path):
     class RetryClient:
         def __init__(self):
             self.calls = 0
@@ -184,12 +188,14 @@ def test_manager_retries_then_succeeds():
             )
 
     async def run():
+        history_store = SyntheticDataStore(tmp_path / "synthetic.sqlite3")
         manager = MCPManager(
             server_parameters={},
             allowed_tools={"fake": {"retry"}},
             timeout_seconds=1,
             retry_attempts=1,
             retry_delay_seconds=0,
+            history_store=history_store,
         )
         client = RetryClient()
         manager._clients["fake"] = client
@@ -206,5 +212,6 @@ def test_manager_retries_then_succeeds():
         assert payload == {"ok": True}
         assert client.calls == 2
         assert manager.history[-1].success is True
+        assert history_store.execution_summary()["successful"] == 1
 
     asyncio.run(run())

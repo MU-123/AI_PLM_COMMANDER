@@ -1,0 +1,809 @@
+{
+  "incident": {
+    "number": "INC0012345",
+    "title": "CATIA Check-in Failed",
+    "priority": "P1",
+    "state": "Resolved",
+    "category": "Application",
+    "subcategory": "3DEXPERIENCE",
+    "short_description": "User is unable to check in a CATIA model to 3DEXPERIENCE.",
+    "description": "User is unable to check in a CATIA model to 3DEXPERIENCE. Error: \"Connection timeout while accessing ENOVIA.\"",
+    "impact": "High",
+    "urgency": "High",
+    "assignment_group": "PLM Support L1",
+    "assigned_to": "Unassigned",
+    "caller": "Marie.Curie",
+    "created_at": "2026-08-05T09:00:00Z",
+    "updated_at": "2026-08-06T04:52:19.263356Z",
+    "resolved_at": "2026-08-06T04:51:54.246748Z",
+    "work_notes": [
+      {
+        "ts": "2026-08-06T04:51:54.248724+00:00",
+        "source": "PLM Commander",
+        "text": "Incident verified: health check PASS, service Running. Resolved by automation."
+      },
+      {
+        "ts": "2026-08-06T04:51:54.254295+00:00",
+        "source": "PLM Commander",
+        "text": "PLM Commander AI copilot completed analysis. Suggested first action: Restart ENOVIA Connector service. Verified: health check PASS."
+      },
+      {
+        "ts": "2026-08-06T04:51:55.244251+00:00",
+        "source": "PLM Commander",
+        "text": "Incident verified: health check PASS, service Running. Resolved by automation."
+      },
+      {
+        "ts": "2026-08-06T04:51:55.253943+00:00",
+        "source": "PLM Commander",
+        "text": "PLM Commander AI copilot completed analysis. Suggested first action: Restart ENOVIA Connector service. Verified: health check PASS."
+      },
+      {
+        "ts": "2026-08-06T04:52:19.153340+00:00",
+        "source": "PLM Commander",
+        "text": "Incident verified: health check PASS, service Running. Resolved by automation."
+      },
+      {
+        "ts": "2026-08-06T04:52:19.161132+00:00",
+        "source": "PLM Commander",
+        "text": "PLM Commander AI copilot completed analysis. Suggested first action: Restart ENOVIA Connector service. Verified: health check PASS."
+      }
+    ],
+    "ai_analysis": {
+      "what_happened": "User is unable to check in a CATIA model to 3DEXPERIENCE. Error: Connection timeout while accessing ENOVIA.",
+      "affected_applications": [
+        "CATIA",
+        "3DEXPERIENCE",
+        "ENOVIA"
+      ],
+      "primary_module": "check-in",
+      "severity": "P1",
+      "log_summary": "Parsed 15 log lines from 'ENOVIAConnector'. Detected 11 error(s) across 2 signature(s); dominant signature 'ENOVIA_CONNECTION_TIMEOUT' with 10 occurrence(s).",
+      "root_cause": {
+        "cause": "ENOVIA Connector (ENOVIAConnector) connectivity failure / stale connection pool preventing the connector from reaching the ENOVIA FCS.",
+        "confidence": 0.97,
+        "supporting_evidence": [
+          "Dominant error: ENOVIA_CONNECTION_TIMEOUT (count=10) in service ENOVIAConnector",
+          "Secondary error: CHECKIN_ABORTED (count=1)",
+          "Knowledge hit: sop 'sop.md' (similarity 80%)",
+          "Knowledge hit: historical_ticket 'INC4-2345-01' (similarity 78%)",
+          "Knowledge hit: engineer_notes 'engineer_notes.md' (similarity 76%)",
+          "Incident INC0012345 - CATIA Check-in Failed (priority P1)",
+          "Affected module: 3DEXPERIENCE"
+        ],
+        "explanation": "Root cause is inferred by correlating the parsed log signatures, the retrieved knowledge base entries and the incident metadata for this specific incident. Confidence combines log evidence strength, knowledge corroboration and incident severity."
+      },
+      "recommendations": [
+        {
+          "action": "Restart ENOVIA Connector service",
+          "confidence": 0.98,
+          "detail": "Resets the stale connection pool to ENOVIA FCS.",
+          "automated": true,
+          "command": "systemctl restart enovia-connector"
+        },
+        {
+          "action": "Clear connector local cache",
+          "confidence": 0.88,
+          "detail": "Removes corrupted session state; restart the CATIA client after.",
+          "automated": false,
+          "command": "enovia-ctl cache clear --service enovia-connector"
+        },
+        {
+          "action": "Verify database connectivity to ENOVIA data source",
+          "confidence": 0.82,
+          "detail": "Confirms the persistence layer is reachable.",
+          "automated": false,
+          "command": "enovia-ctl db check"
+        }
+      ],
+      "automation": {
+        "mode": "simulated",
+        "steps": [
+          {
+            "name": "Restart ENOVIA Connector service",
+            "status": "completed",
+            "detail": "Simulated action applied: Restart ENOVIA Connector service.",
+            "command": "systemctl restart enovia-connector",
+            "result": true
+          },
+          {
+            "name": "Health check: Enovia Connection Timeout",
+            "status": "completed",
+            "detail": "Simulated health probe passed: Probe ENOVIA FCS endpoint after restart..",
+            "command": "enovia-ctl health --endpoint fcs-enovia:6080",
+            "result": true
+          }
+        ]
+      },
+      "verification": {
+        "health_check": "PASS",
+        "service_status": "Running",
+        "incident_status": "Resolved",
+        "resolution_confidence": 0.97,
+        "is_resolved": true,
+        "detail": "Health check PASS: enovia-ctl health --endpoint fcs-enovia:6080 reachable. ENOVIA Connector is Running; no further 'ENOVIA_CONNECTION_TIMEOUT' errors observed in the logs."
+      },
+      "escalation": null,
+      "report_markdown": "# RCA Report - INC0012345\n\n**Title:** CATIA Check-in Failed\n**Generated:** 2026-08-06T04:52:19.157486+00:00\n\n## Summary\nCATIA Check-in Failed. User is unable to check in a CATIA model to 3DEXPERIENCE. Error: \"Connection timeout while accessing ENOVIA.\". Log analysis identified 11 error(s); root cause assessed at 97% confidence. simulated remediation applied and verified: health check PASS, incident resolved.\n\n## Root Cause Analysis\n- **Cause:** ENOVIA Connector (ENOVIAConnector) connectivity failure / stale connection pool preventing the connector from reaching the ENOVIA FCS.\n- **Confidence:** 97%\n- **Evidence:**\n  - Dominant error: ENOVIA_CONNECTION_TIMEOUT (count=10) in service ENOVIAConnector\n  - Secondary error: CHECKIN_ABORTED (count=1)\n  - Knowledge hit: sop 'sop.md' (similarity 80%)\n  - Knowledge hit: historical_ticket 'INC4-2345-01' (similarity 78%)\n  - Knowledge hit: engineer_notes 'engineer_notes.md' (similarity 76%)\n  - Incident INC0012345 - CATIA Check-in Failed (priority P1)\n  - Affected module: 3DEXPERIENCE\n\n## Log Highlights\n- ENOVIA_CONNECTION_TIMEOUT x10 (ENOVIAConnector)\n\n## Knowledge References\n- sop: sop.md (80%)\n- historical_ticket: INC4-2345-01 (78%)\n- engineer_notes: engineer_notes.md (76%)\n- runbook: runbook.md (71%)\n- engineer_notes: engineer_notes.md (64%)\n- sop: sop.md (63%)\n- historical_ticket: INC4-2345-02 (63%)\n- teams_history: teams.md (61%)\n- teams_history: teams.md (61%)\n- runbook: runbook.md (61%)\n- runbook: runbook.md (59%)\n- engineer_notes: engineer_notes.md (52%)\n- historical_ticket: INC4-2345-01 (44%)\n- sop: sop.md (32%)\n- runbook: runbook.md (32%)\n- sop: sop.md (29%)\n- runbook: runbook.md (27%)\n- historical_ticket: INC4-2345-02 (25%)\n\n## Recommended Actions\n- Restart ENOVIA Connector service (98%)\n- Clear connector local cache (88%)\n- Verify database connectivity to ENOVIA data source (82%)\n\n## Automation Performed\n- Restart ENOVIA Connector service - completed\n- Health check: Enovia Connection Timeout - completed\n\n## Verification\n- **Result:** Incident Successfully Resolved\n- **Health Check:** PASS\n- **Service Status:** Running",
+      "ai_confidence": 0.97
+    },
+    "extended": {},
+    "log_file": "INC0012345.log",
+    "expected_root_cause": "ENOVIA Connector connectivity failure / stale connection pool to ENOVIA FCS",
+    "expected_resolutions": [
+      "Restart ENOVIA Connector service",
+      "Clear connector local cache",
+      "Verify database connectivity to ENOVIA data source"
+    ],
+    "expected_outcome": "Resolved",
+    "escalation_team": "",
+    "escalation_reason": ""
+  },
+  "incident_analysis": {
+    "what_happened": "User is unable to check in a CATIA model to 3DEXPERIENCE. Error: Connection timeout while accessing ENOVIA.",
+    "affected_applications": [
+      "CATIA",
+      "3DEXPERIENCE",
+      "ENOVIA"
+    ],
+    "primary_module": "check-in",
+    "severity": "P1",
+    "category": "Application",
+    "subcategory": "3DEXPERIENCE",
+    "assessment": "P1 incident affecting CATIA, 3DEXPERIENCE, ENOVIA (check-in). User-reported user is unable to check in a catia model to 3dexperience.. High impact - requires immediate investigation."
+  },
+  "log_analysis": {
+    "total_lines": 15,
+    "errors_found": 11,
+    "primary_error": {
+      "line": "2026-08-05 09:00:06,408 ERROR enovia-connector pid=2231 svc=ENOVIAConnector msg=\"Connection timeout while accessing ENOVIA\"",
+      "timestamp": "2026-08-05 09:00:06,408",
+      "level": "ERROR",
+      "message": "Connection timeout while accessing ENOVIA",
+      "service": "ENOVIAConnector",
+      "error_type": "ENOVIA_CONNECTION_TIMEOUT",
+      "count": 10,
+      "matched": true
+    },
+    "evidence": [
+      {
+        "line": "2026-08-05 09:00:06,408 ERROR enovia-connector pid=2231 svc=ENOVIAConnector msg=\"Connection timeout while accessing ENOVIA\"",
+        "timestamp": "2026-08-05 09:00:06,408",
+        "level": "ERROR",
+        "message": "Connection timeout while accessing ENOVIA",
+        "service": "ENOVIAConnector",
+        "error_type": "ENOVIA_CONNECTION_TIMEOUT",
+        "count": 10,
+        "matched": true
+      },
+      {
+        "line": "2026-08-05 09:00:20,011 ERROR pol-connector pid=2231 svc=PLMOrchestrator msg=\"Check-in transaction aborted\"",
+        "timestamp": "2026-08-05 09:00:20,011",
+        "level": "ERROR",
+        "message": "Check-in transaction aborted",
+        "service": "PLMOrchestrator",
+        "error_type": "CHECKIN_ABORTED",
+        "count": 1,
+        "matched": true
+      }
+    ],
+    "summary": "Parsed 15 log lines from 'ENOVIAConnector'. Detected 11 error(s) across 2 signature(s); dominant signature 'ENOVIA_CONNECTION_TIMEOUT' with 10 occurrence(s)."
+  },
+  "knowledge": {
+    "query": "CATIA Check-in Failed Application 3DEXPERIENCE User is unable to check in a CATIA model to 3DEXPERIENCE. User is unable to check in a CATIA model to 3DEXPERIENCE. Error: \"Connection timeout while accessing ENOVIA.\" ENOVIA_CONNECTION_TIMEOUT",
+    "hits": [
+      {
+        "source_type": "sop",
+        "source": "sop.md",
+        "title": "CATIA Check-in Failed - SOP",
+        "snippet": "Standard operating procedure for restoring model check-in to 3DEXPERIENCE when the enovia-connector\nfails with a connection timeout while accessing ENOVIA. This applies to any stalled CATIA submission.",
+        "similarity": 0.798,
+        "resolved_solution": null,
+        "incident": "INC0012345"
+      },
+      {
+        "source_type": "historical_ticket",
+        "source": "INC4-2345-01",
+        "title": "CATIA model will not check in to 3DEXPERIENCE after nightly build",
+        "snippet": "Historical incident INC4-2345-01: CATIA model will not check in to 3DEXPERIENCE after nightly build. Designer reported a hung check-in submission. The connector trace captured an open-drain timeout when the enovia-connector tried to reach the ENOVIA data source right after the deployment. Root cause: Stale connection pool in the enovia-connector left open connections pointing at the old data sourc",
+        "similarity": 0.783,
+        "resolved_solution": "Restarted the connector service and cleared the local connector cache, then confirmed the database port with a connectivity probe before retrying the check-in.",
+        "incident": "INC0012345"
+      },
+      {
+        "source_type": "engineer_notes",
+        "source": "engineer_notes.md",
+        "title": "CATIA Check-in Failed - Engineer Notes",
+        "snippet": "-use.\n- 09:28 the database connectivity probe to the ENOVIA data source returned a successful TCP exchange.\n- 09:31 the designer confirmed the CATIA model was visible in the 3DEXPERIENCE vault after retry.",
+        "similarity": 0.764,
+        "resolved_solution": null,
+        "incident": "INC0012345"
+      },
+      {
+        "source_type": "runbook",
+        "source": "runbook.md",
+        "title": "CATIA Check-in Failed - Runbook",
+        "snippet": "A user on the design floor opens the check-in dialog for a CATIA model and the operation hangs before returning\n\"Bad Request\" style messaging. The actual failure reported is a connection timeout while accessing the ENOVIA\ndata source during the check-in handshake. The designer sees the submission stall, then an error toast appears\nand the model never leaves the local working area.",
+        "similarity": 0.712,
+        "resolved_solution": null,
+        "incident": "INC0012345"
+      },
+      {
+        "source_type": "engineer_notes",
+        "source": "engineer_notes.md",
+        "title": "CATIA Check-in Failed - Engineer Notes",
+        "snippet": "- 09:14 the designer reported the check-in operation hanging with a connection timeout while accessing ENOVIA.\n- 09:16 the enovia-connector service status was checked; the process was listed as running but idle sockets were stale.\n- 09:19 the connector event log showed repeated open-drain failures against the ENOVIA data source port.\n- 09:22 a restart of the service immediately restored responsive",
+        "similarity": 0.636,
+        "resolved_solution": null,
+        "incident": "INC0012345"
+      },
+      {
+        "source_type": "sop",
+        "source": "sop.md",
+        "title": "CATIA Check-in Failed - SOP",
+        "snippet": "- Log into the CM server and check the connector service state.\n- Restart the enovia-connector service to break the stale connection pool.\n- Clear the connector local cache to drop reused stale descriptors.\n- Test the database link to the ENOVIA data source and confirm it responds.\n- Ask the designer to retry the check-in and validate the model lands in the vault.",
+        "similarity": 0.633,
+        "resolved_solution": null,
+        "incident": "INC0012345"
+      },
+      {
+        "source_type": "historical_ticket",
+        "source": "INC4-2345-02",
+        "title": "Intermittent check-in timeout for large assembly models",
+        "snippet": "Historical incident INC4-2345-02: Intermittent check-in timeout for large assembly models. Multiple designers hit a connection timeout while accessing ENOVIA only when submitting large assemblies. The connector service appeared healthy but did not respond to new requests. Root cause: Connector connection pool became saturated and would not recycle, so new check-in requests timed out against the EN",
+        "similarity": 0.627,
+        "resolved_solution": "Bounced the connector service and cleared the cached descriptors, which reset the pool and restored immediate responsiveness for large model uploads.",
+        "incident": "INC0012345"
+      },
+      {
+        "source_type": "teams_history",
+        "source": "teams.md",
+        "title": "CATIA Check-in Failed - Teams Transcript",
+        "snippet": "lso clear the connector local cache or the old descriptors get reused.\n- **Aman:** Verify the database link to the ENOVIA data source once the service comes back, then retry the check-in.\n- **Rahul:** Model checked in cleanly. Cache cleared and the DB port responds on the first attempt.",
+        "similarity": 0.614,
+        "resolved_solution": null,
+        "incident": "INC0012345"
+      },
+      {
+        "source_type": "teams_history",
+        "source": "teams.md",
+        "title": "CATIA Check-in Failed - Teams Transcript",
+        "snippet": "- **Rahul:** The check-in is stalling and the console shows a timeout while hitting the ENOVIA data source.\n- **Priya:** That matches the pattern from the last deployment. The connector pool goes stale overnight.\n- **Aman:** Before you bounce it, confirm the connector service is even running and note the PID for the logs.\n- **Rahul:** Service is up but idle connections look dead. I am going to res",
+        "similarity": 0.609,
+        "resolved_solution": null,
+        "incident": "INC0012345"
+      },
+      {
+        "source_type": "runbook",
+        "source": "runbook.md",
+        "title": "CATIA Check-in Failed - Runbook",
+        "snippet": "- enovia-connector service (primary)\n- Database connectivity layer used by the ENOVIA data source\n- CATIA integration client on the affected workstation",
+        "similarity": 0.608,
+        "resolved_solution": null,
+        "incident": "INC0012345"
+      },
+      {
+        "source_type": "runbook",
+        "source": "runbook.md",
+        "title": "CATIA Check-in Failed - Runbook",
+        "snippet": "1. Restart the ENOVIA Connector service to purge the stale connection pool:\n   `Restart-Service -Name \"EnoviaConnector\"`\n2. Clear the connector's local cache so no stale descriptors are reused:\n   `Remove-Item \"$env:ProgramData\\Enovia\\Connector\\cache\\*\" -Force -Recurse`\n3. Verify database connectivity to the ENOVIA data source:\n   `Test-NetConnection -ComputerName \"enovia-datasource\" -Port 1521`",
+        "similarity": 0.59,
+        "resolved_solution": null,
+        "incident": "INC0012345"
+      },
+      {
+        "source_type": "engineer_notes",
+        "source": "engineer_notes.md",
+        "title": "CATIA Check-in Failed - Engineer Notes",
+        "snippet": "- `Restart-Service -Name \"EnoviaConnector\"` — breaks the stale pool and re-establishes fresh connections.\n- `Remove-Item \"$env:ProgramData\\Enovia\\Connector\\cache\\*\" -Force -Recurse` — purges stale cached descriptors that get reused on retry.\n- `Test-NetConnection -ComputerName \"enovia-datasource\" -Port 1521` — confirms the database link before declaring the connector healthy.",
+        "similarity": 0.516,
+        "resolved_solution": null,
+        "incident": "INC0012345"
+      },
+      {
+        "source_type": "historical_ticket",
+        "source": "INC4-2345-01",
+        "title": "CATIA model will not check in to 3DEXPERIENCE after nightly build",
+        "snippet": "Restarted the connector service and cleared the local connector cache, then confirmed the database port with a connectivity probe before retrying the check-in.",
+        "similarity": 0.44,
+        "resolved_solution": "Restarted the connector service and cleared the local connector cache, then confirmed the database port with a connectivity probe before retrying the check-in.",
+        "incident": "INC0012345"
+      },
+      {
+        "source_type": "sop",
+        "source": "sop.md",
+        "title": "CATIA Check-in Failed - SOP",
+        "snippet": "- First restart attempt: within 10 minutes of the report.\n- Cache clear and connectivity check: within 25 minutes.\n- Full restoration target: under 40 minutes from ticket creation.",
+        "similarity": 0.317,
+        "resolved_solution": null,
+        "incident": "INC0012345"
+      },
+      {
+        "source_type": "runbook",
+        "source": "runbook.md",
+        "title": "CATIA Check-in Failed - Runbook",
+        "snippet": "If the check-in still times out after all three steps, engage the PLM platform team on call. Capture the\nconnector event logs and the timestamped connection trace before hand-off.",
+        "similarity": 0.316,
+        "resolved_solution": null,
+        "incident": "INC0012345"
+      },
+      {
+        "source_type": "sop",
+        "source": "sop.md",
+        "title": "CATIA Check-in Failed - SOP",
+        "snippet": "This connector pool issue reappears after each nightly deployment. Recommend scheduling a proactive connector\nrestart, raising the pool size in configuration, and adding a synthetic check-in probe to signal staleness early.",
+        "similarity": 0.29,
+        "resolved_solution": null,
+        "incident": "INC0012345"
+      },
+      {
+        "source_type": "runbook",
+        "source": "runbook.md",
+        "title": "CATIA Check-in Failed - Runbook",
+        "snippet": "Monitor the connector pool health metric and restart the service on a schedule during the low-usage window\nto avoid the connection pool going stale between deployments.",
+        "similarity": 0.27,
+        "resolved_solution": null,
+        "incident": "INC0012345"
+      },
+      {
+        "source_type": "historical_ticket",
+        "source": "INC4-2345-02",
+        "title": "Intermittent check-in timeout for large assembly models",
+        "snippet": "ctor service and cleared the cached descriptors, which reset the pool and restored immediate responsiveness for large model uploads.",
+        "similarity": 0.246,
+        "resolved_solution": "Bounced the connector service and cleared the cached descriptors, which reset the pool and restored immediate responsiveness for large model uploads.",
+        "incident": "INC0012345"
+      }
+    ]
+  },
+  "root_cause": {
+    "cause": "ENOVIA Connector (ENOVIAConnector) connectivity failure / stale connection pool preventing the connector from reaching the ENOVIA FCS.",
+    "confidence": 0.97,
+    "supporting_evidence": [
+      "Dominant error: ENOVIA_CONNECTION_TIMEOUT (count=10) in service ENOVIAConnector",
+      "Secondary error: CHECKIN_ABORTED (count=1)",
+      "Knowledge hit: sop 'sop.md' (similarity 80%)",
+      "Knowledge hit: historical_ticket 'INC4-2345-01' (similarity 78%)",
+      "Knowledge hit: engineer_notes 'engineer_notes.md' (similarity 76%)",
+      "Incident INC0012345 - CATIA Check-in Failed (priority P1)",
+      "Affected module: 3DEXPERIENCE"
+    ],
+    "explanation": "Root cause is inferred by correlating the parsed log signatures, the retrieved knowledge base entries and the incident metadata for this specific incident. Confidence combines log evidence strength, knowledge corroboration and incident severity."
+  },
+  "resolution": {
+    "recommendations": [
+      {
+        "action": "Restart ENOVIA Connector service",
+        "confidence": 0.98,
+        "detail": "Resets the stale connection pool to ENOVIA FCS.",
+        "automated": true,
+        "command": "systemctl restart enovia-connector"
+      },
+      {
+        "action": "Clear connector local cache",
+        "confidence": 0.88,
+        "detail": "Removes corrupted session state; restart the CATIA client after.",
+        "automated": false,
+        "command": "enovia-ctl cache clear --service enovia-connector"
+      },
+      {
+        "action": "Verify database connectivity to ENOVIA data source",
+        "confidence": 0.82,
+        "detail": "Confirms the persistence layer is reachable.",
+        "automated": false,
+        "command": "enovia-ctl db check"
+      }
+    ]
+  },
+  "automation": {
+    "mode": "simulated",
+    "steps": [
+      {
+        "name": "Restart ENOVIA Connector service",
+        "status": "completed",
+        "detail": "Simulated action applied: Restart ENOVIA Connector service.",
+        "command": "systemctl restart enovia-connector",
+        "result": true
+      },
+      {
+        "name": "Health check: Enovia Connection Timeout",
+        "status": "completed",
+        "detail": "Simulated health probe passed: Probe ENOVIA FCS endpoint after restart..",
+        "command": "enovia-ctl health --endpoint fcs-enovia:6080",
+        "result": true
+      }
+    ]
+  },
+  "verification": {
+    "health_check": "PASS",
+    "service_status": "Running",
+    "incident_status": "Resolved",
+    "resolution_confidence": 0.97,
+    "is_resolved": true,
+    "detail": "Health check PASS: enovia-ctl health --endpoint fcs-enovia:6080 reachable. ENOVIA Connector is Running; no further 'ENOVIA_CONNECTION_TIMEOUT' errors observed in the logs."
+  },
+  "escalation": null,
+  "report": {
+    "incident_number": "INC0012345",
+    "title": "CATIA Check-in Failed",
+    "summary": "CATIA Check-in Failed. User is unable to check in a CATIA model to 3DEXPERIENCE. Error: \"Connection timeout while accessing ENOVIA.\". Log analysis identified 11 error(s); root cause assessed at 97% confidence. simulated remediation applied and verified: health check PASS, incident resolved.",
+    "root_cause": {
+      "cause": "ENOVIA Connector (ENOVIAConnector) connectivity failure / stale connection pool preventing the connector from reaching the ENOVIA FCS.",
+      "confidence": 0.97,
+      "supporting_evidence": [
+        "Dominant error: ENOVIA_CONNECTION_TIMEOUT (count=10) in service ENOVIAConnector",
+        "Secondary error: CHECKIN_ABORTED (count=1)",
+        "Knowledge hit: sop 'sop.md' (similarity 80%)",
+        "Knowledge hit: historical_ticket 'INC4-2345-01' (similarity 78%)",
+        "Knowledge hit: engineer_notes 'engineer_notes.md' (similarity 76%)",
+        "Incident INC0012345 - CATIA Check-in Failed (priority P1)",
+        "Affected module: 3DEXPERIENCE"
+      ],
+      "explanation": "Root cause is inferred by correlating the parsed log signatures, the retrieved knowledge base entries and the incident metadata for this specific incident. Confidence combines log evidence strength, knowledge corroboration and incident severity."
+    },
+    "log_highlights": [
+      "ENOVIA_CONNECTION_TIMEOUT x10 (ENOVIAConnector)"
+    ],
+    "knowledge_references": [
+      "sop: sop.md (80%)",
+      "historical_ticket: INC4-2345-01 (78%)",
+      "engineer_notes: engineer_notes.md (76%)",
+      "runbook: runbook.md (71%)",
+      "engineer_notes: engineer_notes.md (64%)",
+      "sop: sop.md (63%)",
+      "historical_ticket: INC4-2345-02 (63%)",
+      "teams_history: teams.md (61%)",
+      "teams_history: teams.md (61%)",
+      "runbook: runbook.md (61%)",
+      "runbook: runbook.md (59%)",
+      "engineer_notes: engineer_notes.md (52%)",
+      "historical_ticket: INC4-2345-01 (44%)",
+      "sop: sop.md (32%)",
+      "runbook: runbook.md (32%)",
+      "sop: sop.md (29%)",
+      "runbook: runbook.md (27%)",
+      "historical_ticket: INC4-2345-02 (25%)"
+    ],
+    "recommendations": [
+      "Restart ENOVIA Connector service (98%)",
+      "Clear connector local cache (88%)",
+      "Verify database connectivity to ENOVIA data source (82%)"
+    ],
+    "automation_performed": [
+      "Restart ENOVIA Connector service - completed",
+      "Health check: Enovia Connection Timeout - completed"
+    ],
+    "resolved": true,
+    "escalation_team": "",
+    "escalation_reason": "",
+    "escalation_next_action": "",
+    "escaltion_recommended": false,
+    "generated_at": "2026-08-06T04:52:19.157486Z"
+  },
+  "timeline": [
+    {
+      "agent": "Commander",
+      "status": "started",
+      "message": "Commander started",
+      "detail": "INC0012345",
+      "index": 1,
+      "ts": "2026-08-06T04:52:14.969999+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Commander",
+      "status": "info",
+      "message": "Knowledge index ready",
+      "detail": "132 chunks indexed",
+      "index": 2,
+      "ts": "2026-08-06T04:52:18.517373+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Incident Analysis",
+      "status": "started",
+      "message": "Incident Analysis started",
+      "detail": "INC0012345",
+      "index": 3,
+      "ts": "2026-08-06T04:52:18.518276+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Incident Analysis",
+      "status": "running",
+      "message": "Classifying incident",
+      "detail": "INC0012345",
+      "index": 4,
+      "ts": "2026-08-06T04:52:18.518640+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Incident Analysis",
+      "status": "completed",
+      "message": "Classification complete",
+      "detail": "P1 incident affecting CATIA, 3DEXPERIENCE, ENOVIA (check-in). User-reported user is unable to check in a catia model to 3dexperience.. High impact - requires immediate investigation.",
+      "index": 5,
+      "ts": "2026-08-06T04:52:18.519312+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Incident Analysis",
+      "status": "completed",
+      "message": "Incident Analysis completed",
+      "detail": "0.97 ms",
+      "index": 6,
+      "ts": "2026-08-06T04:52:18.519614+00:00",
+      "duration_ms": 0.97
+    },
+    {
+      "agent": "Log Analysis",
+      "status": "started",
+      "message": "Log Analysis started",
+      "detail": "INC0012345",
+      "index": 7,
+      "ts": "2026-08-06T04:52:18.519947+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Log Analysis",
+      "status": "running",
+      "message": "Parsing application logs",
+      "detail": "C:\\AAI Commandos\\data\\logs\\INC0012345.log",
+      "index": 8,
+      "ts": "2026-08-06T04:52:18.520563+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Log Analysis",
+      "status": "completed",
+      "message": "11 errors; primary=ENOVIA_CONNECTION_TIMEOUT x10",
+      "detail": "Parsed 15 log lines from 'ENOVIAConnector'. Detected 11 error(s) across 2 signature(s); dominant signature 'ENOVIA_CONNECTION_TIMEOUT' with 10 occurrence(s).",
+      "index": 9,
+      "ts": "2026-08-06T04:52:18.524904+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Log Analysis",
+      "status": "completed",
+      "message": "Log Analysis completed",
+      "detail": "5.63 ms",
+      "index": 10,
+      "ts": "2026-08-06T04:52:18.525900+00:00",
+      "duration_ms": 5.63
+    },
+    {
+      "agent": "Knowledge RAG",
+      "status": "started",
+      "message": "Knowledge RAG started",
+      "detail": "INC0012345",
+      "index": 11,
+      "ts": "2026-08-06T04:52:18.527543+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Knowledge RAG",
+      "status": "running",
+      "message": "Querying knowledge base",
+      "detail": "INC0012345",
+      "index": 12,
+      "ts": "2026-08-06T04:52:18.528394+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Knowledge RAG",
+      "status": "completed",
+      "message": "18 results",
+      "detail": "top hit: sop sop.md @80%",
+      "index": 13,
+      "ts": "2026-08-06T04:52:19.140582+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Knowledge RAG",
+      "status": "completed",
+      "message": "Knowledge RAG completed",
+      "detail": "612.81 ms",
+      "index": 14,
+      "ts": "2026-08-06T04:52:19.141176+00:00",
+      "duration_ms": 612.81
+    },
+    {
+      "agent": "Root Cause Analysis",
+      "status": "started",
+      "message": "Root Cause Analysis started",
+      "detail": "INC0012345",
+      "index": 15,
+      "ts": "2026-08-06T04:52:19.141482+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Root Cause Analysis",
+      "status": "running",
+      "message": "Correlating log + knowledge evidence",
+      "detail": "INC0012345",
+      "index": 16,
+      "ts": "2026-08-06T04:52:19.141958+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Root Cause Analysis",
+      "status": "completed",
+      "message": "Confidence 97%",
+      "detail": "ENOVIA Connector (ENOVIAConnector) connectivity failure / stale connection pool preventing the connector from reaching the ENOVIA FCS.",
+      "index": 17,
+      "ts": "2026-08-06T04:52:19.142772+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Root Cause Analysis",
+      "status": "completed",
+      "message": "Root Cause Analysis completed",
+      "detail": "1.53 ms",
+      "index": 18,
+      "ts": "2026-08-06T04:52:19.143493+00:00",
+      "duration_ms": 1.53
+    },
+    {
+      "agent": "Resolution Recommendation",
+      "status": "started",
+      "message": "Resolution Recommendation started",
+      "detail": "INC0012345",
+      "index": 19,
+      "ts": "2026-08-06T04:52:19.143784+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Resolution Recommendation",
+      "status": "running",
+      "message": "Ranking remediation options",
+      "detail": "INC0012345",
+      "index": 20,
+      "ts": "2026-08-06T04:52:19.144251+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Resolution Recommendation",
+      "status": "completed",
+      "message": "top: Restart ENOVIA Connector service @98%",
+      "detail": "Ranked fix list generated",
+      "index": 21,
+      "ts": "2026-08-06T04:52:19.144739+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Resolution Recommendation",
+      "status": "completed",
+      "message": "Resolution Recommendation completed",
+      "detail": "0.77 ms",
+      "index": 22,
+      "ts": "2026-08-06T04:52:19.145017+00:00",
+      "duration_ms": 0.77
+    },
+    {
+      "agent": "Automation",
+      "status": "started",
+      "message": "Automation started",
+      "detail": "INC0012345",
+      "index": 23,
+      "ts": "2026-08-06T04:52:19.145322+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Automation",
+      "status": "running",
+      "message": "Remediation (simulated)",
+      "detail": "INC0012345",
+      "index": 24,
+      "ts": "2026-08-06T04:52:19.145793+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Automation",
+      "status": "completed",
+      "message": "2/2 steps",
+      "detail": "simulated",
+      "index": 25,
+      "ts": "2026-08-06T04:52:19.146545+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Automation",
+      "status": "completed",
+      "message": "Automation completed",
+      "detail": "1.64 ms",
+      "index": 26,
+      "ts": "2026-08-06T04:52:19.147436+00:00",
+      "duration_ms": 1.64
+    },
+    {
+      "agent": "Incident Verification",
+      "status": "started",
+      "message": "Incident Verification started",
+      "detail": "INC0012345",
+      "index": 27,
+      "ts": "2026-08-06T04:52:19.148052+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Incident Verification",
+      "status": "running",
+      "message": "Running health check",
+      "detail": "INC0012345",
+      "index": 28,
+      "ts": "2026-08-06T04:52:19.148470+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Incident Verification",
+      "status": "completed",
+      "message": "Verified resolved - health check PASS",
+      "detail": "Health check PASS: enovia-ctl health --endpoint fcs-enovia:6080 reachable. ENOVIA Connector is Running; no further 'ENOVIA_CONNECTION_TIMEOUT' errors observed in the logs.",
+      "index": 29,
+      "ts": "2026-08-06T04:52:19.148972+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Incident Verification",
+      "status": "completed",
+      "message": "Incident Verification completed",
+      "detail": "0.87 ms",
+      "index": 30,
+      "ts": "2026-08-06T04:52:19.149338+00:00",
+      "duration_ms": 0.87
+    },
+    {
+      "agent": "Commander",
+      "status": "completed",
+      "message": "Incident resolved after verification",
+      "detail": "INC0012345",
+      "index": 31,
+      "ts": "2026-08-06T04:52:19.155779+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Report Generation",
+      "status": "started",
+      "message": "Report Generation started",
+      "detail": "INC0012345",
+      "index": 32,
+      "ts": "2026-08-06T04:52:19.156291+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Report Generation",
+      "status": "running",
+      "message": "Generating RCA report",
+      "detail": "INC0012345",
+      "index": 33,
+      "ts": "2026-08-06T04:52:19.156755+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Report Generation",
+      "status": "completed",
+      "message": "RCA report ready",
+      "detail": "escalation=False",
+      "index": 34,
+      "ts": "2026-08-06T04:52:19.157541+00:00",
+      "duration_ms": null
+    },
+    {
+      "agent": "Report Generation",
+      "status": "completed",
+      "message": "Report Generation completed",
+      "detail": "1.26 ms",
+      "index": 35,
+      "ts": "2026-08-06T04:52:19.158016+00:00",
+      "duration_ms": 1.26
+    },
+    {
+      "agent": "Commander",
+      "status": "completed",
+      "message": "ServiceNow updated with AI analysis",
+      "detail": "INC0012345",
+      "index": 36,
+      "ts": "2026-08-06T04:52:19.269231+00:00",
+      "duration_ms": null
+    }
+  ],
+  "duration_seconds": 4.301
+}
