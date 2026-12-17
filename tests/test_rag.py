@@ -50,6 +50,32 @@ def test_embedder_backends_produce_vectors():
         assert all(float(v) == v for v in vecs[0])
 
 
+def test_real_embedder_truncates_when_tokenizer_api_is_missing(monkeypatch):
+    import tokenizers
+
+    installed_tokenizer = tokenizers.Tokenizer
+
+    class TokenizerWithoutTruncation:
+        @classmethod
+        def from_file(cls, path):
+            return cls(installed_tokenizer.from_file(path))
+
+        def encode(self, text):
+            return self._tokenizer.encode(text)
+
+        def enable_padding(self, **kwargs):
+            self._tokenizer.enable_padding(**kwargs)
+
+        def __init__(self, tokenizer):
+            self._tokenizer = tokenizer
+
+    monkeypatch.setattr(tokenizers, "Tokenizer", TokenizerWithoutTruncation)
+    vectors = RealEmbeddingProvider()(["ENOVIA " + "timeout " * 400])
+
+    assert len(vectors) == 1
+    assert len(vectors[0]) == 384
+
+
 def test_real_embeddings_support_truncation_and_semantic_chroma_retrieval(tmp_dir):
     store = VectorStore(
         persist_path=tmp_dir / "real-chroma",

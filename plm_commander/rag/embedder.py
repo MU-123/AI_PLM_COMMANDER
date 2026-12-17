@@ -16,7 +16,8 @@ from __future__ import annotations
 
 import hashlib
 import re
-from typing import Protocol
+from functools import cached_property
+from typing import Any, Protocol
 
 from loguru import logger
 
@@ -35,12 +36,35 @@ class EmbeddingProvider(Protocol):
 
 
 class RealEmbeddingProvider:
-    """ONNX MiniLM embeddings via Chroma's default embedding function."""
+    """ONNX MiniLM embeddings using Chroma's model and pooling implementation."""
 
     def __init__(self) -> None:
-        from chromadb.utils.embedding_functions import DefaultEmbeddingFunction
+        from chromadb.utils.embedding_functions.onnx_mini_lm_l6_v2 import (
+            ONNXMiniLM_L6_V2,
+        )
 
-        self._fn = DefaultEmbeddingFunction()
+        class CompatibleMiniLM(ONNXMiniLM_L6_V2):
+            @cached_property
+            def tokenizer(self) -> Any:
+                tokenizer = self.Tokenizer.from_file(
+                    str(
+                        self.DOWNLOAD_PATH
+                        / self.EXTRACTED_FOLDER_NAME
+                        / "tokenizer.json"
+                    )
+                )
+                tokenizer = _configure_truncation(
+                    tokenizer,
+                    max_length=self.max_tokens(),
+                )
+                tokenizer.enable_padding(
+                    pad_id=0,
+                    pad_token="[PAD]",
+                    length=self.max_tokens(),
+                )
+                return tokenizer
+
+        self._fn = CompatibleMiniLM()
 
     def __call__(self, input: list[str]) -> list[list[float]]:
         return self._fn(input)
@@ -48,6 +72,29 @@ class RealEmbeddingProvider:
     @property
     def name(self) -> str:
         return "miniLM-onnx"
+
+
+class _TruncatingTokenizer:
+    def __init__(self, tokenizer: Any, max_length: int) -> None:
+        self._tokenizer = tokenizer
+        self._max_length = max_length
+
+    def encode(self, text: str) -> Any:
+        encoding = self._tokenizer.encode(text)
+        if len(encoding.ids) > self._max_length:
+            encoding.truncate(self._max_length)
+        return encoding
+
+    def enable_padding(self, **kwargs: Any) -> None:
+        self._tokenizer.enable_padding(**kwargs)
+
+
+def _configure_truncation(tokenizer: Any, max_length: int) -> Any:
+    enable_truncation = getattr(tokenizer, "enable_truncation", None)
+    if callable(enable_truncation):
+        enable_truncation(max_length=max_length)
+        return tokenizer
+    return _TruncatingTokenizer(tokenizer, max_length)
 
 
 class FallbackEmbeddingProvider:
